@@ -1,0 +1,306 @@
+{
+  "base": "/assets/img/slides/",
+  "images": [
+    {
+      "id": "andromeda",
+      "group": "andromeda",
+      "title": "Andromeda Galaxy (M31)",
+      "widths": [
+        960,
+        1600,
+        2560
+      ],
+      "aspect": 1.3658
+    },
+    {
+      "id": "andromeda-2021",
+      "group": "andromeda",
+      "title": "Andromeda Galaxy (M31), 2021",
+      "widths": [
+        960,
+        1600,
+        2560
+      ],
+      "aspect": 1.4562
+    },
+    {
+      "id": "andromeda-stars",
+      "group": "andromeda",
+      "title": "Andromeda Galaxy (M31), stars only",
+      "widths": [
+        960,
+        1600,
+        2560
+      ],
+      "aspect": 1.3658
+    },
+    {
+      "id": "m33",
+      "title": "Triangulum Galaxy (M33)",
+      "widths": [
+        960,
+        1600,
+        2344
+      ],
+      "aspect": 1.4036
+    },
+    {
+      "id": "leo-triplet",
+      "title": "Leo Triplet",
+      "widths": [
+        960,
+        1600,
+        2560
+      ],
+      "aspect": 1.3396
+    },
+    {
+      "id": "heart-sho",
+      "group": "heart",
+      "title": "Heart Nebula (IC 1805)",
+      "widths": [
+        960,
+        1600,
+        2560
+      ],
+      "aspect": 1.2719
+    },
+    {
+      "id": "heart",
+      "group": "heart",
+      "title": "Heart Nebula (IC 1805), 2021",
+      "widths": [
+        960,
+        1600,
+        2560
+      ],
+      "aspect": 1.2427
+    },
+    {
+      "id": "melotte15",
+      "group": "heart",
+      "title": "Melotte 15",
+      "widths": [
+        960,
+        1620
+      ],
+      "aspect": 1.3322
+    },
+    {
+      "id": "fishhead",
+      "group": "heart",
+      "title": "Fish Head Nebula (IC 1795)",
+      "widths": [
+        960,
+        1600,
+        2072
+      ],
+      "aspect": 1.6238
+    },
+    {
+      "id": "flaming-star",
+      "title": "Flaming Star & Tadpole Nebulae",
+      "widths": [
+        960,
+        1600,
+        2560
+      ],
+      "aspect": 1.4892
+    },
+    {
+      "id": "soul",
+      "title": "Soul Nebula (IC 1848)",
+      "widths": [
+        960,
+        1600,
+        2560
+      ],
+      "aspect": 1.5511
+    },
+    {
+      "id": "rosette",
+      "group": "rosette",
+      "title": "Rosette Nebula",
+      "widths": [
+        960,
+        1600,
+        2560
+      ],
+      "aspect": 1.1973
+    },
+    {
+      "id": "rosette-starless",
+      "group": "rosette",
+      "title": "Rosette Nebula, starless",
+      "widths": [
+        960,
+        1600,
+        2560
+      ],
+      "aspect": 1.1973
+    },
+    {
+      "id": "lagoon",
+      "title": "Lagoon Nebula (M8)",
+      "widths": [
+        960,
+        1600,
+        2560
+      ],
+      "aspect": 1.5986
+    },
+    {
+      "id": "trifid",
+      "title": "Trifid Nebula (M20) & M21",
+      "widths": [
+        960,
+        1600,
+        2560
+      ],
+      "aspect": 1.103
+    },
+    {
+      "id": "north-america",
+      "title": "North America Nebula (NGC 7000)",
+      "widths": [
+        960,
+        1600,
+        2560
+      ],
+      "aspect": 1.2678
+    },
+    {
+      "id": "orion",
+      "title": "Orion Nebula (M42)",
+      "widths": [
+        960,
+        1600,
+        2560
+      ],
+      "aspect": 1.223
+    },
+    {
+      "id": "eagle",
+      "title": "Eagle Nebula (M16)",
+      "widths": [
+        960,
+        1600,
+        2560
+      ],
+      "aspect": 1.3316
+    },
+    {
+      "id": "omega",
+      "title": "Omega Nebula (M17)",
+      "widths": [
+        960,
+        1600,
+        2560
+      ],
+      "aspect": 1.3949
+    },
+    {
+      "id": "western-veil",
+      "title": "Western Veil Nebula",
+      "widths": [
+        960,
+        1600,
+        2560
+      ],
+      "aspect": 1.7554
+    },
+    {
+      "id": "sadr-crescent",
+      "title": "Sadr Region & Crescent Nebula",
+      "widths": [
+        960,
+        1600,
+        2560
+      ],
+      "aspect": 2.46
+    },
+    {
+      "id": "cone",
+      "title": "Cone Nebula (NGC 2264)",
+      "widths": [
+        960,
+        1600,
+        2560
+      ],
+      "aspect": 1.1184
+    },
+    {
+      "id": "wizard",
+      "title": "Wizard Nebula (NGC 7380)",
+      "widths": [
+        960,
+        1600,
+        2560
+      ],
+      "aspect": 1.5179
+    },
+    {
+      "id": "m3",
+      "title": "Globular Cluster M3",
+      "widths": [
+        960,
+        1600,
+        2560
+      ],
+      "aspect": 1.5179
+    },
+    {
+      "id": "milky-way-core",
+      "group": "milky-way",
+      "title": "Milky Way Core",
+      "widths": [
+        960,
+        1600,
+        2560
+      ],
+      "aspect": 1.9094
+    },
+    {
+      "id": "milky-way",
+      "group": "milky-way",
+      "title": "Milky Way",
+      "widths": [
+        960,
+        1600,
+        2560
+      ],
+      "aspect": 1.1262
+    },
+    {
+      "id": "moon",
+      "group": "moon",
+      "title": "The Moon",
+      "widths": [
+        960,
+        1600,
+        2560
+      ],
+      "aspect": 1.3457
+    },
+    {
+      "id": "lunar-x-v",
+      "group": "moon",
+      "title": "Lunar X & V along the terminator",
+      "widths": [
+        960,
+        1600,
+        2052
+      ],
+      "aspect": 1.2391
+    },
+    {
+      "id": "plato",
+      "group": "moon",
+      "title": "Plato Crater",
+      "widths": [
+        858
+      ],
+      "aspect": 1.4518
+    }
+  ]
+}

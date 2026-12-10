@@ -1,0 +1,13 @@
+# Local-only notes, scratch work, and AI-assistant context (never published)
+local/
+CLAUDE.md
+
+# Full-resolution originals / staging for the image pipeline
+_originals/
+
+# OS / editor cruft
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+__pycache__/
