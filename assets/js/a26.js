@@ -138,6 +138,7 @@ if (overlay) root.classList.add("overlay");
 // ---------- state
 let kbd = false;
 let mode = "bg", labels = false, sel = -1, selN = null, hov = -1, user = false, pad = [0, 0], wide = false, pw = 0;
+let labA = 0, labRaf = 0;     // how far the labels have faded in (0 to 1); they fade over 250 ms
 let s = 1, ox = 0, oy = 0, dpr = 1, vw = 0, vh = 0, raf = 0, anim = 0, fadeFrom = null, fadeT = 1, introA = 1, introOn = false;
 // intro (overlay layout): black, then the photograph with its stars fades in, then the stars fade out
 const playIntro = overlay && !reduce && !/^#o=/.test(location.hash);
@@ -162,9 +163,13 @@ const aw = () => vw - (wide ? pw : 0);
 // (for a turned image: the smallest scale at which the screen, turned back into the image's frame, still fits inside the image)
 const coverAt = a => { const r = a * Math.PI / 180, c = Math.abs(Math.cos(r)), sn = Math.abs(Math.sin(r)); return Math.max((aw() * c + vh * sn) / W0, (aw() * sn + vh * c) / H0) * (overlay ? 1.05 : 1); };
 const coverS = () => coverAt(FIT);       // the opening zoom (at the fitted angle); any angle between square and FIT needs no more than this
-// the angle shown at the current zoom: FIT at the opening zoom, easing (smoothstep) to square by Z1 times the opening zoom
-const Z1 = 1.8;
-function tiltAt() { const B = 90 * Math.round(FIT / 90), t = Math.max(0, Math.min(1, (s / coverS() - 1) / (Z1 - 1))); return B + (FIT - B) * (1 - t * t * (3 - 2 * t)); }
+// the angle shown at the current zoom: FIT at the opening zoom, turning to square by Z1 times the opening zoom. Progress is measured
+// in log zoom (each wheel notch counts the same) and eased by 1 - (1-t)^4 (1+4t): the turn starts gently, is quickest at a quarter
+// of the way, and then slows over a long tail (its speed falls as (1-t)^3), so it settles rather than stopping. By 1.8x it is
+// within about a degree of square.
+const Z1 = 2.6;
+function tiltAt() { const B = 90 * Math.round(FIT / 90), t = Math.max(0, Math.min(1, Math.log(s / coverS()) / Math.log(Z1))), r = 1 - t;
+  return B + (FIT - B) * r * r * r * r * (1 + 4 * t); }
 const imgOf = (x, y) => { const dx = x - W / 2, dy = y - H / 2; return [CS * dx + SN * dy + W0 / 2, -SN * dx + CS * dy + H0 / 2]; };      // shown -> image
 const shownOf = u => { const dx = u[0] - W0 / 2, dy = u[1] - H0 / 2; return [CS * dx - SN * dy + W / 2, SN * dx + CS * dy + H / 2]; };   // image -> shown
 const imgAt = (px, py) => imgOf((px - ox) / s, (py - oy) / s);
@@ -228,15 +233,17 @@ function clamp() {      // keep the image on screen; while an overlay card is op
   ox = Math.min(Math.max(0, cx), Math.max(Math.min(w - px - iw, cx), ox));
   oy = Math.min(Math.max(0, cy), Math.max(Math.min(vh - py - ih, cy), oy));
 }
-function setView(ns, cx, cy) { s = ns; ox = aw() / 2 - cx * s; oy = vh / 2 - cy * s; tilt(aw() / 2, vh / 2); clamp(); draw(); }
+function setView(ns, cx, cy) { stopWheel(); stopGlide(); s = ns; ox = aw() / 2 - cx * s; oy = vh / 2 - cy * s; tilt(aw() / 2, vh / 2); clamp(); draw(); }
 function tween(T, f) {
-  cancelAnimationFrame(anim); if (reduce || !T) { f(1); return; }
+  cancelAnimationFrame(anim); stopWheel(); stopGlide(); if (reduce || !T) { f(1); return; }
   let t0 = null; const step = t => { if (t0 === null) t0 = t; const u = Math.min(1, (t - t0) / T), e = u < .5 ? 2 * u * u : 1 - (-2 * u + 2) ** 2 / 2; f(e); if (u < 1) anim = requestAnimationFrame(step); };
   anim = requestAnimationFrame(step);
 }
 function animTo(ns, cx, cy, T) {  // (cx, cy) in shown coordinates now; the path runs in image coordinates, as the angle may change on the way
   user = true; zT = 0; const s0 = s, u0 = imgAt(aw() / 2, vh / 2), u1 = imgOf(cx, cy);
-  tween(T || 420, e => { const [x, y] = shownOf([u0[0] + (u1[0] - u0[0]) * e, u0[1] + (u1[1] - u0[1]) * e]); setView(s0 * Math.pow(ns / s0, e), x, y); scaleBar(); });
+  if (!T) { const d = Math.hypot(u1[0] - u0[0], u1[1] - u0[1]) * Math.sqrt(s0 * ns) / Math.hypot(aw(), vh);   // the flight's length in screens
+    T = Math.min(1500, 550 + 450 * Math.min(1.5, d) + 250 * Math.abs(Math.log(ns / s0))); }
+  tween(T, e => { const [x, y] = shownOf([u0[0] + (u1[0] - u0[0]) * e, u0[1] + (u1[1] - u0[1]) * e]); setView(s0 * Math.pow(ns / s0, e), x, y); scaleBar(); });
 }
 function settle() { const a = [ox, oy]; clamp(); const b = [ox, oy]; if (a[0] == b[0] && a[1] == b[1]) return; ox = a[0]; oy = a[1];
   tween(300, e => { ox = a[0] + (b[0] - a[0]) * e; oy = a[1] + (b[1] - a[1]) * e; draw(); }); }
@@ -258,7 +265,7 @@ function layout() {     // wide: image at full height on the left, side panel on
 function resize() {
   const r = root.getBoundingClientRect(); if (!r.width || !r.height) return;
   const first = !vw, cx = first ? 0 : (aw() / 2 - ox) / s, cy = first ? 0 : (vh / 2 - oy) / s;
-  dpr = Math.min(window.devicePixelRatio || 1, 2); vw = r.width; vh = r.height; cv.width = Math.round(vw * dpr); cv.height = Math.round(vh * dpr);
+  vw = r.width; vh = r.height; dpr = Math.min(window.devicePixelRatio || 1, 2, Math.sqrt(16e6 / Math.max(1, vw * vh))); cv.width = Math.round(vw * dpr); cv.height = Math.round(vh * dpr);
   layout();
   // overlay: turn the image to the best angle for this screen; after a resize, only once it has settled (and the angle changed by 3+
   // degrees), then start again from the opening view. In between, the current angle still keeps every corner out of view.
@@ -273,14 +280,52 @@ function zoomCore(f, px, py) {
   const ns = Math.max(minS(), Math.min(4, s * f)), k = ns / s;
   ox = px - (px - ox) * k; oy = py - (py - oy) * k; s = ns; tilt(px, py); clamp(); draw(); scaleBar();
 }
-function zoomAt(f, px, py) { cancelAnimationFrame(anim); zT = 0; user = true; zoomCore(f, px, py); }
-// buttons and keys: the same zoom, eased over 300 ms; a click during a zoom continues from where that zoom was heading
+function zoomAt(f, px, py) { cancelAnimationFrame(anim); stopWheel(); if (!gKey) stopGlide(); zT = 0; user = true; zoomCore(f, px, py); }
+// the wheel (and trackpad pinch): each event moves a target zoom, and the view follows it unhurriedly (in log zoom, time constant
+// 200 ms, and never faster than a factor e^1.3, about 3.7x, per second), so a run of notches is one glide, and reaching the closest
+// or widest zoom is a slow settle rather than a stop
+let wT = 0, wRaf = 0, wP = [0, 0];
+function stopWheel() { cancelAnimationFrame(wRaf); wRaf = 0; }
+function wheelZoom(f, px, py) {
+  if (reduce) { zoomAt(f, px, py); return; }
+  cancelAnimationFrame(anim); zT = 0; user = true;
+  wT = Math.max(minS(), Math.min(4, (wRaf ? wT : s) * f)); wP = [px, py];
+  if (wRaf) return;
+  let last = null;
+  const step = t => {
+    const dt = last === null ? 16 : Math.min(50, t - last); last = t;
+    const d = Math.log(wT / s), step1 = Math.max(-1.3e-3 * dt, Math.min(1.3e-3 * dt, d * (1 - Math.exp(-dt / 200)))), nd = Math.abs(d - step1) < 2e-4 ? 0 : d - step1;
+    zoomCore(Math.exp(d - nd), wP[0], wP[1]); hoverAt(mp);
+    wRaf = nd ? requestAnimationFrame(step) : 0;
+  };
+  wRaf = requestAnimationFrame(step);
+}
+// pan by (dx, dy) screen px, gliding there with time constant tau ms: arrow keys (repeats add up), and the coast after a flicked drag
+let gD = [0, 0], gRaf = 0, gTau = 70, gKey = false;
+function stopGlide() { cancelAnimationFrame(gRaf); gRaf = 0; gD = [0, 0]; }
+function glide(dx, dy, tau, key) {
+  const fin = () => { if (gKey) hov = pick(aw() / 2, vh / 2, 24); else hoverAt(mp); draw(); };
+  if (reduce) { ox += dx; oy += dy; clamp(); gKey = key; fin(); return; }
+  { const a = [ox, oy]; ox += gD[0] + dx; oy += gD[1] + dy; clamp(); gD = [ox - a[0], oy - a[1]]; ox = a[0]; oy = a[1]; }   // end where the edge allows, so the coast eases into it
+  gTau = tau; gKey = key; if (gRaf) return;
+  let last = null;
+  const step = t => {
+    const dt = last === null ? 16 : Math.min(50, t - last); last = t; const k = 1 - Math.exp(-dt / gTau);
+    let mx = gD[0] * k, my = gD[1] * k; if (Math.hypot(gD[0] - mx, gD[1] - my) < .3) { mx = gD[0]; my = gD[1]; }
+    const ox0 = ox, oy0 = oy; ox += mx; oy += my; clamp(); gD = [gD[0] - mx, gD[1] - my];
+    if (Math.abs(ox - ox0 - mx) > .5 && Math.abs(gD[0]) > 0) gD[0] = 0;       // stop along an axis once the edge holds it
+    if (Math.abs(oy - oy0 - my) > .5 && Math.abs(gD[1]) > 0) gD[1] = 0;
+    fin(); gRaf = gD[0] || gD[1] ? requestAnimationFrame(step) : 0;
+  };
+  gRaf = requestAnimationFrame(step);
+}
+// buttons, keys and double-click: the same zoom, eased over 600 ms; a click during a zoom continues from where that zoom was heading
 let zT = 0;
 function zoomBy(f, px, py) {
   const ns = Math.max(minS(), Math.min(4, (zT || s) * f)); if (Math.abs(ns - s) < 1e-6) return;
   if (reduce) { zoomAt(ns / s, px, py); return; }
   user = true; zT = ns; const s0 = s;
-  tween(300, e => { zoomCore(s0 * Math.pow(ns / s0, e) / s, px, py); if (e >= 1) zT = 0; });
+  tween(600, e => { zoomCore(s0 * Math.pow(ns / s0, e) / s, px, py); if (e >= 1) zT = 0; });
 }
 
 // ---------- drawing
@@ -319,10 +364,10 @@ function render() {
   ctx.globalAlpha = 1;
   if (introOn || root.classList.contains("intro")) return;
   const x0 = -ox / s - 30, x1 = (aw() - ox) / s + 30, y0 = -oy / s - 30, y1 = (vh - oy) / s + 30;
-  if (labels) {
+  if (labA > 0) {
     for (const k in on) {
       if (!on[k] || !byCat[k]) continue;
-      ctx.strokeStyle = colOf[k]; ctx.lineWidth = s > .5 ? 1.5 : 1; ctx.globalAlpha = .85; ctx.beginPath();
+      ctx.strokeStyle = colOf[k]; ctx.lineWidth = s > .5 ? 1.5 : 1; ctx.globalAlpha = .85 * labA; ctx.beginPath();
       for (const i of byCat[k]) { const q = rows[i]; if (q[X] < x0 || q[X] > x1 || q[Y] < y0 || q[Y] > y1) continue;
         const x = ox + q[X] * s, y = oy + q[Y] * s, r = Math.max(3.5, ringR(i) - 1); ctx.moveTo(x + r, y); ctx.arc(x, y, r, 0, 7); }
       ctx.stroke(); ctx.globalAlpha = 1;
@@ -330,7 +375,7 @@ function render() {
     const fs = Math.round(Math.max(13, Math.min(18, 12 + 8 * s)));
     const cr = cv.getBoundingClientRect(), ui = [".legend", ".bar", ".zoom", ".scale", ".title", ".search.open", ".card.show"].map(q => root.querySelector(q)).filter(e => e && e.offsetParent)
       .map(e => { const b = e.getBoundingClientRect(); return [b.left - cr.left - 6, b.top - cr.top - 6, b.right - cr.left + 6, b.bottom - cr.top + 6]; }).filter(b => b[2] > b[0]);
-    ctx.font = "600 " + fs + "px " + css("--serif");
+    ctx.font = "600 " + fs + "px " + css("--serif"); ctx.globalAlpha = labA;
     for (const n of D.named) {
       const x = ox + n.x * s, y = oy + n.y * s; if (x < -200 || x > aw() + 50 || y < -50 || y > vh + 50) continue;
       const d = Math.max(10, n.r * s * .75), lx = x + d + 10, ly = y - d - 8;
@@ -338,6 +383,7 @@ function render() {
       ctx.strokeStyle = "rgba(255,255,255,.6)"; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(x + d * .7, y - d * .7); ctx.lineTo(lx - 3, ly + 3); ctx.stroke();
       tag(n.n, lx, ly, fs);
     }
+    ctx.globalAlpha = 1;
   }
   if (selN) {
     const x = ox + selN.x * s, y = oy + selN.y * s;
@@ -527,13 +573,15 @@ root.addEventListener("pointerdown", () => { touched = true; idle(); }, true); r
 const inImage = c => !wide || c.x < aw();
 let mp = null;               // last mouse position over the canvas, so the hover follows zoom, view and label changes
 function hoverAt(c) { if (!c || root.classList.contains("intro") || angRaf) return; const h = inImage(c) ? pick(c.x, c.y, 8) : -1; if (h != hov) { hov = h; draw(); } cv.classList.toggle("hot", h >= 0); }
-cv.addEventListener("pointerdown", e => { cancelAnimationFrame(anim); zT = 0; cv.setPointerCapture(e.pointerId); ptrs.set(e.pointerId, pos(e)); moved = false;
+let vel = [0, 0], velT = 0;    // the drag's recent velocity (px/ms, smoothed), for the coast on release
+cv.addEventListener("pointerdown", e => { cancelAnimationFrame(anim); stopWheel(); stopGlide(); vel = [0, 0]; zT = 0; cv.setPointerCapture(e.pointerId); ptrs.set(e.pointerId, pos(e)); moved = false;
   if (ptrs.size == 2) { const [a, b] = [...ptrs.values()]; pinch0 = Math.hypot(a.x - b.x, a.y - b.y); } });
 cv.addEventListener("pointermove", e => {
   const p = ptrs.get(e.pointerId), c = pos(e);
   if (!p) { if (e.pointerType == "mouse") { mp = c; hoverAt(c); } return; }
-  if (ptrs.size == 1) { const dx = c.x - p.x, dy = c.y - p.y; if (Math.abs(dx) + Math.abs(dy) > (e.pointerType == "touch" ? 10 : 4) || moved) { moved = true; user = true; cv.classList.add("drag"); ox += dx; oy += dy; clamp(); draw(); p.x = c.x; p.y = c.y; } }
-  else if (ptrs.size == 2) { p.x = c.x; p.y = c.y; const [a, b] = [...ptrs.values()], d = Math.hypot(a.x - b.x, a.y - b.y); if (pinch0) zoomAt(d / pinch0, (a.x + b.x) / 2, (a.y + b.y) / 2); pinch0 = d; moved = true; }
+  if (ptrs.size == 1) { const dx = c.x - p.x, dy = c.y - p.y; if (Math.abs(dx) + Math.abs(dy) > (e.pointerType == "touch" ? 10 : 4) || moved) { moved = true; user = true; cv.classList.add("drag"); ox += dx; oy += dy; clamp(); draw(); p.x = c.x; p.y = c.y;
+    const now = e.timeStamp, dt = Math.max(1, now - (velT || now - 16)), w = Math.min(1, dt / 40); vel = [vel[0] * (1 - w) + dx / dt * w, vel[1] * (1 - w) + dy / dt * w]; velT = now; } }
+  else if (ptrs.size == 2) { vel = [0, 0]; p.x = c.x; p.y = c.y; const [a, b] = [...ptrs.values()], d = Math.hypot(a.x - b.x, a.y - b.y); if (pinch0) zoomAt(d / pinch0, (a.x + b.x) / 2, (a.y + b.y) / 2); pinch0 = d; moved = true; }
 });
 cv.addEventListener("pointerup", e => {
   if (ptrs.size == 1 && !moved && infoOpen()) setInfo(false);
@@ -544,14 +592,22 @@ cv.addEventListener("pointerup", e => {
     else { const n = inImage(c) && pickNamed(c.x, c.y); if (n) showNamed(n); }
     dismissHint();
   }
-  ptrs.delete(e.pointerId); if (ptrs.size < 2) pinch0 = 0; cv.classList.remove("drag");
+  else if (ptrs.size == 1 && moved && e.timeStamp - velT < 60) {           // a flick coasts on, slowing over about a third of a second
+    const v = Math.hypot(vel[0], vel[1]), cap = Math.min(1, 4 / (v || 1)); if (v > .25) glide(vel[0] * cap * 300, vel[1] * cap * 300, 300, false); }
+  ptrs.delete(e.pointerId); if (ptrs.size < 2) pinch0 = 0; cv.classList.remove("drag"); velT = 0;
 });
 cv.addEventListener("pointerdown", () => { kbd = false; }, true);
 cv.addEventListener("pointercancel", e => { ptrs.delete(e.pointerId); cv.classList.remove("drag"); });
 cv.addEventListener("pointerleave", () => { mp = null; if (hov >= 0) { hov = -1; cv.classList.remove("hot"); draw(); } });
-cv.addEventListener("wheel", e => { e.preventDefault(); if (!e.deltaY) return; const c = pos(e); zoomAt(Math.exp(-e.deltaY * (e.deltaMode ? 0.05 : 0.0015)), c.x, c.y); hoverAt(mp); }, {passive: false});
-cv.addEventListener("dblclick", e => { const c = pos(e); zoomAt(2, c.x, c.y); });
-root.addEventListener("keydown", e => {
+cv.addEventListener("wheel", e => { e.preventDefault(); if (!e.deltaY) return; const c = pos(e); wheelZoom(Math.exp(-e.deltaY * (e.deltaMode ? 0.05 : 0.0015)), c.x, c.y); }, {passive: false});
+let gs = 1;
+cv.addEventListener("gesturestart", e => { e.preventDefault(); gs = 1; });
+cv.addEventListener("gesturechange", e => { e.preventDefault(); if (ptrs.size || !e.scale) return; const c = pos(e); wheelZoom(e.scale / gs, c.x, c.y); gs = e.scale; });
+cv.addEventListener("gestureend", e => { e.preventDefault(); });
+cv.addEventListener("dblclick", e => { const c = pos(e); zoomBy(2, c.x, c.y); });
+// keys are heard page-wide: Safari does not focus a button when it is clicked, so after a click the focus is often on the page itself
+document.addEventListener("keydown", e => {
+  if (!root.contains(e.target) && (e.target != document.body || e.defaultPrevented || document.querySelector(".site-nav.open"))) return;
   if (e.target.tagName == "INPUT") { if (e.key == "Escape") { e.preventDefault(); closeSearch(); A("find").focus(); } return; }
   if (aboutEl.classList.contains("show")) { trap(e); return; }
   if (e.ctrlKey || e.metaKey || e.altKey) return;
@@ -560,7 +616,7 @@ root.addEventListener("keydown", e => {
   else if ((k == "Enter" || k == " ") && onCv) { const i = pick(aw() / 2, vh / 2, 24); if (i >= 0) select(i, true); else { const n = pickNamed(aw() / 2, vh / 2); if (n) showNamed(n); else flash("Nothing to select at the centre; move with the arrow keys"); } }
   else if (k == "+" || k == "=") zoomBy(1.4, aw() / 2, vh / 2); else if (k == "-") zoomBy(1 / 1.4, aw() / 2, vh / 2);
   else if (k == "s") setMode(mode == "bg" ? "stars" : "bg"); else if (k == "l") setLabels(!labels); else if (k == "/") openSearch();
-  else if (k.startsWith("Arrow") && onCv) { user = true; ox += k == "ArrowLeft" ? st : k == "ArrowRight" ? -st : 0; oy += k == "ArrowUp" ? st : k == "ArrowDown" ? -st : 0; clamp(); hov = pick(aw() / 2, vh / 2, 24); draw(); }
+  else if (k.startsWith("Arrow") && onCv) { user = true; glide(k == "ArrowLeft" ? st : k == "ArrowRight" ? -st : 0, k == "ArrowUp" ? st : k == "ArrowDown" ? -st : 0, 70, true); }
   else return;
   e.preventDefault();
 });
@@ -574,11 +630,13 @@ function setMode(m) {
   if (sel >= 0 && m == "bg" && rows[sel][C] == "mw") close();
   if (hov >= 0 && !pickable(hov)) hov = -1; hoverAt(mp);
 }
-function setLabels(v) { if (v) dismissHint(); labels = v; A("labels").setAttribute("aria-pressed", v); legend.classList.toggle("show", v); root.classList.toggle("labels-on", v); draw(); hoverAt(mp); }
+function setLabels(v) { if (v) dismissHint(); labels = v; cancelAnimationFrame(labRaf);
+  if (reduce) labA = v ? 1 : 0;
+  else { const a0 = labA, a1 = v ? 1 : 0; let t0 = null; const step = t => { if (t0 === null) t0 = t; const u = Math.min(1, (t - t0) / 250); labA = a0 + (a1 - a0) * u * (2 - u); draw(); labRaf = u < 1 ? requestAnimationFrame(step) : 0; }; labRaf = requestAnimationFrame(step); } A("labels").setAttribute("aria-pressed", v); legend.classList.toggle("show", v); root.classList.toggle("labels-on", v); draw(); hoverAt(mp); }
 A("stars").onclick = () => setMode(mode == "bg" ? "stars" : "bg");
 A("labels").onclick = () => setLabels(!labels);
 A("in").onclick = () => zoomBy(1.6, aw() / 2, vh / 2); A("out").onclick = () => zoomBy(1 / 1.6, aw() / 2, vh / 2);
-A("fit").onclick = () => { user = true; if (overlay) { const [cx, cy] = startCentre(); animTo(coverS(), cx, cy, 650); } else animTo(minS(), W / 2, H / 2); };
+A("fit").onclick = () => { user = true; if (overlay) { const [cx, cy] = startCentre(); animTo(coverS(), cx, cy); } else animTo(minS(), W / 2, H / 2); };
 const legend = $(".legend"), nOf = c => (counts[c.k] || 0) + (c.also || []).reduce((t, a) => t + (counts[a] || 0), 0);
 legend.innerHTML = CATS.map((c, k) => "<button data-k='" + c.k + "' aria-pressed='" + c.on + "'" + (k >= 3 ? " class='extra'" : "") + "><svg width='12' height='12' aria-hidden='true'><circle cx='6' cy='6' r='4.5' fill='none' stroke='" + c.col + "' stroke-width='1.8'/></svg>" +
   esc(c.n) + " <b>" + nOf(c).toLocaleString("en-US") + "</b></button>").join("") + "<button class='fold' aria-expanded='false'>+" + (CATS.length - 3) + " more</button>";

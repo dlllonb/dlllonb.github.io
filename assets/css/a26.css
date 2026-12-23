@@ -241,7 +241,7 @@
 .a26 .tbtn:hover svg { color: #fff; }
 .a26 .tbtn svg { flex: none; color: var(--muted); transition: transform .25s var(--ease), color .2s; }
 .a26 .tbtn[aria-expanded="true"] svg { transform: rotate(180deg); }
-.a26 .info { margin: 0 16px; padding: 12px 0 14px; border-top: 1px solid var(--border); max-height: calc(100dvh - 210px); overflow: auto; overscroll-behavior: contain; }
+.a26 .info { margin: 0 16px; padding: 12px 0 14px; border-top: 1px solid var(--border); max-height: calc(100vh - 210px); max-height: calc(100dvh - 210px); overflow: auto; overscroll-behavior: contain; }
 .a26 .info:not([hidden]) { animation: a26in .2s var(--ease); }
 .a26 .info .intro { font: 400 16px/1.5 var(--serif); color: var(--text); margin: 0 0 10px; }
 .a26 .info .tip { font-size: 14px; color: #cfd4de; margin: 0 0 4px; }
@@ -278,3 +278,8 @@
 .a26.intro .loading { left: 50%; top: 50%; bottom: auto; transform: translate(-50%, -50%); opacity: 0; animation: a26wait .6s 1.2s forwards; }
 .a26.intro.playing .loading { display: none; }
 @keyframes a26wait { to { opacity: .75; } }
+/* gentle fade-ins for the panels and messages that appear (opacity only: some of these are positioned with transforms) */
+@keyframes a26fade { from { opacity: 0; } }
+.a26 .legend.show, .a26 .about.show, .a26 .msg:not([hidden]) { animation: a26fade .2s var(--ease); }
+.a26 .about.show .panel { animation: a26in .22s var(--ease); }
+.a26.overlay.labels-on .msg { bottom: auto; top: calc(var(--t) + 64px); }   /* clear of the key, which runs along the bottom when labels are on */

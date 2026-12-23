@@ -48,7 +48,7 @@ function renderHeader(el) {
   btn.addEventListener("click", () => setOpen(!nav.classList.contains("open")));
   // close the menu on Escape or a click anywhere outside the header
   document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape" && nav.classList.contains("open")) { setOpen(false); btn.focus(); }
+    if (e.key === "Escape" && nav.classList.contains("open")) { e.preventDefault(); setOpen(false); btn.focus(); }
   });
   // (that click only closes the menu: it is not passed on, so it does not also act on the page, e.g. select in a viewer)
   document.addEventListener("pointerdown", (e) => {

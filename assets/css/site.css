@@ -114,7 +114,9 @@ body.immersive .nav-toggle:hover, body.immersive .nav-toggle[aria-expanded="true
 body.immersive .site-nav { display: none; position: absolute; top: 52px; left: 0; right: auto; min-width: 210px;
   background: rgba(14, 19, 32, .92); border: 1px solid rgba(255, 255, 255, .14); border-radius: 10px;
   backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); box-shadow: 0 8px 30px rgba(0, 0, 0, .45); }
-body.immersive .site-nav.open { display: block; }
+body.immersive .site-nav.open { display: block; animation: nav-in .18s ease-out; }
+@keyframes nav-in { from { opacity: 0; transform: translateY(-4px); } }
+@media (prefers-reduced-motion: reduce) { body.immersive .site-nav.open { animation: none; } }
 body.immersive .site-nav ul { flex-direction: column; gap: 0; padding: .35rem; }
 body.immersive .site-nav a { padding: .45rem .75rem; }
 body.immersive .site-nav a[aria-current="page"] { box-shadow: inset 2px 0 0 var(--accent); border-radius: 0 6px 6px 0; }
