@@ -68,13 +68,16 @@ const nameOf = q => (q[NAME] || "").replace(/^LAMOSTJ/, "LAMOST J");
 const isAGN = q => q[C] == "gal" && txt(q, q[EV]).some(t => /quasar/i.test(t) && !/galaxy or quasar/i.test(t));
 const kindOf = q => q[C] == "bl" ? (q[BK] || "Object") + " behind a foreground star" : isAGN(q) ? "Galaxy with an active nucleus" : (q[K] || KIND[q[C]] || "Object");
 const inM110 = q => /seen against M110/.test(q[DS] || "");
+const sureM31 = q => { const pr = q[P] == null ? 1 : q[P];
+  return ((pr >= .99 && q[C] != "cc") || (txt(q, q[EV]).concat(NT == null ? [] : txt(q, q[NT])).some(t => typeof t == "string" && /Hubble images resolve|velocity in Andromeda|Andromeda's velocity|confirmed star cluster|spectrum confirms a star cluster|supergiant star in Andromeda/.test(t)))) && !(q[DS] && /cannot be ruled out|background galaxy|foreground star/.test(q[DS])); };
 const where = q => { if (q[C] == "nuc" || q[C] == "bl" || !M31.has(q[C])) return "";
-  const pr = q[P] == null ? 1 : q[P], pre = pr > .99 ? " in " : pr >= .9 ? " probably in " : " possibly in ";
+  const pr = q[P] == null ? 1 : q[P], alt = /cannot be ruled out|background galaxy|foreground star|quasar far behind|Milky Way star\./.test(q[DS] || "");
+  const pre = (pr > .99 || (pr >= .9 && sureM31(q))) && !alt ? " in " : pr >= .9 ? " probably in " : " possibly in ";
   return pre + (inM110(q) ? "M110" : /halo/.test(q[K] || "") ? "Andromeda's halo" : "Andromeda"); };
 function titleOf(q) {
   const c = q[C], nm = nameOf(q);
   if (c == "nuc") return q[NAME];
-  if (nm && nm.length <= 16 && !/^HII region/.test(nm)) return nm;
+  if (nm && nm.length <= 16 && !/^HII region/.test(nm) && !(q[IQ] && q[IQ][0] == 3 && q[IQ][1].includes(nm))) return nm;
   return kindOf(q);
 }
 const shortOf = q => { const t = titleOf(q), k = kindOf(q); return t == k ? k + (q[G] != null ? " · G " + q[G].toFixed(1) : "") : t + " · " + k; };
@@ -340,7 +343,7 @@ function select(i, fly) {
   if (i < 0) { close(); return; }
   const q = rows[i], c = q[C], mw = c == "mw", bl = c == "bl", nm = namedOf(q[NAME]), big_ = c == "nuc" || !!nm;
   const kc = bl ? BKC[q[BK]] : c, pr0 = q[P] == null ? 1 : mw ? 1 - q[P] : q[P];
-  let title = titleOf(q), kind = kindOf(q) + (/^(Possib|Probab)/.test(kindOf(q)) ? where(q).replace(/^ (probably|possibly) in /, " in ") : where(q));
+  let title = titleOf(q), kind = (/ in the halo$/.test(kindOf(q)) && /halo/.test(where(q)) ? kindOf(q).replace(/ in the halo$/, "") : kindOf(q)) + (/^(Possib|Probab)/.test(kindOf(q)) ? where(q).replace(/^ (probably|possibly) in /, " in ") : where(q));
   if (!big_ && !bl && q[P] != null && pr0 < .75 && title == kindOf(q) && !/^(Possibl|Probabl|Unidentified|Uncertain)/.test(title)) title = "Possibly " + (/^[aeiou]/i.test(title) ? "an " : "a ") + title.replace(/^(?!Milky|Andromeda)\w/, ch => ch.toLowerCase());
   const code = nameOf(q);
   let sub = c == "nuc" ? (NUC[q[NAME]] || [""])[0] : nm ? nm.s : title == kindOf(q) ? (code ? ((q[IQ] && q[IQ][1].includes(code) ? (q[IQ][0] == 3 ? "Possibly " : q[IQ][0] == 2 ? "Probably " : "Catalogued as ") : "Catalogued as ") + code) : (where(q) ? where(q).trim().replace(/^./, ch => ch.toUpperCase()) : "")) : kind;
@@ -363,7 +366,7 @@ function select(i, fly) {
   else if (nm) dist = "";
   else if (q[Z] != null && q[LB] != null) dist = "";
   else if (M31.has(kc) && inM110(q)) dist = "If it belongs to M110, it is about 2.7 million light-years away.";
-  else if (M31.has(kc)) dist = ((pr0 >= .99 && kc != "cc") || (bl && txt(q, q[EV]).concat(txt(q, q[NT])).some(t => typeof t == "string" && /Hubble images resolve|velocity in Andromeda|Andromeda's velocity|confirmed star cluster|spectrum confirms a star cluster|supergiant star in Andromeda/.test(t)))) && !(q[DS] && /cannot be ruled out|background galaxy|foreground star/.test(q[DS])) ? "Distance: about 2.5 million light-years, with Andromeda." : "If it belongs to Andromeda, it is about 2.5 million light-years away.";
+  else if (M31.has(kc)) dist = (c == "bl" ? sureM31(q) && kc != "cc" : where(q).startsWith(" in ")) ? "Distance: about 2.5 million light-years, with Andromeda." : "If it belongs to Andromeda, it is about 2.5 million light-years away.";
   const desc = c == "nuc" ? esc(NAMEDX[{"M32 (NGC 221)": "M32", "M110 (NGC 205)": "M110", "Centre of Andromeda (M31)": "Centre of Andromeda"}[q[NAME]]] || "") : nm && NAMEDX[nm.n] ? esc(NAMEDX[nm.n]) : mw ? rich(mwBlurb(q)) : q[DS] ? rich(q[DS]) : "";
   const fix = t => t.replace(/^Redshift ([\d.]+)(.*?): its light left it (.*)$/, (m, zz, src, rest) => "Redshift " + zz + src + ": the expanding universe has stretched its light by a factor of " + (1 + +zz).toFixed(2) + " since it left, " + rest);
   const pro = txt(q, q[EV]).map(fix), con = txt(q, q[EA]).map(fix), nt = NT == null ? [] : txt(q, q[NT]);
