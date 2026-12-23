@@ -10,7 +10,6 @@ const NAV = [
   ["/publications/", "Publications"],
   ["/astrophotography/", "Astrophotography"],
   ["/projects/", "Projects"],
-  ["/interests/", "Interests"],
   ["/cv/", "CV"],
   ["/contact/", "Contact"],
 ];

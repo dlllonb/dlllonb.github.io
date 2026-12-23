@@ -8,7 +8,7 @@ Plain HTML, CSS, and JavaScript with no framework or build step.
 
 ```
 index.html              home (rotating astrophoto background)
-<page>/index.html       about, research, publications, astrophotography, projects, interests, cv, contact
+<page>/index.html       about, research, publications, astrophotography, projects, cv, contact
 404.html
 assets/css/site.css     all styles; design tokens at the top
 assets/js/site.js       shared header/nav/footer (edit NAV and LINKS here)
