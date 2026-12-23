@@ -89,21 +89,20 @@ const shortOf = q => { const t = titleOf(q), k = kindOf(q); return t == k ? k + 
 // spatial index, shared by every viewer on the page
 const byCat = {}; rows.forEach((q, i) => (byCat[q[C]] = byCat[q[C]] || []).push(i));
 const big = rows.map((q, i) => i).filter(i => Math.max(rows[i][R] || 0, rows[i][R2] || 0) > 24);
-const CELL = 32; let GW = 0, grid = new Map();
-function buildGrid() { GW = Math.ceil(W / CELL); grid = new Map(); rows.forEach((q, i) => { const k = Math.floor(q[X] / CELL) + Math.floor(q[Y] / CELL) * GW; (grid.get(k) || grid.set(k, []).get(k)).push(i); }); }
+const CELL = 32; let GW = 0, grid = new Map(), gridAng = null;
+function buildGrid() { gridAng = ANG; GW = Math.ceil(W / CELL); grid = new Map(); rows.forEach((q, i) => { const k = Math.floor(q[X] / CELL) + Math.floor(q[Y] / CELL) * GW; (grid.get(k) || grid.set(k, []).get(k)).push(i); }); }
 // Turned view (overlay layout): the image can be shown turned by ANG degrees (clockwise) about its centre, so the galaxy's long axis lies
 // along the screen's diagonal (bestAngle). The shown frame is the turned image's bounding box, W x H; every x, y used for drawing and
 // picking (objects, named objects, the grid) is in shown coordinates, recomputed from the originals on each turn. drawPic draws the
 // image with the same turn; clamp keeps the screen inside the turned image, so no corner ever shows.
 let W = W0, H = H0, ANG = 0, CS = 1, SN = 0;
 const XY0 = rows.map(q => [q[X], q[Y]]), NM0 = D.named.map(n => ({x: n.x, y: n.y, ell: n.ell && n.ell.slice()}));
-function setAngle(deg) {
-  if (deg == ANG) return;
+function setAngle(deg, noGrid) {      // noGrid: mid-animation (the grid is rebuilt when the turn ends; hover is off meanwhile)
   const r = deg * Math.PI / 180, c = Math.cos(r), sn = Math.sin(r), w = W0 * Math.abs(c) + H0 * Math.abs(sn), h = W0 * Math.abs(sn) + H0 * Math.abs(c);
   const f = (x, y) => { const dx = x - W0 / 2, dy = y - H0 / 2; return [c * dx - sn * dy + w / 2, sn * dx + c * dy + h / 2]; };
   rows.forEach((q, i) => { const [a, b] = f(XY0[i][0], XY0[i][1]); q[X] = a; q[Y] = b; });
   D.named.forEach((n, i) => { const o = NM0[i], [a, b] = f(o.x, o.y); n.x = a; n.y = b; if (o.ell) n.ell = [o.ell[0], o.ell[1], o.ell[2] + deg]; });
-  ANG = deg; CS = c; SN = sn; W = w; H = h; buildGrid();
+  ANG = deg; CS = c; SN = sn; W = w; H = h; if (!noGrid) buildGrid();
 }
 buildGrid();
 function findIndex(text) {      // -> row index, a named object, or null
@@ -168,11 +167,43 @@ function fitAt(deg, w, h) {
   const t = (ELL0[2] + deg) * Math.PI / 180, ex = Math.hypot(ELL0[0] * Math.cos(t), ELL0[1] * Math.sin(t)), ey = Math.hypot(ELL0[0] * Math.sin(t), ELL0[1] * Math.cos(t));
   return Math.min(w / (2 * ex * sc), h / (2 * ey * sc));
 }
-function bestAngle() {
-  if (!overlay || !ELL0) return 0;
-  const w = aw(), h = vh, base = h > w * 1.15 ? 90 : 0; let best = base, bf = fitAt(base, w, h) * 1.03;
+function firstAngle(w, h) {       // opening choice: base 0 (or 90 on portrait screens) plus the best tilt in -10..+35, if it fits 3% better
+  const base = h > w * 1.15 ? 90 : 0; let best = base, bf = fitAt(base, w, h) * 1.03;
   for (let d = -10; d <= 35; d++) { const f = fitAt(base + d, w, h); if (f > bf) { bf = f; best = base + d; } }
   return best;
+}
+function bestAngle(cur) {         // cur == null: opening choice. Otherwise (resizing) follow the optimum next to the current angle, so the image
+  if (!overlay || !ELL0) return 0;   // turns gradually; switch to the opening choice only if it fits clearly (5%) better
+  const w = aw(), h = vh, fit = a => fitAt(a, w, h);
+  if (cur == null) return firstAngle(w, h);
+  let a = cur;
+  for (const st of [4, 1, 0.25]) for (let n = 0; n < 200; n++) { const f0 = fit(a), up = fit(a + st), dn = fit(a - st); if (up > f0 && up >= dn) a += st; else if (dn > f0) a -= st; else break; }
+  const m = Math.round(a / 90) * 90; if (Math.abs(a - m) <= 12 && fit(m) * 1.03 >= fit(a)) a = m;      // no needless small tilt (as when opening)
+  const g = firstAngle(w, h);                  // always upright (-10..125): coming back from portrait the image turns back the way it came
+  if (a < -45 || a > 135) a = g;               // never drift toward upside down
+  return fit(g) > fit(a) * 1.05 ? g : a;
+}
+// smooth turns: the angle eases toward its target (time constant 300 ms, at most 200 degrees a second) while the target follows the window; the scale follows the
+// angle (at the opening zoom it stays at the opening zoom, otherwise it only grows as needed), and the image point at the centre stays put
+let angT = 0, angRaf = 0, angLast = 0;
+function centreImg() { const cx = (aw() / 2 - ox) / s - W / 2, cy = (vh / 2 - oy) / s - H / 2; return [CS * cx + SN * cy + W0 / 2, -SN * cx + CS * cy + H0 / 2]; }
+function applyTurn(a, final) {
+  const u = centreImg(), atMin = s <= coverS() * 1.002;
+  setAngle(a, !final); const ns = atMin ? coverS() : Math.max(s, coverS());
+  if (!user) { const [cx, cy] = startCentre(); setView(ns, cx, cy); }
+  else { const dx = u[0] - W0 / 2, dy = u[1] - H0 / 2; setView(ns, CS * dx - SN * dy + W / 2, SN * dx + CS * dy + H / 2); }
+  scaleBar();
+}
+function turnTo(target) {
+  angT = target; if (Math.abs(target - ANG) < 0.05 && !angRaf) return;
+  if (reduce) { applyTurn(target, true); return; }
+  hov = -1; if (!angRaf) { angLast = performance.now(); angRaf = requestAnimationFrame(turnStep); }
+}
+function turnStep(t) {
+  const dt = Math.max(0, Math.min(64, t - angLast)); angLast = t; const d = angT - ANG;
+  if (Math.abs(d) < 0.05) { angRaf = 0; applyTurn(angT, true); return; }
+  const st = d * (1 - Math.exp(-dt / 300)), cap = 0.2 * dt;
+  applyTurn(ANG + Math.max(-cap, Math.min(cap, st)), false); angRaf = requestAnimationFrame(turnStep);
 }
 function clamp() {      // keep the image on screen; while an overlay card is open the image may slide out from under it
   if (overlay) {        // overlay: keep the whole screen inside the (turned) image. Work in the image's own frame, about its centre:
@@ -219,13 +250,12 @@ function resize() {
   layout();
   // overlay: turn the image to the best angle for this screen; after a resize, only once it has settled (and the angle changed by 3+
   // degrees), then start again from the opening view. In between, the current angle still keeps every corner out of view.
-  if (overlay && first) setAngle(bestAngle());
-  else if (overlay) { clearTimeout(tiltT); tiltT = setTimeout(() => { const a = bestAngle(); if (Math.abs(a - ANG) >= 3) { setAngle(a); hov = -1; startView(); scaleBar(); } }, 300); }
+  if (overlay && first) setAngle(bestAngle(null));
   if (first || !user) startView(); else setView(Math.max(s, minS()), cx, cy);
   if (card.classList.contains("show")) pad = pads();
   scaleBar(); if (first) fromHash();
+  if (overlay && !first) turnTo(bestAngle(angRaf ? angT : ANG));       // ease toward the angle that suits the new shape
 }
-let tiltT = 0;
 new ResizeObserver(resize).observe(root);
 function zoomAt(f, px, py) {
   cancelAnimationFrame(anim); user = true;
@@ -318,6 +348,7 @@ function scaleBar() {
 const pickable = i => { const q = rows[i]; if (q[C] == "mw" && mode == "bg") return false; if (i == sel || q[C] == "nuc") return true;
   if (labels && on[q[C]]) return true; return (visOf(i) || 0) >= 3; };
 function pick(px, py, tol) {
+  if (gridAng !== ANG) buildGrid();      // mid-turn the grid is stale: rebuild on demand
   const ix = (px - ox) / s, iy = (py - oy) / s, rad = Math.max(tol, 40 * s) / s;
   let best = -1, bs = Infinity;
   const test = i => {
@@ -475,7 +506,7 @@ root.addEventListener("pointermove", () => idle()); root.addEventListener("keydo
 root.addEventListener("pointerdown", () => { touched = true; idle(); }, true); root.addEventListener("wheel", () => { touched = true; }, {passive: true, capture: true});
 const inImage = c => !wide || c.x < aw();
 let mp = null;               // last mouse position over the canvas, so the hover follows zoom, view and label changes
-function hoverAt(c) { if (!c || root.classList.contains("intro")) return; const h = inImage(c) ? pick(c.x, c.y, 8) : -1; if (h != hov) { hov = h; draw(); } cv.classList.toggle("hot", h >= 0); }
+function hoverAt(c) { if (!c || root.classList.contains("intro") || angRaf) return; const h = inImage(c) ? pick(c.x, c.y, 8) : -1; if (h != hov) { hov = h; draw(); } cv.classList.toggle("hot", h >= 0); }
 cv.addEventListener("pointerdown", e => { cancelAnimationFrame(anim); cv.setPointerCapture(e.pointerId); ptrs.set(e.pointerId, pos(e)); moved = false;
   if (ptrs.size == 2) { const [a, b] = [...ptrs.values()]; pinch0 = Math.hypot(a.x - b.x, a.y - b.y); } });
 cv.addEventListener("pointermove", e => {
