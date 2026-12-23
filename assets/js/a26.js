@@ -91,16 +91,19 @@ const byCat = {}; rows.forEach((q, i) => (byCat[q[C]] = byCat[q[C]] || []).push(
 const big = rows.map((q, i) => i).filter(i => Math.max(rows[i][R] || 0, rows[i][R2] || 0) > 24);
 const CELL = 32; let GW = 0, grid = new Map();
 function buildGrid() { GW = Math.ceil(W / CELL); grid = new Map(); rows.forEach((q, i) => { const k = Math.floor(q[X] / CELL) + Math.floor(q[Y] / CELL) * GW; (grid.get(k) || grid.set(k, []).get(k)).push(i); }); }
-// Portrait screens (overlay layout) show the image turned 90 degrees clockwise, so the galaxy's long axis runs closer to the screen's long
-// axis. W, H are the dimensions of the image as shown; every x, y (objects, named objects, the grid) is in those shown coordinates:
-// turned, (x, y) -> (H0 - y, x). The image itself is drawn with the same turn (drawPic).
-let W = W0, H = H0, ROT = false;
-function setRot(v) {
-  if (v == ROT) return; ROT = v;
-  const f = v ? (x, y) => [H0 - y, x] : (x, y) => [y, H0 - x];
-  rows.forEach(q => { const [a, b] = f(q[X], q[Y]); q[X] = a; q[Y] = b; });
-  D.named.forEach(n => { const [a, b] = f(n.x, n.y); n.x = a; n.y = b; if (n.ell) n.ell = [n.ell[0], n.ell[1], n.ell[2] + (v ? 90 : -90)]; });
-  W = v ? H0 : W0; H = v ? W0 : H0; buildGrid();
+// Turned view (overlay layout): the image can be shown turned by ANG degrees (clockwise) about its centre, so the galaxy's long axis lies
+// along the screen's diagonal (bestAngle). The shown frame is the turned image's bounding box, W x H; every x, y used for drawing and
+// picking (objects, named objects, the grid) is in shown coordinates, recomputed from the originals on each turn. drawPic draws the
+// image with the same turn; clamp keeps the screen inside the turned image, so no corner ever shows.
+let W = W0, H = H0, ANG = 0, CS = 1, SN = 0;
+const XY0 = rows.map(q => [q[X], q[Y]]), NM0 = D.named.map(n => ({x: n.x, y: n.y, ell: n.ell && n.ell.slice()}));
+function setAngle(deg) {
+  if (deg == ANG) return;
+  const r = deg * Math.PI / 180, c = Math.cos(r), sn = Math.sin(r), w = W0 * Math.abs(c) + H0 * Math.abs(sn), h = W0 * Math.abs(sn) + H0 * Math.abs(c);
+  const f = (x, y) => { const dx = x - W0 / 2, dy = y - H0 / 2; return [c * dx - sn * dy + w / 2, sn * dx + c * dy + h / 2]; };
+  rows.forEach((q, i) => { const [a, b] = f(XY0[i][0], XY0[i][1]); q[X] = a; q[Y] = b; });
+  D.named.forEach((n, i) => { const o = NM0[i], [a, b] = f(o.x, o.y); n.x = a; n.y = b; if (o.ell) n.ell = [o.ell[0], o.ell[1], o.ell[2] + deg]; });
+  ANG = deg; CS = c; SN = sn; W = w; H = h; buildGrid();
 }
 buildGrid();
 function findIndex(text) {      // -> row index, a named object, or null
@@ -154,8 +157,30 @@ if (playIntro) { loadFull("stars"); loadFull("bg"); } else { loadFull("bg"); set
 // ---------- view (the image area is the root minus the side panel on wide screens)
 const aw = () => vw - (wide ? pw : 0);
 // overlay: the image always overfills the screen by 5%, so no edge of the frame is ever in view
-const coverS = () => Math.max(aw() / W, vh / H) * (overlay ? 1.05 : 1), minS = () => overlay ? coverS() : Math.min(aw() / W, vh / H);
+// (for a turned image: the smallest scale at which the screen, turned back into the image's frame, still fits inside the image)
+const coverS = () => Math.max((aw() * Math.abs(CS) + vh * Math.abs(SN)) / W0, (aw() * Math.abs(SN) + vh * Math.abs(CS)) / H0) * (overlay ? 1.05 : 1);
+const minS = () => overlay ? coverS() : Math.min(aw() / W, vh / H);
+// the angle (whole degrees) at which the galaxy's outline fits this screen best, allowing for the zoom a turn needs; portrait screens
+// start from a quarter turn. A tilt is used only if it fits clearly better (3%) than none.
+const ELL0 = (NM0.find(n => n.ell) || {}).ell;
+function fitAt(deg, w, h) {
+  const r = deg * Math.PI / 180, c = Math.abs(Math.cos(r)), sn = Math.abs(Math.sin(r)), sc = Math.max((w * c + h * sn) / W0, (w * sn + h * c) / H0) * 1.05;
+  const t = (ELL0[2] + deg) * Math.PI / 180, ex = Math.hypot(ELL0[0] * Math.cos(t), ELL0[1] * Math.sin(t)), ey = Math.hypot(ELL0[0] * Math.sin(t), ELL0[1] * Math.cos(t));
+  return Math.min(w / (2 * ex * sc), h / (2 * ey * sc));
+}
+function bestAngle() {
+  if (!overlay || !ELL0) return 0;
+  const w = aw(), h = vh, base = h > w * 1.15 ? 90 : 0; let best = base, bf = fitAt(base, w, h) * 1.03;
+  for (let d = -10; d <= 35; d++) { const f = fitAt(base + d, w, h); if (f > bf) { bf = f; best = base + d; } }
+  return best;
+}
 function clamp() {      // keep the image on screen; while an overlay card is open the image may slide out from under it
+  if (overlay) {        // overlay: keep the whole screen inside the (turned) image. Work in the image's own frame, about its centre:
+    const w = aw(), cx = (w / 2 - ox) / s - W / 2, cy = (vh / 2 - oy) / s - H / 2, hw = w / 2 / s, hh = vh / 2 / s, c = CS, sn = SN;
+    const ex = hw * Math.abs(c) + hh * Math.abs(sn), ey = hw * Math.abs(sn) + hh * Math.abs(c), mx = Math.max(0, W0 / 2 - ex), my = Math.max(0, H0 / 2 - ey);
+    const ux = Math.max(-mx, Math.min(mx, c * cx + sn * cy)), uy = Math.max(-my, Math.min(my, -sn * cx + c * cy));
+    ox = w / 2 - (c * ux - sn * uy + W / 2) * s; oy = vh / 2 - (sn * ux + c * uy + H / 2) * s; return;
+  }
   const w = aw(), iw = W * s, ih = H * s, cx = (w - iw) / 2, cy = (vh - ih) / 2, px = wide ? 0 : pad[0], py = wide ? 0 : pad[1];
   ox = Math.min(Math.max(0, cx), Math.max(Math.min(w - px - iw, cx), ox));
   oy = Math.min(Math.max(0, cy), Math.max(Math.min(vh - py - ih, cy), oy));
@@ -175,8 +200,10 @@ function settle() { const a = [ox, oy]; clamp(); const b = [ox, oy]; if (a[0] ==
 // start: fill the image area; on a portrait screen centre on the trio M31 + M32 + M110
 const trio = D.named.filter(n => /M31|M32|M110/.test(n.n));
 function startCentre() {
+  const m31 = D.named.find(n => n.ell);
+  if (overlay && m31) return [m31.x, m31.y];          // overlay: the galaxy's centre
   let cx = W / 2, cy = H / 2;
-  if (vh > aw() * 1.15 && trio.length && !ROT) { cx = (Math.min(...trio.map(n => n.x - n.r - 120)) + Math.max(...trio.map(n => n.x + n.r))) / 2; cy = (Math.min(...trio.map(n => n.y)) + Math.max(...trio.map(n => n.y + n.r))) / 2; }
+  if (vh > aw() * 1.15 && trio.length) { cx = (Math.min(...trio.map(n => n.x - n.r - 120)) + Math.max(...trio.map(n => n.x + n.r))) / 2; cy = (Math.min(...trio.map(n => n.y)) + Math.max(...trio.map(n => n.y + n.r))) / 2; }
   return [cx, cy];
 }
 function startView() { const [cx, cy] = startCentre(); setView(coverS(), cx, cy); }
@@ -190,12 +217,15 @@ function resize() {
   const first = !vw, cx = first ? 0 : (aw() / 2 - ox) / s, cy = first ? 0 : (vh / 2 - oy) / s;
   dpr = Math.min(window.devicePixelRatio || 1, 2); vw = r.width; vh = r.height; cv.width = Math.round(vw * dpr); cv.height = Math.round(vh * dpr);
   layout();
-  let flip = false;      // overlay: turn the image on portrait screens (and back), then start again from the opening view
-  if (overlay) { const want = vh > vw * 1.15; if (want != ROT) { setRot(want); flip = true; hov = -1; } }
-  if (first || !user || flip) startView(); else setView(Math.max(s, minS()), cx, cy);
+  // overlay: turn the image to the best angle for this screen; after a resize, only once it has settled (and the angle changed by 3+
+  // degrees), then start again from the opening view. In between, the current angle still keeps every corner out of view.
+  if (overlay && first) setAngle(bestAngle());
+  else if (overlay) { clearTimeout(tiltT); tiltT = setTimeout(() => { const a = bestAngle(); if (Math.abs(a - ANG) >= 3) { setAngle(a); hov = -1; startView(); scaleBar(); } }, 300); }
+  if (first || !user) startView(); else setView(Math.max(s, minS()), cx, cy);
   if (card.classList.contains("show")) pad = pads();
   scaleBar(); if (first) fromHash();
 }
+let tiltT = 0;
 new ResizeObserver(resize).observe(root);
 function zoomAt(f, px, py) {
   cancelAnimationFrame(anim); user = true;
@@ -224,9 +254,9 @@ function tag(t, x, y, size, col, sans) {
   ctx.font = (sans ? "500 " : "600 ") + size + "px " + css(sans ? "--sans" : "--serif"); ctx.textBaseline = "middle"; ctx.lineJoin = "round";
   ctx.lineWidth = sans ? 3 : 4; ctx.strokeStyle = "rgba(0,0,0,.75)"; ctx.strokeText(t, x, y); ctx.fillStyle = col || "#fff"; ctx.fillText(t, x, y);
 }
-function drawPic(im) {          // the image at the current view, turned 90 degrees clockwise when ROT
-  if (!ROT) { ctx.drawImage(im, ox, oy, W * s, H * s); return; }
-  ctx.save(); ctx.translate(ox + H0 * s, oy); ctx.rotate(Math.PI / 2); ctx.drawImage(im, 0, 0, W0 * s, H0 * s); ctx.restore();
+function drawPic(im) {          // the image at the current view, turned by ANG about its centre
+  if (!ANG) { ctx.drawImage(im, ox, oy, W * s, H * s); return; }
+  ctx.save(); ctx.translate(ox + W * s / 2, oy + H * s / 2); ctx.rotate(ANG * Math.PI / 180); ctx.drawImage(im, -W0 * s / 2, -H0 * s / 2, W0 * s, H0 * s); ctx.restore();
 }
 function render() {
   if (kbd && document.activeElement == cv) setTimeout(() => { const x = aw() / 2, y = vh / 2; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.strokeStyle = "rgba(255,255,255,.8)"; ctx.lineWidth = 1.5; ctx.beginPath();
@@ -587,6 +617,6 @@ if (playIntro) {
 }
 if (window.self === window.top && root.parentElement === document.body) cv.focus({preventScroll: true});
 const back = $(".back"); if (back && root.dataset.back) { back.href = root.dataset.back; back.hidden = false; }
-root.a26 = {img, sm, rows, get mode() { return mode; }, get view() { return {s, ox, oy, vw, vh, wide, pw, W, H, rot: ROT}; }, select, show, setView, find: findIndex, setMode, setLabels, pick, pickable, ringR, radOf};   // inspection hook (tests)
+root.a26 = {img, sm, rows, get mode() { return mode; }, get view() { return {s, ox, oy, vw, vh, wide, pw, W, H, ang: ANG}; }, select, show, setView, find: findIndex, setMode, setLabels, pick, pickable, ringR, radOf};   // inspection hook (tests)
 }
 })();
