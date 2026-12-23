@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Science · Astrophotography · Dillon Bass</title>
+  <meta name="description" content="Science with a backyard telescope: variable star light curves, stellar spectra, the redshift of quasar 3C 273, a supernova, the jet of M87 and asteroids.">
+  <meta property="og:title" content="Science with a backyard telescope · Dillon Bass">
+  <meta property="og:image" content="https://dlllonb.github.io/assets/img/astro/fig/snr-stages-1200.webp">
+  <link rel="icon" href="/favicon.ico">
+  <link rel="stylesheet" href="/assets/css/site.css">
+  <link rel="stylesheet" href="/assets/css/astro.css">
+  <script type="module" src="/assets/js/site.js"></script>
+  <script type="module" src="/assets/js/gallery.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header"></header>
+
+  <main id="main">
+    <div class="page-banner" style="--banner: url('/assets/img/astro/veil-1600.webp')">
+      <div class="inner">
+        <h1>Science</h1>
+        <p>What a backyard telescope can measure, besides making pretty pictures.</p>
+      </div>
+    </div>
+    <nav class="subnav" aria-label="Astrophotography">
+      <ul>
+        <li><a href="/astrophotography/">Gallery</a></li>
+        <li><a href="/astrophotography/andromeda/">Andromeda, interactive</a></li>
+        <li><a href="/astrophotography/galaxies/">Galaxy collection</a></li>
+        <li><a href="/astrophotography/science/" aria-current="page">Science</a></li>
+        <li><a href="/astrophotography/equipment/">Equipment &amp; process</a></li>
+      </ul>
+    </nav>
+
+    <div class="content article">
+      <p class="lede">A lot of what professional astronomers measure (how bright a star is and how that changes, what it's made of, how fast something is moving away from us) can be measured from a backyard too, just less precisely. These are projects I did with my own telescope and camera, mostly in 2020 and 2021, with my own code for the analysis.</p>
+      <ul class="toc" aria-label="On this page">
+        <li><a href="#variable-stars">Variable stars</a></li>
+        <li><a href="#spectra">Star spectra</a></li>
+        <li><a href="#quasar">A quasar's redshift</a></li>
+        <li><a href="#supernova">A supernova</a></li>
+        <li><a href="#m87">M87's jet</a></li>
+        <li><a href="#remnants">Supernova remnants</a></li>
+        <li><a href="#asteroids">Asteroids</a></li>
+      </ul>
+
+      <!-- ===== Photometry ===== -->
+      <section id="variable-stars">
+        <p class="kicker">Photometry</p>
+        <h2>Light curves of variable stars</h2>
+        <div class="split wide-fig rev">
+          <figure data-fig="phot-field" class="plain" data-alt="Brightness of SW Andromedae and five comparison stars over one night">
+            <figcaption>One night on SW Andromedae (blue). It fades steadily while the five comparison stars stay flat, which is how you know the change is the star and not the sky.</figcaption>
+          </figure>
+          <div>
+            <p>The goal here was to measure how a variable star's brightness changes over a night using only my own images and code, and eventually to get precise enough to catch an exoplanet passing in front of its star.</p>
+            <p>The raw data was a few hundred 60-second frames of one patch of sky, all from a single night. After aligning and cropping them in PixInsight, I wrote Python code to find the stars in every frame, measure how much light each one gives off above the sky background, and follow those numbers through the night.</p>
+          </div>
+        </div>
+        <p>For a star that doesn't vary, that should give a flat line. It doesn't, at least not at first. As a star sinks toward the horizon its light passes through more and more air, so it gets fainter, and how much light the camera records depends on conditions that change through the night. To take all of that out, the code compares the variable star to nearby comparison stars whose brightness is already known (from the AAVSO). Anything that affects all of them equally cancels, and what's left is the star itself.</p>
+        <div class="figrow">
+          <figure data-fig="phot-bg" class="plain" data-alt="Scatter of background-subtracted sky measurements around zero" data-w="640">
+            <figcaption>A sanity check: measuring empty sky the same way as a star should give zero. It does, on average, and the spread around zero sets a floor on the uncertainty. The gap is the meridian flip, when the mount stops to swap sides so the telescope doesn't run into the tripod.</figcaption>
+          </figure>
+          <figure data-fig="phot-centroid" class="plain" data-alt="A star's pixels with its calculated center" data-w="640">
+            <figcaption>Finding a star's center by averaging the positions of its brightest pixels. Stars get a bit misshapen toward the edges of the frame, so this works best near the middle.</figcaption>
+          </figure>
+        </div>
+        <h3>The results</h3>
+        <div class="figrow">
+          <figure data-fig="phot-swand-tess" class="plain" data-alt="SW Andromedae light curve compared with TESS data" data-w="640">
+            <figcaption><b>SW Andromedae</b>, an RR Lyrae star that pulses every 0.44 days, against data from NASA's TESS satellite (line). One night covers only part of a cycle, but the fading matches.</figcaption>
+          </figure>
+          <figure data-fig="phot-szlyn" class="plain" data-alt="SZ Lyncis light curve with three peaks" data-w="640">
+            <figcaption><b>SZ Lyncis</b>, a delta Scuti star that pulses about every 2.9 hours, so three full cycles fit into one night.</figcaption>
+          </figure>
+        </div>
+        <p>Both curves match the published ones pretty well, but there's room for improvement. The first peak of SZ Lyncis looks brighter than the other two, and that is almost certainly the atmosphere or the calibration, not the star. I also took the data without a filter, so the magnitudes don't line up exactly with any standard system. From the scatter, the method is good to about 0.1 magnitudes. Most exoplanets dim their star by 1% or less (about 0.01 magnitudes), so that's not quite enough yet, but it isn't out of the question with better data. (A few years later I did end up working on exoplanets for real, with TESS data, which is a lot easier than building the telescope yourself.)</p>
+      </section>
+
+      <!-- ===== Spectroscopy ===== -->
+      <section id="spectra">
+        <p class="kicker">Spectroscopy</p>
+        <h2>Splitting starlight</h2>
+        <div class="split">
+          <div>
+            <p>A diffraction grating (a filter ruled with very fine, closely spaced lines) in front of the camera spreads each star's light out into a little rainbow: its spectrum. The overall shape of that spectrum depends on how hot the star is, and the dips in it are fingerprints of the elements in the star's atmosphere absorbing very specific colors of light.</p>
+            <p>The star itself shows up as a dot, with its spectrum stretched out next to it. Measuring the brightness along that stretch, and calibrating it against the known positions of a few lines, turns it into a graph of brightness against wavelength.</p>
+          </div>
+          <figure data-fig="spec-stars" data-alt="Stars with their spectra spread out into short rainbows">
+            <figcaption>Bright stars and their spectra, straight off the camera.</figcaption>
+          </figure>
+        </div>
+        <figure class="fig-wide" data-fig="spec-annotated" data-alt="Annotated spectra of Alpheratz, Betelgeuse, Deneb and Capella" data-w="1200" data-sizes="(max-width: 1100px) 100vw, 1060px">
+          <figcaption>Four bright stars, measured from my own spectra. Alpheratz has strong hydrogen lines. Betelgeuse, a cool red supergiant, is shaped by molecules like titanium oxide that only survive in cool stars. Deneb's hydrogen-beta line stands out, and Capella shows quite a bit of iron.</figcaption>
+        </figure>
+        <div class="figrow three">
+          <figure data-fig="spec-balmer" class="plain" data-alt="A stellar spectrum with the hydrogen Balmer lines marked" data-w="640">
+            <figcaption>The hydrogen Balmer lines (vertical markers), each lining up with a dip in the spectrum.</figcaption>
+          </figure>
+          <figure data-fig="spec-alphecca" class="plain" data-alt="Alphecca's spectrum compared with a reference A0V spectrum" data-w="640">
+            <figcaption>Alphecca (red) against a reference spectrum for its type of star (blue). Mine falls off at both ends because the camera isn't equally sensitive to every color, but the lines are in the right places.</figcaption>
+          </figure>
+          <figure data-fig="spec-rasalgethi" data-alt="Rasalgethi's spectrum compared with a professional M5 III spectrum" data-w="640">
+            <figcaption>Rasalgethi, a red giant, against a professional spectrum of the same kind of star. The wavy shape comes from molecules in its cool atmosphere.</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- ===== Quasar ===== -->
+      <section id="quasar">
+        <p class="kicker">Redshift</p>
+        <h2>How far away is a quasar?</h2>
+        <p>3C 273 was the first quasar ever identified, and it is still the brightest one in the sky. A quasar is the very bright center of a distant galaxy, powered by gas falling into a supermassive black hole. Even so, at magnitude 12.9 it just looks like a faint star.</p>
+        <figure class="fig-wide" data-fig="q-spectrum" data-alt="Raw spectra of 3C 273 and nearby stars" data-w="1200" data-sizes="(max-width: 1100px) 100vw, 1060px">
+          <figcaption>The raw data: 3C 273 and a few stars, each spread into a line by the grating.</figcaption>
+        </figure>
+        <div class="split">
+          <div>
+            <p>Its spectrum gives it away. Hydrogen-gamma, a line that should be at 434&nbsp;nm, shows up at 501.7&nbsp;nm, stretched toward the red by the expansion of the universe. That's a redshift of 0.156, within about 1% of the published value of 0.158.</p>
+            <p>From the redshift, 3C 273 is moving away from us at about 46,700&nbsp;km/s, or 16% of the speed of light, and Hubble's law puts it around 690 megaparsecs away. The light I recorded left it about 2.3 billion years ago, when the only life on Earth was single-celled.</p>
+          </div>
+          <figure data-fig="q-compare" class="plain" data-alt="The spectrum of 3C 273 compared with the star Alphecca" data-w="640">
+            <figcaption>3C 273 (blue) against the ordinary star Alphecca (red). The quasar's bumps don't match anything a star does.</figcaption>
+          </figure>
+        </div>
+        <div class="stats">
+          <div class="stat"><b>z = 0.156</b><span>measured redshift (published: 0.158)</span></div>
+          <div class="stat"><b>46,700 km/s</b><span>how fast it's moving away</span></div>
+          <div class="stat"><b>2.3 billion</b><span>light-years away</span></div>
+        </div>
+      </section>
+
+      <!-- ===== Supernova ===== -->
+      <section id="supernova">
+        <p class="kicker">Transients</p>
+        <h2>A supernova in another galaxy</h2>
+        <div class="split rev">
+          <figure data-fig="sn-annotated" data-alt="Annotated image of supernova SN 2020uxz in the galaxy NGC 514" data-w="640">
+            <figcaption>SN 2020uxz, the dot between the red marks, next to the core of NGC 514. Nine 90-second exposures from December 2020.</figcaption>
+          </figure>
+          <div>
+            <p>A supernova is a single star exploding, and for a few weeks it can shine about as brightly as the whole galaxy around it. SN 2020uxz went off in NGC 514, a spiral galaxy more than 100 million light-years away.</p>
+            <p>In my image it's a small dot just off the galaxy's core. It doesn't look like much, but it is a single star, at a distance where the entire galaxy is a faint smudge.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== M87 ===== -->
+      <section id="m87">
+        <p class="kicker">Black holes</p>
+        <h2>The jet of M87</h2>
+        <div class="split">
+          <div>
+            <p>M87 is the giant elliptical galaxy at the center of the Virgo Cluster, about 53 million light-years away, and its central black hole was the first one ever imaged (by the Event Horizon Telescope, in 2019). That black hole drives a jet of particles moving at nearly the speed of light, about 5,000 light-years long.</p>
+            <p>From here, the jet is only about 20 arcseconds long, which is around nine pixels in my images. But it's there: a short spike sticking out of the galaxy's bright core, from ninety 30-second exposures.</p>
+          </div>
+          <figure data-fig="m87-jet" data-alt="Annotated image of M87 with its jet marked" data-w="640">
+            <figcaption>M87 and its jet, March 2021.</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- ===== Remnants ===== -->
+      <section id="remnants">
+        <p class="kicker">Stellar death</p>
+        <h2>Supernova remnants, young to old</h2>
+        <div class="split wide-fig">
+          <figure data-fig="snr-stages" data-alt="The Crab Nebula, the Jellyfish Nebula and the Cygnus Loop" data-w="900">
+            <figcaption>Top left, the Crab Nebula. Top right, the Jellyfish Nebula. Bottom, the Cygnus Loop.</figcaption>
+          </figure>
+          <div>
+            <p>What's left after a supernova keeps expanding for tens of thousands of years. These three are at different stages. The Crab exploded in 1054&nbsp;AD and is still a compact, bright cloud. The Jellyfish is somewhere between 3,000 and 30,000 years old (the estimates vary a lot). The Cygnus Loop is 10,000 to 20,000 years old, and has spread into thin filaments covering about six full Moons of sky.</p>
+            <p>All three are in the <a href="/astrophotography/#crab">gallery</a> in full.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== Asteroids ===== -->
+      <section id="asteroids">
+        <p class="kicker">The solar system</p>
+        <h2>Asteroids on the move</h2>
+        <p>An asteroid looks just like a star in a single frame. Put a series of frames together, though, and it's the one point of light that moves. These are some of the bigger ones in the main belt between Mars and Jupiter.</p>
+        <div class="figrow">
+          <figure data-fig="ast-europa" data-alt="Asteroid 52 Europa moving against the stars" data-w="400" data-sizes="(max-width: 600px) 100vw, 400px">
+            <figcaption><b>52 Europa</b>, one of the largest asteroids, about 300&nbsp;km across.</figcaption>
+          </figure>
+          <figure data-fig="ast-laetitia" data-alt="Asteroid 39 Laetitia moving against the stars" data-w="500" data-sizes="(max-width: 600px) 100vw, 400px">
+            <figcaption><b>39 Laetitia</b>, about 160&nbsp;km across.</figcaption>
+          </figure>
+          <figure data-fig="ast-eurynome" data-alt="Asteroid 79 Eurynome moving against the stars" data-w="300" data-sizes="(max-width: 600px) 100vw, 400px">
+            <figcaption><b>79 Eurynome</b>, about 65&nbsp;km across.</figcaption>
+          </figure>
+          <figure data-fig="ast-psyche" data-alt="Asteroid 16 Psyche shown in two frames" data-w="640" data-sizes="(max-width: 600px) 100vw, 400px">
+            <figcaption><b>16 Psyche</b>, which may be the exposed metal core of a shattered planet. NASA's Psyche mission is on its way there now.</figcaption>
+          </figure>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer"></footer>
+</body>
+</html>

@@ -1,0 +1,254 @@
+{
+  "base": "/assets/img/astro/fig/",
+  "images": [
+    {
+      "id": "rig",
+      "widths": [
+        640,
+        1200
+      ],
+      "aspect": 0.75
+    },
+    {
+      "id": "nina",
+      "widths": [
+        640,
+        1200,
+        1800
+      ],
+      "aspect": 1.7811
+    },
+    {
+      "id": "proc-single",
+      "widths": [
+        697
+      ],
+      "aspect": 1.0
+    },
+    {
+      "id": "proc-stack",
+      "widths": [
+        632
+      ],
+      "aspect": 1.0
+    },
+    {
+      "id": "proc-color",
+      "widths": [
+        616
+      ],
+      "aspect": 0.9968
+    },
+    {
+      "id": "proc-subjective",
+      "widths": [
+        640,
+        1043
+      ],
+      "aspect": 1.2566
+    },
+    {
+      "id": "proc-starless",
+      "widths": [
+        640,
+        1200,
+        1800
+      ],
+      "aspect": 1.4748
+    },
+    {
+      "id": "m42-progress",
+      "widths": [
+        640,
+        1200,
+        1800,
+        2400
+      ],
+      "aspect": 5.0808
+    },
+    {
+      "id": "palettes",
+      "widths": [
+        640,
+        1200,
+        1487
+      ],
+      "aspect": 1.809
+    },
+    {
+      "id": "ha-oiii",
+      "widths": [
+        640,
+        800
+      ],
+      "aspect": 1.6293,
+      "anim": true
+    },
+    {
+      "id": "planets",
+      "widths": [
+        640,
+        1200,
+        1800,
+        2400
+      ],
+      "aspect": 3.4014
+    },
+    {
+      "id": "spec-stars",
+      "widths": [
+        640,
+        1338
+      ],
+      "aspect": 1.5102
+    },
+    {
+      "id": "spec-annotated",
+      "widths": [
+        640,
+        1276
+      ],
+      "aspect": 1.5012
+    },
+    {
+      "id": "spec-balmer",
+      "widths": [
+        640,
+        1082
+      ],
+      "aspect": 1.5982
+    },
+    {
+      "id": "spec-rasalgethi",
+      "widths": [
+        640,
+        960
+      ],
+      "aspect": 1.0946
+    },
+    {
+      "id": "spec-alphecca",
+      "widths": [
+        640,
+        918
+      ],
+      "aspect": 1.5377
+    },
+    {
+      "id": "q-spectrum",
+      "widths": [
+        640,
+        1200,
+        1800
+      ],
+      "aspect": 3.5515
+    },
+    {
+      "id": "q-compare",
+      "widths": [
+        640,
+        907
+      ],
+      "aspect": 1.7049
+    },
+    {
+      "id": "phot-field",
+      "widths": [
+        640,
+        957
+      ],
+      "aspect": 1.3632
+    },
+    {
+      "id": "phot-bg",
+      "widths": [
+        640,
+        908
+      ],
+      "aspect": 1.3294
+    },
+    {
+      "id": "phot-centroid",
+      "widths": [
+        640,
+        786
+      ],
+      "aspect": 1.0315
+    },
+    {
+      "id": "phot-swand-tess",
+      "widths": [
+        640,
+        872
+      ],
+      "aspect": 1.3457
+    },
+    {
+      "id": "phot-szlyn",
+      "widths": [
+        640,
+        952
+      ],
+      "aspect": 1.3561
+    },
+    {
+      "id": "sn-annotated",
+      "widths": [
+        640,
+        985
+      ],
+      "aspect": 1.1168
+    },
+    {
+      "id": "m87-jet",
+      "widths": [
+        640,
+        1101
+      ],
+      "aspect": 1.1763
+    },
+    {
+      "id": "snr-stages",
+      "widths": [
+        640,
+        1200,
+        1800
+      ],
+      "aspect": 1.0684
+    },
+    {
+      "id": "ast-europa",
+      "widths": [
+        369
+      ],
+      "aspect": 1.3467,
+      "anim": true
+    },
+    {
+      "id": "ast-laetitia",
+      "widths": [
+        496
+      ],
+      "aspect": 1.3778,
+      "anim": true
+    },
+    {
+      "id": "ast-eurynome",
+      "widths": [
+        273
+      ],
+      "aspect": 1.7843,
+      "anim": true
+    },
+    {
+      "id": "ast-psyche",
+      "widths": [
+        640,
+        1200,
+        1800
+      ],
+      "aspect": 1.4567,
+      "anim": true
+    }
+  ]
+}

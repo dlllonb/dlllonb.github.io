@@ -23,6 +23,15 @@ Each manifest in tools/manifests/<name>.json looks like:
   ]
 }
 Outputs: <out_dir>/<id>-<width>.webp for each width (never upscaled).
+
+Optional per-entry keys (also allowed inside "variants"):
+  "crop": [l, t, r, b]   fractions of the original to keep
+  "max": 1600            largest width to write
+  "quality": 85 / "lossless": true   (lossless suits plots and screenshots)
+  "variants": [{"id", "src", "label", ...}]   other versions of the same image
+  Animated GIFs also get <id>-anim.webp ("anim_max" width, default 960; "poster" frame for the stills).
+  A src starting with "@originals/" is read from the repo's gitignored _originals/ folder.
+Every other key is copied into the data file as-is.
 """
 
 import argparse
@@ -62,6 +71,73 @@ def to_srgb_rgb(im: Image.Image) -> Image.Image:
     return im
 
 
+def resolve(src_root: Path, src: str) -> Path:
+    """'@originals/x' is read from the repo's gitignored _originals/ folder; anything else from source_root."""
+    if src.startswith("@originals/"):
+        return REPO / "_originals" / src[len("@originals/"):]
+    return src_root / src
+
+
+def frame_box(size, crop):
+    """crop is [left, top, right, bottom] as fractions of the original."""
+    w, h = size
+    if not crop:
+        return (0, 0, w, h)
+    l, t, r, b = crop
+    return (round(l * w), round(t * h), round(r * w), round(b * h))
+
+
+def render(src: Path, stem: str, out_dir: Path, widths, opts, force: bool, expected: set) -> dict:
+    """Write <stem>-<w>.webp for each width (plus <stem>-anim.webp for animated GIFs). Returns the record fields."""
+    with Image.open(src) as probe:
+        ow, oh = probe.size
+        frames = getattr(probe, "n_frames", 1)
+        if probe.getexif().get(0x0112) in (5, 6, 7, 8):   # EXIF says rotated 90 degrees: to_srgb_rgb turns it upright
+            ow, oh = oh, ow
+    box = frame_box((ow, oh), opts.get("crop"))
+    cw, ch = box[2] - box[0], box[3] - box[1]
+    cap = opts.get("max", widths[-1])
+    top = min(cw, cap)
+    targets = sorted(set([w for w in widths if w <= cw * 0.85 and w < top] + [top]))
+    outs = [out_dir / f"{stem}-{w}.webp" for w in targets]
+    anim = frames > 1 and opts.get("anim", True)
+    anim_w = min(cw, opts.get("anim_max", 960))
+    anim_out = out_dir / f"{stem}-anim.webp"
+    all_outs = outs + ([anim_out] if anim else [])
+    expected.update(o.name for o in all_outs)
+
+    quality = opts.get("quality", 80)
+    save_kw = {"lossless": True, "quality": 90, "method": 6} if opts.get("lossless") else {"quality": quality, "method": 6}
+    stale = force or any(not o.exists() or o.stat().st_mtime < src.stat().st_mtime for o in all_outs)
+    if stale:
+        with Image.open(src) as im:
+            if frames > 1:
+                im.seek(opts.get("poster", 0))
+            still = to_srgb_rgb(im.copy() if frames > 1 else im).crop(box)
+            for w, o in zip(targets, outs):
+                still.resize((w, round(ch * w / cw)), Image.LANCZOS).save(o, "WEBP", **save_kw)
+            if anim:
+                seq, durs = [], []
+                for i in range(frames):
+                    im.seek(i)
+                    fr = im.convert("RGB").crop(box)
+                    seq.append(fr.resize((anim_w, round(ch * anim_w / cw)), Image.LANCZOS))
+                    durs.append(im.info.get("duration", 100) or 100)
+                seq[0].save(anim_out, "WEBP", save_all=True, append_images=seq[1:], duration=durs,
+                            loop=0, quality=opts.get("anim_quality", 72), method=4)
+        sizes = ", ".join(f"{o.stat().st_size // 1024}KB" for o in all_outs)
+        print(f"  built    {stem:<26} {sizes}")
+    else:
+        print(f"  ok       {stem}")
+    rec = {"widths": targets, "aspect": round(cw / ch, 4)}
+    if anim:
+        rec["anim"] = True
+    return rec
+
+
+OPT_KEYS = ("src", "crop", "max", "quality", "lossless", "anim", "anim_max", "anim_quality", "poster")
+
+
 def build(name: str, force: bool, prune: bool = False) -> None:
     mpath = MANIFESTS / f"{name}.json"
     m = json.loads(mpath.read_text(encoding="utf-8"))
@@ -69,40 +145,28 @@ def build(name: str, force: bool, prune: bool = False) -> None:
     out_dir = REPO / m["out_dir"]
     out_dir.mkdir(parents=True, exist_ok=True)
     widths = sorted(m.get("widths", [960, 1600, 2560]))
-    quality = m.get("quality", 80)
+    defaults = {"quality": m.get("quality", 80)}
 
     records, expected = [], set()
     for entry in m["images"]:
-        src = src_root / entry["src"]
+        src = resolve(src_root, entry["src"])
         if not src.is_file():
             print(f"  MISSING  {entry['src']}", file=sys.stderr)
             continue
-        with Image.open(src) as probe:
-            ow, oh = probe.size
-        # Smaller sizes only if meaningfully smaller than the original; then the largest size.
-        targets = [w for w in widths if w <= ow * 0.85] + [min(ow, widths[-1])]
-        targets = sorted(set(targets))
-        outs = [out_dir / f"{entry['id']}-{w}.webp" for w in targets]
-        expected.update(o.name for o in outs)
-
-        stale = force or any(
-            not o.exists() or o.stat().st_mtime < src.stat().st_mtime for o in outs
-        )
-        if stale:
-            with Image.open(src) as im:
-                im = to_srgb_rgb(im)
-                for w, o in zip(targets, outs):
-                    h = round(oh * w / ow)
-                    im.resize((w, h), Image.LANCZOS).save(
-                        o, "WEBP", quality=quality, method=6
-                    )
-            sizes = ", ".join(f"{o.stat().st_size // 1024}KB" for o in outs)
-            print(f"  built    {entry['id']:<22} {sizes}")
-        else:
-            print(f"  ok       {entry['id']}")
-
-        rec = {k: v for k, v in entry.items() if k != "src"}
-        rec.update(widths=targets, aspect=round(ow / oh, 4))
+        opts = {**defaults, **{k: entry[k] for k in OPT_KEYS if k in entry}}
+        rec = {k: v for k, v in entry.items() if k not in OPT_KEYS and k != "variants"}
+        rec.update(render(src, entry["id"], out_dir, widths, opts, force, expected))
+        if entry.get("variants"):
+            rec["variants"] = []
+            for v in entry["variants"]:
+                vsrc = resolve(src_root, v["src"])
+                if not vsrc.is_file():
+                    print(f"  MISSING  {v['src']}", file=sys.stderr)
+                    continue
+                vopts = {**defaults, **{k: v[k] for k in OPT_KEYS if k in v}}
+                vrec = {k: val for k, val in v.items() if k not in OPT_KEYS}
+                vrec.update(render(vsrc, v["id"], out_dir, widths, vopts, force, expected))
+                rec["variants"].append(vrec)
         records.append(rec)
 
     # Generated files no longer in the manifest. Only touches out_dir (repo copies), never sources.
@@ -118,7 +182,9 @@ def build(name: str, force: bool, prune: bool = False) -> None:
         data = REPO / m["data_file"]
         data.parent.mkdir(parents=True, exist_ok=True)
         payload = {"base": "/" + m["out_dir"].strip("/") + "/", "images": records}
-        data.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
+        if "types" in m:
+            payload["types"] = m["types"]
+        data.write_text(json.dumps(payload, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
         print(f"  wrote    {data.relative_to(REPO)} ({len(records)} images)")
 
 

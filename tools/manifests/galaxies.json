@@ -1,0 +1,417 @@
+{
+  "source_root": "../../Astrophotography/Finals/Galaxies/Small Galaxies in Monochrome",
+  "out_dir": "assets/img/galaxies",
+  "data_file": "data/galaxies.json",
+  "widths": [
+    400,
+    1000
+  ],
+  "quality": 82,
+  "_comment": "Galaxy collection on /astrophotography/galaxies/. type: spiral | lenticular | elliptical | irregular | group. note is optional.",
+  "types": [
+    {
+      "key": "spiral",
+      "label": "Spirals"
+    },
+    {
+      "key": "lenticular",
+      "label": "Lenticulars"
+    },
+    {
+      "key": "elliptical",
+      "label": "Ellipticals"
+    },
+    {
+      "key": "irregular",
+      "label": "Irregulars"
+    },
+    {
+      "key": "group",
+      "label": "Groups and pairs"
+    }
+  ],
+  "images": [
+    {
+      "id": "g-m51",
+      "src": "spiral/m51.jpg",
+      "type": "spiral",
+      "title": "M51",
+      "note": "Whirlpool Galaxy"
+    },
+    {
+      "id": "g-m58",
+      "src": "spiral/m58.jpg",
+      "type": "spiral",
+      "title": "M58"
+    },
+    {
+      "id": "g-m63",
+      "src": "spiral/m63.jpg",
+      "type": "spiral",
+      "title": "M63",
+      "note": "Sunflower Galaxy"
+    },
+    {
+      "id": "g-m65",
+      "src": "spiral/m65.jpg",
+      "type": "spiral",
+      "title": "M65",
+      "note": "Leo Triplet"
+    },
+    {
+      "id": "g-m66",
+      "src": "spiral/m66.jpg",
+      "type": "spiral",
+      "title": "M66",
+      "note": "Leo Triplet"
+    },
+    {
+      "id": "g-m81",
+      "src": "spiral/m81.png",
+      "type": "spiral",
+      "title": "M81",
+      "note": "Bode's Galaxy"
+    },
+    {
+      "id": "g-m90-ic3583",
+      "src": "spiral/m90 ic3583.jpg",
+      "type": "spiral",
+      "title": "M90 and IC 3583"
+    },
+    {
+      "id": "g-m95",
+      "src": "spiral/m95.jpg",
+      "type": "spiral",
+      "title": "M95"
+    },
+    {
+      "id": "g-m96",
+      "src": "spiral/m96.jpg",
+      "type": "spiral",
+      "title": "M96"
+    },
+    {
+      "id": "g-m101",
+      "src": "spiral/m101.jpg",
+      "type": "spiral",
+      "title": "M101",
+      "note": "Pinwheel Galaxy"
+    },
+    {
+      "id": "g-m106",
+      "src": "spiral/m106.jpg",
+      "type": "spiral",
+      "title": "M106"
+    },
+    {
+      "id": "g-m108",
+      "src": "spiral/m108.jpg",
+      "type": "spiral",
+      "title": "M108",
+      "note": "Surfboard Galaxy"
+    },
+    {
+      "id": "g-m109",
+      "src": "spiral/m109.jpg",
+      "type": "spiral",
+      "title": "M109"
+    },
+    {
+      "id": "g-ngc2403",
+      "src": "spiral/ngc2403.jpg",
+      "type": "spiral",
+      "title": "NGC 2403",
+      "note": "An outlying member of the M81 group"
+    },
+    {
+      "id": "g-ngc3628",
+      "src": "spiral/ngc3628.jpg",
+      "type": "spiral",
+      "title": "NGC 3628",
+      "note": "Hamburger Galaxy, Leo Triplet"
+    },
+    {
+      "id": "g-ngc3953",
+      "src": "spiral/ngc3953.jpg",
+      "type": "spiral",
+      "title": "NGC 3953"
+    },
+    {
+      "id": "g-ngc4217-ngc4226",
+      "src": "spiral/ngc4217 ngc4226.jpg",
+      "type": "spiral",
+      "title": "NGC 4217 and NGC 4226"
+    },
+    {
+      "id": "g-ngc4246",
+      "src": "spiral/ngc4246.jpg",
+      "type": "spiral",
+      "title": "NGC 4246"
+    },
+    {
+      "id": "g-ngc4248",
+      "src": "spiral/ngc4248.jpg",
+      "type": "spiral",
+      "title": "NGC 4248"
+    },
+    {
+      "id": "g-ngc4388",
+      "src": "spiral/ngc4388.jpg",
+      "type": "spiral",
+      "title": "NGC 4388"
+    },
+    {
+      "id": "g-ngc4402",
+      "src": "spiral/ngc4402.jpg",
+      "type": "spiral",
+      "title": "NGC 4402"
+    },
+    {
+      "id": "g-ngc3593",
+      "src": "lenticular/ngc3593.jpg",
+      "type": "lenticular",
+      "title": "NGC 3593"
+    },
+    {
+      "id": "g-ngc4220",
+      "src": "lenticular/ngc4220.jpg",
+      "type": "lenticular",
+      "title": "NGC 4220"
+    },
+    {
+      "id": "g-ngc4425",
+      "src": "lenticular/ngc4425.jpg",
+      "type": "lenticular",
+      "title": "NGC 4425"
+    },
+    {
+      "id": "g-ngc4564",
+      "src": "lenticular/ngc4564.jpg",
+      "type": "lenticular",
+      "title": "NGC 4564"
+    },
+    {
+      "id": "g-ngc5229",
+      "src": "lenticular/ngc5229.jpg",
+      "type": "lenticular",
+      "title": "NGC 5229"
+    },
+    {
+      "id": "g-ngc5422",
+      "src": "lenticular/ngc5422.jpg",
+      "type": "lenticular",
+      "title": "NGC 5422"
+    },
+    {
+      "id": "g-ic3305",
+      "src": "lenticular/ic3305.jpg",
+      "type": "lenticular",
+      "title": "IC 3305"
+    },
+    {
+      "id": "g-ic3311",
+      "src": "lenticular/ic3311.jpg",
+      "type": "lenticular",
+      "title": "IC 3311"
+    },
+    {
+      "id": "g-m84",
+      "src": "eliptical/m84.jpg",
+      "type": "elliptical",
+      "title": "M84",
+      "note": "Markarian's Chain"
+    },
+    {
+      "id": "g-m86",
+      "src": "eliptical/m86.jpg",
+      "type": "elliptical",
+      "title": "M86",
+      "note": "Markarian's Chain"
+    },
+    {
+      "id": "g-m87-ngc4476-78-86",
+      "src": "eliptical/m87 ngc4476-78-86.jpg",
+      "type": "elliptical",
+      "title": "M87 with NGC 4476 and NGC 4478",
+      "note": "M87 is the giant elliptical at the center of the Virgo Cluster, home of the first black hole ever imaged"
+    },
+    {
+      "id": "g-m89",
+      "src": "eliptical/m89.jpg",
+      "type": "elliptical",
+      "title": "M89"
+    },
+    {
+      "id": "g-ngc3303",
+      "src": "eliptical/ngc3303.jpg",
+      "type": "elliptical",
+      "title": "NGC 3303"
+    },
+    {
+      "id": "g-ngc4371",
+      "src": "eliptical/ngc4371.jpg",
+      "type": "elliptical",
+      "title": "NGC 4371"
+    },
+    {
+      "id": "g-ngc4387",
+      "src": "eliptical/ngc4387.jpg",
+      "type": "elliptical",
+      "title": "NGC 4387"
+    },
+    {
+      "id": "g-ngc4473",
+      "src": "eliptical/ngc4473.jpg",
+      "type": "elliptical",
+      "title": "NGC 4473"
+    },
+    {
+      "id": "g-ngc4506",
+      "src": "eliptical/ngc4506.jpg",
+      "type": "elliptical",
+      "title": "NGC 4506"
+    },
+    {
+      "id": "g-ngc4531",
+      "src": "eliptical/ngc4531.jpg",
+      "type": "elliptical",
+      "title": "NGC 4531"
+    },
+    {
+      "id": "g-ngc5473",
+      "src": "eliptical/ngc5473.jpg",
+      "type": "elliptical",
+      "title": "NGC 5473"
+    },
+    {
+      "id": "g-ic749",
+      "src": "eliptical/ic749.jpg",
+      "type": "elliptical",
+      "title": "IC 749"
+    },
+    {
+      "id": "g-ic3331",
+      "src": "eliptical/ic3331.jpg",
+      "type": "elliptical",
+      "title": "IC 3331"
+    },
+    {
+      "id": "g-ic3492-ic3486",
+      "src": "eliptical/ic3492 ic3486.jpg",
+      "type": "elliptical",
+      "title": "IC 3492 and IC 3486"
+    },
+    {
+      "id": "g-ic4263",
+      "src": "eliptical/ic4263.jpg",
+      "type": "elliptical",
+      "title": "IC 4263"
+    },
+    {
+      "id": "g-m82",
+      "src": "irregular/m82.jpg",
+      "type": "irregular",
+      "title": "M82",
+      "note": "A starburst galaxy, forming stars about ten times faster than the Milky Way"
+    },
+    {
+      "id": "g-ngc4288",
+      "src": "irregular/ngc4288.jpg",
+      "type": "irregular",
+      "title": "NGC 4288"
+    },
+    {
+      "id": "g-ngc4351",
+      "src": "irregular/ngc4351.jpg",
+      "type": "irregular",
+      "title": "NGC 4351"
+    },
+    {
+      "id": "g-ngc5474",
+      "src": "irregular/ngc5474.jpg",
+      "type": "irregular",
+      "title": "NGC 5474"
+    },
+    {
+      "id": "g-ic3258",
+      "src": "irregular/ic3258.jpg",
+      "type": "irregular",
+      "title": "IC 3258"
+    },
+    {
+      "id": "g-ic3355",
+      "src": "irregular/ic3355.jpg",
+      "type": "irregular",
+      "title": "IC 3355"
+    },
+    {
+      "id": "g-m105-ngc3384-89",
+      "src": "group interaction/m105 ngc3384-89.jpg",
+      "type": "group",
+      "title": "M105, NGC 3384 and NGC 3389",
+      "note": "Part of the Leo I group"
+    },
+    {
+      "id": "g-ngc4231-2",
+      "src": "group interaction/ngc4231-2.jpg",
+      "type": "group",
+      "title": "NGC 4231 and NGC 4232"
+    },
+    {
+      "id": "g-ngc4413-area",
+      "src": "group interaction/ngc4413 area.jpg",
+      "type": "group",
+      "title": "Around NGC 4413"
+    },
+    {
+      "id": "g-ngc4438-35",
+      "src": "group interaction/ngc4438-35.jpg",
+      "type": "group",
+      "title": "NGC 4438 and NGC 4435",
+      "note": "The Eyes, in Markarian's Chain"
+    },
+    {
+      "id": "g-ngc440-ngc4436-ngc4431",
+      "src": "group interaction/ngc440 ngc4436 ngc4431.jpg",
+      "type": "group",
+      "title": "NGC 4440, NGC 4436 and NGC 4431"
+    },
+    {
+      "id": "g-ngc4461-58",
+      "src": "group interaction/ngc4461-58.jpg",
+      "type": "group",
+      "title": "NGC 4461 and NGC 4458"
+    },
+    {
+      "id": "g-ngc4477-79",
+      "src": "group interaction/ngc4477-79.jpg",
+      "type": "group",
+      "title": "NGC 4477 and NGC 4479"
+    },
+    {
+      "id": "g-ngc4567-8",
+      "src": "group interaction/ngc4567-8.jpg",
+      "type": "group",
+      "title": "NGC 4567 and NGC 4568",
+      "note": "The Siamese Twins"
+    },
+    {
+      "id": "g-ngc4606-7",
+      "src": "group interaction/ngc4606-7.jpg",
+      "type": "group",
+      "title": "NGC 4606 and NGC 4607"
+    },
+    {
+      "id": "g-ngc5485-6-4",
+      "src": "group interaction/ngc5485-6-4.jpg",
+      "type": "group",
+      "title": "NGC 5485 and neighbors"
+    },
+    {
+      "id": "g-ic3393-88",
+      "src": "group interaction/ic3393-88.jpg",
+      "type": "group",
+      "title": "IC 3393 and IC 3388"
+    }
+  ]
+}

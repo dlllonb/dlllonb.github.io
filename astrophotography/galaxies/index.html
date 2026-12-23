@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Galaxy collection · Astrophotography · Dillon Bass</title>
+  <meta name="description" content="More than 60 small galaxies cropped out of Dillon Bass's wide-field images and sorted by type: spirals, lenticulars, ellipticals, irregulars and interacting groups.">
+  <meta property="og:title" content="Galaxy collection · Dillon Bass">
+  <meta property="og:image" content="https://dlllonb.github.io/assets/img/astro/galaxy-collection-960.webp">
+  <link rel="icon" href="/favicon.ico">
+  <link rel="stylesheet" href="/assets/css/site.css">
+  <link rel="stylesheet" href="/assets/css/astro.css">
+  <link rel="preload" href="/data/galaxies.json" as="fetch" crossorigin>
+  <script type="module" src="/assets/js/site.js"></script>
+  <script type="module" src="/assets/js/gallery.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header"></header>
+
+  <main id="main">
+    <div class="page-banner" style="--banner: url('/assets/img/astro/markarian-1600.webp')">
+      <div class="inner">
+        <h1>Galaxy collection</h1>
+        <p>Small galaxies hiding in my wide-field images, sorted by shape.</p>
+      </div>
+    </div>
+    <nav class="subnav" aria-label="Astrophotography">
+      <ul>
+        <li><a href="/astrophotography/">Gallery</a></li>
+        <li><a href="/astrophotography/andromeda/">Andromeda, interactive</a></li>
+        <li><a href="/astrophotography/galaxies/" aria-current="page">Galaxy collection</a></li>
+        <li><a href="/astrophotography/science/">Science</a></li>
+        <li><a href="/astrophotography/equipment/">Equipment &amp; process</a></li>
+      </ul>
+    </nav>
+
+    <div class="content">
+      <p class="lede">Any wide image of the sky around Virgo, Leo or the Big Dipper ends up full of small, faint galaxies that are easy to miss at full view. Over a couple of years I went back through my images, cropped out as many as I could find, and sorted them by shape, roughly the way Edwin Hubble did in the 1920s.</p>
+      <p class="lede">They are all in luminance (no color), and many are only a few dozen pixels across in the original frame, so they are not exactly Hubble quality. But each one is a whole galaxy of billions of stars, most of them tens of millions of light-years away.</p>
+      <nav class="jump" aria-label="Galaxy types">
+        <a href="#spiral">Spirals</a><a href="#lenticular">Lenticulars</a><a href="#elliptical">Ellipticals</a><a href="#irregular">Irregulars</a><a href="#group">Groups and pairs</a>
+      </nav>
+
+      <div data-collection="/data/galaxies.json">
+        <template>
+          <p data-type="spiral">Flat disks with arms of young stars, gas and dust wound around a central bulge. The Milky Way is one.</p>
+          <p data-type="lenticular">In between spirals and ellipticals: a disk and a bulge, but very little gas and no real arms.</p>
+          <p data-type="elliptical">Smooth, round to oval balls of mostly old stars, with little gas left to make new ones. The biggest galaxies in the universe are ellipticals.</p>
+          <p data-type="irregular">Galaxies without a clear shape, often because a neighbor has pulled them out of one.</p>
+          <p data-type="group">Galaxies close enough to each other on the sky to share a frame, and in some cases close enough in space to be pulling on each other.</p>
+        </template>
+        <noscript><p class="muted">The collection needs JavaScript to load.</p></noscript>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer"></footer>
+</body>
+</html>

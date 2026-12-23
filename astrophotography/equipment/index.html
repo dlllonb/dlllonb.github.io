@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Equipment &amp; process · Astrophotography · Dillon Bass</title>
+  <meta name="description" content="How Dillon Bass's astrophotos are made: the telescope, camera and mount, how a night of imaging runs, and what happens to the data afterwards (stacking, color, and whether any of it is real).">
+  <meta property="og:title" content="Equipment &amp; process · Dillon Bass">
+  <meta property="og:image" content="https://dlllonb.github.io/assets/img/astro/fig/proc-subjective-1043.webp">
+  <link rel="icon" href="/favicon.ico">
+  <link rel="stylesheet" href="/assets/css/site.css">
+  <link rel="stylesheet" href="/assets/css/astro.css">
+  <script type="module" src="/assets/js/site.js"></script>
+  <script type="module" src="/assets/js/gallery.js"></script>
+  <script type="module" src="/assets/js/explain.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header"></header>
+
+  <main id="main">
+    <div class="page-banner" style="--banner: url('/assets/img/astro/sadr-1600.webp')">
+      <div class="inner">
+        <h1>Equipment &amp; process</h1>
+        <p>How the pictures get made, and whether any of it is real.</p>
+      </div>
+    </div>
+    <nav class="subnav" aria-label="Astrophotography">
+      <ul>
+        <li><a href="/astrophotography/">Gallery</a></li>
+        <li><a href="/astrophotography/andromeda/">Andromeda, interactive</a></li>
+        <li><a href="/astrophotography/galaxies/">Galaxy collection</a></li>
+        <li><a href="/astrophotography/science/">Science</a></li>
+        <li><a href="/astrophotography/equipment/" aria-current="page">Equipment &amp; process</a></li>
+      </ul>
+    </nav>
+
+    <div class="content article">
+      <p class="lede">Modern astrophotography is as much about motors and computers as it is about optics. No part of my setup can actually be looked through like a normal telescope: everything is motorized and run by software, and on a good night it collects data for hours without me touching it. The first half of this page is about the gear and how a night runs. The second half is about what happens to the data afterwards, which is the part most people have questions about.</p>
+      <ul class="toc" aria-label="On this page">
+        <li><a href="#rig">The rig</a></li>
+        <li><a href="#tracking">Tracking the stars</a></li>
+        <li><a href="#train">The imaging train</a></li>
+        <li><a href="#night">Running a night</a></li>
+        <li><a href="#planets">Planets and the Moon</a></li>
+        <li><a href="#eye">What would it look like?</a></li>
+        <li><a href="#data">From data to image</a></li>
+        <li><a href="#color">Are the colors real?</a></li>
+        <li><a href="#starless">Starless images</a></li>
+        <li><a href="#progress">Getting better</a></li>
+      </ul>
+
+      <!-- ===== The rig ===== -->
+      <section id="rig">
+        <p class="kicker">Equipment</p>
+        <h2>The rig</h2>
+        <div class="split rev">
+          <figure data-fig="rig" data-alt="The refractor, cameras and filter wheel on an equatorial mount" data-w="640" data-sizes="(max-width: 820px) 100vw, 520px">
+            <figcaption>The setup indoors for a test run, before the mini PC and autofocuser were added.</figcaption>
+          </figure>
+          <dl class="kit">
+            <dt>Telescope</dt><dd>Apertura 72EDR, a 72&nbsp;mm apochromatic refractor <small>with a 0.8× reducer: about 350&nbsp;mm focal length, f/4.8</small></dd>
+            <dt>Camera</dt><dd>ZWO ASI1600MM Pro <small>cooled, monochrome, 16 megapixels</small></dd>
+            <dt>Filters</dt><dd>ZWO 7-position filter wheel <small>L, R, G, B, and narrowband Hα, OIII and SII</small></dd>
+            <dt>Mount</dt><dd>Sky-Watcher HEQ5 Pro <small>belt-modded for smoother tracking</small></dd>
+            <dt>Guiding</dt><dd>50&nbsp;mm guide scope with a ZWO ASI120MM Mini</dd>
+            <dt>Focus</dt><dd>Electronic autofocuser<span class="new">New</span></dd>
+            <dt>Control</dt><dd>Mini PC on the mount, run remotely<span class="new">New</span> <small>plus a Pegasus Pocket Powerbox for power</small></dd>
+            <dt>Software</dt><dd>N.I.N.A. and PHD2 at the telescope, PixInsight afterwards</dd>
+          </dl>
+        </div>
+        <div class="stats">
+          <div class="stat"><b>2.8° × 2.1°</b><span>field of view, about 5 × 4 full Moons</span></div>
+          <div class="stat"><b>2.2″</b><span>of sky per pixel</span></div>
+          <div class="stat"><b>−10 to −15 °C</b><span>camera sensor, to cut down noise</span></div>
+          <div class="stat"><b>0.76″</b><span>tracking error on a good night</span></div>
+        </div>
+      </section>
+
+      <!-- ===== Tracking ===== -->
+      <section id="tracking">
+        <h2>Tracking the stars</h2>
+        <p>The Earth turns, so the stars drift across the sky by 15 arcseconds every second. At my image scale that's about seven pixels per second, which would smear a several-minute exposure into streaks. The mount's job is to cancel that out.</p>
+        <p>It does this by being <em>equatorial</em>: one of its axes is pointed at the celestial pole, right next to Polaris, which all the stars appear to circle around. Once it's lined up, turning just that one axis at the same speed as the Earth, in the opposite direction, holds the whole sky still in the camera. A night with the mount goes like this:</p>
+        <ol class="flow">
+          <li><b>Polar alignment</b><span>Point the mount's main axis at the pole. Any error shows up as stars slowly rotating around the middle of long exposures.</span></li>
+          <li><b>Slew</b><span>Drive to where the target should be, based on its coordinates and the date, time and location.</span></li>
+          <li><b>Plate solve</b><span>The first slew is never exact. The camera takes a frame, software matches its stars to a catalog to work out exactly where it's pointed, and the mount corrects.</span></li>
+          <li><b>Track</b><span>Turn with the sky for the rest of the night.</span></li>
+          <li><b>Guide</b><span>A small second camera watches a star about once a second and sends tiny corrections to the mount whenever it drifts.</span></li>
+        </ol>
+      </section>
+
+      <!-- ===== Imaging train ===== -->
+      <section id="train">
+        <h2>The imaging train</h2>
+        <p>The basic idea is the same as any other camera: light goes in, hits a sensor, and an image comes out. Everything between the front lens and the sensor acts as one big camera lens, and my refractor actually isn't much more "zoomed in" than a big telephoto lens. The difference is what's behind it.</p>
+        <div class="split">
+          <div>
+            <p><b>Why monochrome?</b> A normal color camera has a grid of tiny red, green and blue filters over its pixels, so each pixel only ever sees one color. A monochrome camera uses every pixel for every filter instead, which makes it more sensitive, and it means I can use <em>narrowband</em> filters that only let through the light from glowing hydrogen, oxygen or sulfur. Those cut out almost all light pollution (and moonlight), which is the only reason I can image nebulae from a suburban backyard at all.</p>
+            <p>The catch is that every color has to be shot separately, so one image is usually three to seven sets of exposures, swapped by the filter wheel through the night.</p>
+          </div>
+          <figure data-fig="ha-oiii" data-alt="The Western Veil Nebula alternating between hydrogen-alpha and oxygen light" data-w="640">
+            <figcaption>The Western Veil, switching between hydrogen-alpha and oxygen (OIII). Same patch of sky, but the two gases aren't in quite the same places.</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- ===== Running a night ===== -->
+      <section id="night">
+        <h2>Running a night</h2>
+        <p>Almost all of it is automated. N.I.N.A. runs a sequence for the night: slew to the target, plate solve, focus, start guiding, take dozens of exposures through each filter, refocus as the temperature drops, flip the mount when the target crosses the meridian, and park at dawn. PHD2 handles the guiding. These days it all runs on a small computer strapped to the mount that I connect to remotely, and with the autofocuser I don't have to go outside to refocus either, so a typical night is: set up, start the sequence, and go to bed.</p>
+        <figure class="fig-wide" data-fig="nina" data-alt="Screenshot of N.I.N.A. during an imaging session" data-w="1200" data-sizes="(max-width: 1100px) 100vw, 1060px">
+          <figcaption>N.I.N.A. during a night on the Rosette Nebula. The image panel shows the latest frame. The graph next to it tracks how many stars are detected in each frame (dips are usually clouds) and their average size, the HFR, which is a measure of focus. The graph along the bottom is the guiding: here the total error is 0.76 arcseconds, well under the 2.2 arcseconds each pixel covers, so the stars come out round.</figcaption>
+        </figure>
+      </section>
+
+      <!-- ===== Planets ===== -->
+      <section id="planets">
+        <h2>Planets and the Moon</h2>
+        <div class="split">
+          <div>
+            <p>Planets are a completely different problem. They're tiny and bright, and the atmosphere blurs them constantly, the same turbulence that makes stars twinkle. For those I used a Celestron C8, an 8-inch Schmidt-Cassegrain, with a 2× Barlow lens and a small, fast camera (a ZWO ASI120MM).</p>
+            <p>Instead of long exposures, the trick is "lucky imaging": record a video of a few thousand very short frames in SharpCap, keep only the sharpest few percent, from the moments when the air happened to be steady, and stack those in AutoStakkert. RegiStax then sharpens the result. The Moon works the same way, one tile at a time for the mosaics.</p>
+          </div>
+          <figure data-fig="planets" data-alt="The Sun, Mars, Jupiter and Saturn side by side" data-w="900">
+            <figcaption>The Sun, Mars, Jupiter and Saturn, all from 2020.</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- ===== Processing ===== -->
+      <section id="eye">
+        <p class="kicker">Processing</p>
+        <h2>But what does it really look like?</h2>
+        <p>The first thing most people ask about an astrophoto is what it would look like in person, with your own eyes. The honest answer is: almost nothing. Even the brightest nebulae look like faint gray smudges through a telescope. The eye just isn't built for very faint light. It takes in light for a fraction of a second at a time, while a camera can collect it for minutes per frame, and hours in total.</p>
+        <p>So does detail the eye can't see count as real? It's about as real as the stairs in a dark stairwell. You can't see them with the lights off, but you will still fall down them. The faint dust and gas of space is there whether or not our eyes can pick it up.</p>
+      </section>
+
+      <section id="data">
+        <h2>From data to image</h2>
+        <p>Every image starts out monochrome, faint, and noisy. This is roughly what happens between the camera and the final picture, using my 2021 Andromeda:</p>
+        <div class="steps">
+          <div class="steps-view">
+            <img src="/assets/img/astro/fig/proc-single-697.webp" alt="A single raw frame of the Andromeda Galaxy, stretched" width="697" height="697" loading="lazy">
+            <img src="/assets/img/astro/fig/proc-stack-632.webp" alt="A stack of many frames of the Andromeda Galaxy" width="632" height="632" loading="lazy">
+            <img src="/assets/img/astro/fig/proc-color-616.webp" alt="The red, green and blue stacks combined into color" width="616" height="618" loading="lazy">
+            <img src="/assets/img/astro/andromeda-2021-960.webp" alt="The finished 2021 image of the Andromeda Galaxy" width="960" height="659" loading="lazy">
+          </div>
+          <div>
+            <ol class="steps-nav">
+              <li><button type="button">One frame</button></li>
+              <li><button type="button">Stacked</button></li>
+              <li><button type="button">Color combined</button></li>
+              <li><button type="button">Finished</button></li>
+            </ol>
+            <div class="steps-text" aria-live="polite">
+              <p>A single raw exposure, brightened as much as possible. The core of the galaxy is there, and not much else: everything faint is buried in noise.</p>
+              <p>Many frames aligned on the stars and averaged together. The noise is random, so it averages out, while the galaxy is the same in every frame and builds up. The outer disk and dust lanes appear.</p>
+              <p>Separate stacks through the red, green and blue filters, combined into one color image, the same way any camera makes color.</p>
+              <p>After calibrating the color, stretching the brightness so faint and bright parts both show, reducing noise and a lot of small adjustments: the finished image.</p>
+            </div>
+          </div>
+        </div>
+        <div class="split wide-fig">
+          <figure data-fig="proc-subjective" data-alt="Four versions of the same Andromeda data with different color balance" data-w="900">
+            <figcaption>Four versions of the same Andromeda data. Which one is "right"?</figcaption>
+          </figure>
+          <div>
+            <p>A common worry is that astrophotos are "Photoshopped." Good processing never adds anything that isn't in the data, or takes out anything that is. But there's still a lot of judgment involved: how far to stretch, how much to sharpen, and what "natural" color even means for something no one has ever seen in color. Even with a broadband target like Andromeda, it's hard to know which version is the most true to life.</p>
+            <p>My newest images, like the <a href="/astrophotography/andromeda/">2026 Andromeda</a>, are processed largely with scripts, which makes every step written down and repeatable.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="color">
+        <h2>Are the colors real?</h2>
+        <p>Would you walk into a forest at night and decide all the leaves are black because you can't see that they're green? Color in space works the same way: most of it is too faint for our eyes to see at all, but it's there.</p>
+        <p>"True color" astrophotography is made exactly the way a phone camera makes a color picture: separate red, green and blue measurements combined into one image. The only difference is that a monochrome camera takes them one filter at a time. The colors in those images are as real as in any other photo.</p>
+        <p>Then there's "false color," which whoever named clearly never had to explain it to anyone. False-color images use narrowband filters that each see just one wavelength from one element, like the red light of hydrogen, and then assign each one to red, green or blue. The data in each channel is completely real. It just isn't the mix of colors your eye would see if it could. The usual choice is the "Hubble palette" (sulfur, hydrogen, oxygen as red, green, blue), which separates the gases nicely, but there's nothing special about it.</p>
+        <figure class="fig-wide" data-fig="palettes" data-alt="Six color versions of the same narrowband image of the North America Nebula" data-w="1200" data-sizes="(max-width: 1100px) 100vw, 1060px">
+          <figcaption>The same sulfur, hydrogen and oxygen data of the North America Nebula, with the three gases assigned to red, green and blue in all six possible orders.</figcaption>
+        </figure>
+      </section>
+
+      <section id="starless">
+        <h2>Starless images</h2>
+        <div class="split">
+          <div>
+            <p>Taking things out of an image is generally frowned upon in astrophotography, but one interesting exception is removing the stars. Software (these days, a neural network trained for exactly this) can separate the stars from everything else, which shows off the gas and dust structure that the stars normally distract from.</p>
+            <p>It works best on nebulae shot in narrowband. Drag the slider to compare.</p>
+          </div>
+          <div class="compare" style="--ar:1.1973">
+            <img src="/assets/img/astro/rosette-1600.webp" alt="The Rosette Nebula with stars" width="1600" height="1336" loading="lazy">
+            <div class="after"><img src="/assets/img/astro/rosette-starless-1600.webp" alt="The Rosette Nebula with the stars removed" width="1600" height="1336" loading="lazy"></div>
+            <span class="divider" aria-hidden="true"></span>
+            <span class="lab l">With stars</span><span class="lab r">Starless</span>
+            <input type="range" min="0" max="100" value="50" aria-label="Compare the Rosette Nebula with and without stars">
+          </div>
+        </div>
+      </section>
+
+      <section id="progress">
+        <h2>Getting better</h2>
+        <p>The Orion Nebula is the first deep-sky target almost everyone tries, and it's one I keep going back to. Here are five of my attempts, oldest first. Some of the difference is better equipment, but a lot of it is just learning how to process.</p>
+        <figure class="timeline" data-fig="m42-progress" data-title="Five attempts at the Orion Nebula, oldest first" data-alt="Five images of the Orion Nebula, from earliest to latest" data-w="1800" data-sizes="(max-width: 1100px) 100vw, 1060px">
+          <ol aria-hidden="true"><li>First try</li><li></li><li></li><li></li><li>Latest</li></ol>
+        </figure>
+        <p>The newest version is in the <a href="/astrophotography/#orion">gallery</a>.</p>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer"></footer>
+</body>
+</html>

@@ -4,10 +4,16 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Astrophotography · Dillon Bass</title>
-  <meta name="description" content="Astrophotography by Dillon Bass: galaxies, nebulae, and the solar system.">
+  <meta name="description" content="Astrophotography by Dillon Bass: nebulae, galaxies, star clusters, the Moon, the Sun and planets, taken with a small refractor since 2017.">
+  <meta property="og:title" content="Astrophotography · Dillon Bass">
+  <meta property="og:description" content="Nebulae, galaxies, star clusters, the Moon, the Sun and planets, taken with a small refractor since 2017.">
+  <meta property="og:image" content="https://dlllonb.github.io/assets/img/astro/heart-1600.webp">
   <link rel="icon" href="/favicon.ico">
   <link rel="stylesheet" href="/assets/css/site.css">
+  <link rel="stylesheet" href="/assets/css/astro.css">
+  <link rel="preload" href="/data/astro.json" as="fetch" crossorigin>
   <script type="module" src="/assets/js/site.js"></script>
+  <script type="module" src="/assets/js/gallery.js"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -20,10 +26,22 @@
         <p>Images of the night sky, taken from my backyard and beyond since 2017.</p>
       </div>
     </div>
+    <nav class="subnav" aria-label="Astrophotography">
+      <ul>
+        <li><a href="/astrophotography/" aria-current="page">Gallery</a></li>
+        <li><a href="/astrophotography/andromeda/">Andromeda, interactive</a></li>
+        <li><a href="/astrophotography/galaxies/">Galaxy collection</a></li>
+        <li><a href="/astrophotography/science/">Science</a></li>
+        <li><a href="/astrophotography/equipment/">Equipment &amp; process</a></li>
+      </ul>
+    </nav>
 
     <div class="content">
+      <p class="lede">I've been photographing the night sky since 2017, mostly from my own backyard, with a small 72&nbsp;mm refractor, a cooled monochrome camera, and a lot of patience. Most of the deep-sky images here are hours of exposure through several filters, often spread over more than one night, stacked and combined afterwards.</p>
+      <p class="lede">Click any image to see it full size, zoom in, and read a bit about what you're looking at. For how the pictures are actually made, see <a href="/astrophotography/equipment/">Equipment &amp; process</a>. For what else a backyard telescope can measure, see <a href="/astrophotography/science/">Science</a>.</p>
+
       <section>
-        <h2>Interactive</h2>
+        <div class="section-head"><h2>Interactive</h2></div>
         <a class="card feature" href="/astrophotography/andromeda/">
           <img src="/assets/img/andromeda26/stars_removed_small.webp" alt="The Andromeda Galaxy with the foreground stars removed" width="1135" height="831" loading="lazy">
           <div>
@@ -34,9 +52,33 @@
           </div>
         </a>
       </section>
+
+      <section id="gallery">
+        <div class="section-head">
+          <h2>Gallery</h2>
+          <p>A few favorites first. A number in the corner means there's more than one version.</p>
+        </div>
+        <div data-gallery="/data/astro.json">
+          <noscript><p class="muted">The gallery needs JavaScript to load.</p></noscript>
+        </div>
+      </section>
+
       <section>
-        <h2>Gallery</h2>
-        <p class="soon">Coming soon.</p>
+        <div class="section-head"><h2>More</h2></div>
+        <div class="more">
+          <a href="/astrophotography/galaxies/">
+            <img src="/assets/img/astro/galaxy-collection-960.webp" alt="A grid of small galaxy images" width="960" height="719" loading="lazy">
+            <div><h3>Galaxy collection</h3><p>More than 60 small galaxies cropped out of my wider images, sorted by type.</p></div>
+          </a>
+          <a href="/astrophotography/science/">
+            <img src="/assets/img/astro/fig/spec-stars-640.webp" alt="Stars spread out into small rainbows by a diffraction grating" width="640" height="424" loading="lazy">
+            <div><h3>Science</h3><p>Light curves of variable stars, star spectra, a quasar's redshift, a supernova and some asteroids.</p></div>
+          </a>
+          <a href="/astrophotography/equipment/">
+            <img src="/assets/img/astro/fig/rig-640.webp" alt="The telescope on its mount" width="640" height="853" loading="lazy" style="object-position: 50% 30%">
+            <div><h3>Equipment &amp; process</h3><p>What the gear does, how a night of imaging runs, and what happens to the data afterwards.</p></div>
+          </a>
+        </div>
       </section>
     </div>
   </main>

@@ -1,0 +1,165 @@
+{
+  "source_root": "../../Astrophotography/Finals",
+  "out_dir": "assets/img/astro/fig",
+  "data_file": "data/figures.json",
+  "widths": [
+    640,
+    1200,
+    1800
+  ],
+  "quality": 84,
+  "_comment": "Figures for /astrophotography/equipment/ and /astrophotography/science/. The pages reference these by id; data/figures.json lists sizes.",
+  "images": [
+    {
+      "id": "rig",
+      "src": "../Misc/Refractor.JPG",
+      "max": 1200
+    },
+    {
+      "id": "nina",
+      "src": "@originals/old-site/nina.png",
+      "quality": 90
+    },
+    {
+      "id": "proc-single",
+      "src": "@originals/old-site/proc-single.png",
+      "quality": 88
+    },
+    {
+      "id": "proc-stack",
+      "src": "@originals/old-site/proc-stack.png",
+      "quality": 88
+    },
+    {
+      "id": "proc-color",
+      "src": "@originals/old-site/proc-color.png",
+      "quality": 88
+    },
+    {
+      "id": "proc-subjective",
+      "src": "@originals/old-site/proc-subjective.png",
+      "quality": 88
+    },
+    {
+      "id": "proc-starless",
+      "src": "Galaxies/Andromeda/2021/color starless4.jpg"
+    },
+    {
+      "id": "m42-progress",
+      "src": "Other/orion progress.jpg",
+      "max": 2400,
+      "crop": [
+        0,
+        0,
+        0.996,
+        1
+      ]
+    },
+    {
+      "id": "palettes",
+      "src": "Other/palettes.png",
+      "quality": 88
+    },
+    {
+      "id": "ha-oiii",
+      "src": "Other/Ha vs Oiii.gif",
+      "anim_max": 800
+    },
+    {
+      "id": "planets",
+      "src": "Other/planets.jpg",
+      "max": 2400
+    },
+    {
+      "id": "spec-stars",
+      "src": "Other/Star Spectra/spectra.png"
+    },
+    {
+      "id": "spec-annotated",
+      "src": "@originals/old-site/spectra-annotated.png",
+      "quality": 90
+    },
+    {
+      "id": "spec-balmer",
+      "src": "Other/Star Spectra/balmer.png",
+      "lossless": true
+    },
+    {
+      "id": "spec-rasalgethi",
+      "src": "Other/Star Spectra/rasalgethi graphic.png",
+      "quality": 90
+    },
+    {
+      "id": "spec-alphecca",
+      "src": "Other/Star Spectra/alphecca v a0v.png",
+      "lossless": true
+    },
+    {
+      "id": "q-spectrum",
+      "src": "Other/Supernovas/Nova 3c273/3c 273 spec.png",
+      "max": 1800
+    },
+    {
+      "id": "q-compare",
+      "src": "Other/Supernovas/Nova 3c273/3c273 v alphecca.png",
+      "lossless": true
+    },
+    {
+      "id": "phot-field",
+      "src": "Other/Photometry/SW And/SW And Field.png",
+      "lossless": true
+    },
+    {
+      "id": "phot-bg",
+      "src": "Other/Photometry/SW And/bg minus bg.png",
+      "lossless": true
+    },
+    {
+      "id": "phot-centroid",
+      "src": "@originals/old-site/phot-centroid.png",
+      "lossless": true
+    },
+    {
+      "id": "phot-swand-tess",
+      "src": "Other/Photometry/SW And/SW And vs TESS.png",
+      "lossless": true
+    },
+    {
+      "id": "phot-szlyn",
+      "src": "Other/Photometry/SZ Lyn/calibrated.png",
+      "lossless": true
+    },
+    {
+      "id": "sn-annotated",
+      "src": "Other/Supernovas/SN2020uxz in NGC514.png",
+      "quality": 88
+    },
+    {
+      "id": "m87-jet",
+      "src": "Other/Supernovas/M87 relativistic jet annotated.png",
+      "quality": 88
+    },
+    {
+      "id": "snr-stages",
+      "src": "Other/Supernovas/supernovas.jpg",
+      "max": 1800
+    },
+    {
+      "id": "ast-europa",
+      "src": "Other/Asteroids/52 Europa.gif"
+    },
+    {
+      "id": "ast-laetitia",
+      "src": "Other/Asteroids/Laetitia.gif"
+    },
+    {
+      "id": "ast-eurynome",
+      "src": "Other/Asteroids/Eurynome.gif"
+    },
+    {
+      "id": "ast-psyche",
+      "src": "Other/Asteroids/Psyche.gif",
+      "anim_max": 1000
+    }
+  ]
+}
