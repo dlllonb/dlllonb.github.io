@@ -123,6 +123,20 @@ h3 { font-size: 1.2rem; margin: 1.6em 0 .4em; }
   padding: 1.25rem;
 }
 .card h3 { margin-top: 0; }
+/* a card that is one big link: image + text (e.g. the interactive Andromeda viewer) */
+.card.feature {
+  display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 1.25rem; align-items: center;
+  padding: 0; overflow: hidden; color: var(--text); text-decoration: none; transition: border-color .2s var(--ease);
+}
+.card.feature img { width: 100%; height: 100%; object-fit: cover; aspect-ratio: 4 / 3; transition: transform .6s var(--ease); }
+.card.feature > div { padding: 1.25rem 1.5rem 1.25rem 0; }
+.card.feature .eyebrow { font: 600 .75rem/1 var(--font-sans); letter-spacing: .08em; text-transform: uppercase; color: var(--accent-warm); margin: 0 0 .6rem; }
+.card.feature .cta { color: var(--accent); margin-top: .9rem; font-weight: 500; }
+.card.feature p { color: var(--text-muted); margin: 0; }
+.card.feature:hover { border-color: var(--accent); color: var(--text); }
+.card.feature:hover img { transform: scale(1.03); }
+@media (max-width: 700px) { .card.feature { grid-template-columns: 1fr; } .card.feature > div { padding: 0 1.25rem 1.25rem; } }
+@media (prefers-reduced-motion: reduce) { .card.feature img { transition: none; } }
 
 /* ---------- Skeleton placeholders (delete as content arrives) ---------- */
 .todo {
