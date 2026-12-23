@@ -349,7 +349,7 @@ function openCard(html, say) {
   if (live) { live.textContent = ""; requestAnimationFrame(() => { live.textContent = say; }); } pad = pads(); idle(false); dismissHint(); setInfo(false);
 }
 function home() {        // wide screens: what the side panel shows when nothing is selected
-  card.innerHTML = "<p class='intro'>Nearly every star scattered over a photograph of Andromeda belongs to our own galaxy. This view removes them, leaving Andromeda, its companions and the galaxies far behind it.</p>" +
+  card.innerHTML = "<p class='intro'>Nearly every star scattered over a photograph of Andromeda belongs to our own galaxy, a screen of foreground stars. Without them, what remains is Andromeda itself, its companion galaxies and galaxies far behind it.</p>" +
     "<p class='tip'>" + (coarse ? "Tap" : "Select") + " any point of light to see what it is and the evidence. Use <b>Milky Way stars</b> to compare with the original photograph.</p>" +
     "<div class='nums'>" + homeNums() + "</div>";
   card.classList.add("show", "home"); root.classList.remove("carded");
@@ -413,13 +413,13 @@ function select(i, fly) {
   let head;
   if (bl) {
     const f = q[REM], share = f == null ? "some" : "about " + Math.max(1, Math.round(100 * f)) + "%";
-    head = "<p class='verdict'>A Milky Way star sits right in front of it and supplies " + share + " of the light here; the starless view shows only the object behind it.</p>";
+    head = "<p class='verdict'>A Milky Way star sits right in front of it and supplies " + share + " of the light here; with the Milky Way stars hidden, only the object behind it shows.</p>";
   } else if (big_) head = "";
   else if (q[P] == null) head = "<p class='verdict'>A known star cluster in Andromeda, beyond the Milky Way.</p>";
   else {
     const [v, ch, pr, pct] = confidence(q);
     head = "<p class='verdict'><span>" + esc(v) + "</span><b class='pct' aria-hidden='true'>" + pct + "</b></p><div class='meter" + (mw ? " mw" : "") + "' aria-hidden='true'><i style='width:" + Math.round(100 * pr) + "%'></i></div>" +
-      "<p class='chance'><span class='sr'>" + esc(ch) + "</span><span aria-hidden='true'>" + (mw ? "chance it is a Milky Way star" : "chance it lies beyond the Milky Way") + "</span>" + (q[U] == 2 ? " · some of the evidence conflicts (see below)" : "") + (mw ? " · not shown in the starless view" : "") + "</p>";
+      "<p class='chance'><span class='sr'>" + esc(ch) + "</span><span aria-hidden='true'>" + (mw ? "chance it is a Milky Way star" : "chance it lies beyond the Milky Way") + "</span>" + (q[U] == 2 ? " · some of the evidence conflicts (see below)" : "") + (mw ? " · hidden when Milky Way stars are off" : "") + "</p>";
   }
   const iq = q[IQ] ? "<p class='iq lv" + q[IQ][0] + "'>" + rich(q[IQ][1]) + "</p>" : "";
   let dist = "";
@@ -445,7 +445,7 @@ function select(i, fly) {
     (hidden ? "<button class='more'>+" + hidden + " more</button>" : "") +
     (recs.length ? "<h3>Records</h3><p class='recs'>" + recs.map(r => "<span class='rl'>" + r + "</span>").join(" ") + "</p>" : "") +
     "<p class='meta'>" + mag + esc(hms(q[RA], q[DE])) + "</p>",
-    title + ". " + (bl ? "Behind a Milky Way star; the starless view shows only the object behind it." : big_ ? sub : q[P] == null ? "A known star cluster in Andromeda." : confidence(q)[0] + "."));
+    title + ". " + (bl ? "Behind a Milky Way star; with the Milky Way stars hidden, only the object behind it shows." : big_ ? sub : q[P] == null ? "A known star cluster in Andromeda." : confidence(q)[0] + "."));
   setHash(q[NAME] || "id" + q[0]);
   keepVisible(q[X], q[Y], ringR(i), fly, Math.max(s, Math.min(radOf(i) <= 6 ? 2 : 1.25, 30 / Math.max(radOf(i), 4))));
 }
@@ -517,7 +517,7 @@ root.addEventListener("keydown", e => {
 // ---------- controls
 function setMode(m) {
   if (m == mode) return; fadeFrom = mode; mode = m; A("stars").setAttribute("aria-checked", m == "stars");
-  flash(m == "stars" ? "Original photograph: " + (counts.mw || 0).toLocaleString("en-US") + " Milky Way stars shown" : "Milky Way stars removed");
+  flash(m == "stars" ? "Original photograph: " + (counts.mw || 0).toLocaleString("en-US") + " Milky Way stars shown" : "Milky Way stars hidden");
   if (reduce) { fadeT = 1; draw(); }
   else { fadeT = 0; let t0 = null; const step = t => { if (t0 === null) t0 = t; fadeT = Math.max(0, Math.min(1, (t - t0) / 300)); render(); if (fadeT < 1) requestAnimationFrame(step); }; requestAnimationFrame(step); }
   if (sel >= 0 && m == "bg" && rows[sel][C] == "mw") close();
@@ -575,8 +575,8 @@ function trap(e) {
 A("about").onclick = () => about(true); aboutEl.querySelector(".x").onclick = () => about(false);
 aboutEl.addEventListener("click", e => { if (e.target == aboutEl) about(false); });
 const kept = rows.length - (counts.mw || 0);
-const NUMS = [[counts.mw, "Milky Way stars removed"], [kept, "objects kept: Andromeda and beyond"], [(counts.gc || 0) + (counts.yc || 0) + (counts.hc || 0), "star clusters in Andromeda"],
-  [(counts.gal || 0) + (counts.gcand || 0), "background galaxies (" + (counts.gal || 0) + " catalogued, " + (counts.gcand || 0) + " identified from this image)"], [counts.qso, "quasars with measured redshifts"]];
+const NUMS = [[counts.mw, "Milky Way stars in front of Andromeda"], [kept, "objects beyond the Milky Way: in Andromeda or far behind it"], [(counts.gc || 0) + (counts.yc || 0) + (counts.hc || 0), "star clusters in Andromeda"],
+  [(counts.gal || 0) + (counts.gcand || 0), "galaxies far behind Andromeda (" + (counts.gal || 0) + " of them catalogued)"], [counts.qso, "quasars with measured redshifts"]];
 function homeNums() { return NUMS.map(f => "<div><b>" + (f[0] || 0).toLocaleString("en-US") + "</b>" + esc(f[1]) + "</div>").join(""); }
 root.querySelectorAll(".about .nums, .info .nums").forEach(e => { e.innerHTML = homeNums(); });
 
