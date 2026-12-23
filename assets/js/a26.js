@@ -16,7 +16,7 @@ const D = window.A26; if (!D) return;
 const IX = {}; D.fields.forEach((f, i) => IX[f] = i);
 const [X, Y, C, P, G, RA, DE, PM, PMS, PLX, EPLX, NAME, EV, U, R, EA, Z, LB, REM, NT, BK, K, DS, IQ, GS, FL, SIM, NED, R2, VS, VB] =
   ["x", "y", "c", "p", "g", "ra", "dec", "pm", "pms", "plx", "eplx", "name", "ev", "u", "r", "ea", "z", "lb", "rem", "nt", "bk", "k", "ds", "iq", "gs", "fl", "sim", "ned", "r2", "vs", "vb"].map(f => IX[f]);
-const W = D.meta.W, H = D.meta.H, rows = D.rows, STR = D.strs || [], counts = D.meta.counts, REFS = D.meta.refs || {}, VZT = D.meta.vzt || [];
+const W0 = D.meta.W, H0 = D.meta.H, rows = D.rows, STR = D.strs || [], counts = D.meta.counts, REFS = D.meta.refs || {}, VZT = D.meta.vzt || [];
 
 // ---------- words
 const CATS = [            // label categories (labels mode); the first three are on by default
@@ -89,8 +89,20 @@ const shortOf = q => { const t = titleOf(q), k = kindOf(q); return t == k ? k + 
 // spatial index, shared by every viewer on the page
 const byCat = {}; rows.forEach((q, i) => (byCat[q[C]] = byCat[q[C]] || []).push(i));
 const big = rows.map((q, i) => i).filter(i => Math.max(rows[i][R] || 0, rows[i][R2] || 0) > 24);
-const CELL = 32, GW = Math.ceil(W / CELL), grid = new Map();
-rows.forEach((q, i) => { const k = Math.floor(q[X] / CELL) + Math.floor(q[Y] / CELL) * GW; (grid.get(k) || grid.set(k, []).get(k)).push(i); });
+const CELL = 32; let GW = 0, grid = new Map();
+function buildGrid() { GW = Math.ceil(W / CELL); grid = new Map(); rows.forEach((q, i) => { const k = Math.floor(q[X] / CELL) + Math.floor(q[Y] / CELL) * GW; (grid.get(k) || grid.set(k, []).get(k)).push(i); }); }
+// Portrait screens (overlay layout) show the image turned 90 degrees clockwise, so the galaxy's long axis runs closer to the screen's long
+// axis. W, H are the dimensions of the image as shown; every x, y (objects, named objects, the grid) is in those shown coordinates:
+// turned, (x, y) -> (H0 - y, x). The image itself is drawn with the same turn (drawPic).
+let W = W0, H = H0, ROT = false;
+function setRot(v) {
+  if (v == ROT) return; ROT = v;
+  const f = v ? (x, y) => [H0 - y, x] : (x, y) => [y, H0 - x];
+  rows.forEach(q => { const [a, b] = f(q[X], q[Y]); q[X] = a; q[Y] = b; });
+  D.named.forEach(n => { const [a, b] = f(n.x, n.y); n.x = a; n.y = b; if (n.ell) n.ell = [n.ell[0], n.ell[1], n.ell[2] + (v ? 90 : -90)]; });
+  W = v ? H0 : W0; H = v ? W0 : H0; buildGrid();
+}
+buildGrid();
 function findIndex(text) {      // -> row index, a named object, or null
   const t = norm(text), tk = key(t); if (!tk) return null;
   const id = /^id\s*(\d+)$/.exec(t); if (id) { const i = rows.findIndex(q => q[0] == +id[1]); return i >= 0 ? i : null; }
@@ -164,7 +176,7 @@ function settle() { const a = [ox, oy]; clamp(); const b = [ox, oy]; if (a[0] ==
 const trio = D.named.filter(n => /M31|M32|M110/.test(n.n));
 function startCentre() {
   let cx = W / 2, cy = H / 2;
-  if (vh > aw() * 1.15 && trio.length) { cx = (Math.min(...trio.map(n => n.x - n.r - 120)) + Math.max(...trio.map(n => n.x + n.r))) / 2; cy = (Math.min(...trio.map(n => n.y)) + Math.max(...trio.map(n => n.y + n.r))) / 2; }
+  if (vh > aw() * 1.15 && trio.length && !ROT) { cx = (Math.min(...trio.map(n => n.x - n.r - 120)) + Math.max(...trio.map(n => n.x + n.r))) / 2; cy = (Math.min(...trio.map(n => n.y)) + Math.max(...trio.map(n => n.y + n.r))) / 2; }
   return [cx, cy];
 }
 function startView() { const [cx, cy] = startCentre(); setView(coverS(), cx, cy); }
@@ -178,7 +190,9 @@ function resize() {
   const first = !vw, cx = first ? 0 : (aw() / 2 - ox) / s, cy = first ? 0 : (vh / 2 - oy) / s;
   dpr = Math.min(window.devicePixelRatio || 1, 2); vw = r.width; vh = r.height; cv.width = Math.round(vw * dpr); cv.height = Math.round(vh * dpr);
   layout();
-  if (first || !user) startView(); else setView(Math.max(s, minS()), cx, cy);
+  let flip = false;      // overlay: turn the image on portrait screens (and back), then start again from the opening view
+  if (overlay) { const want = vh > vw * 1.15; if (want != ROT) { setRot(want); flip = true; hov = -1; } }
+  if (first || !user || flip) startView(); else setView(Math.max(s, minS()), cx, cy);
   if (card.classList.contains("show")) pad = pads();
   scaleBar(); if (first) fromHash();
 }
@@ -210,14 +224,18 @@ function tag(t, x, y, size, col, sans) {
   ctx.font = (sans ? "500 " : "600 ") + size + "px " + css(sans ? "--sans" : "--serif"); ctx.textBaseline = "middle"; ctx.lineJoin = "round";
   ctx.lineWidth = sans ? 3 : 4; ctx.strokeStyle = "rgba(0,0,0,.75)"; ctx.strokeText(t, x, y); ctx.fillStyle = col || "#fff"; ctx.fillText(t, x, y);
 }
+function drawPic(im) {          // the image at the current view, turned 90 degrees clockwise when ROT
+  if (!ROT) { ctx.drawImage(im, ox, oy, W * s, H * s); return; }
+  ctx.save(); ctx.translate(ox + H0 * s, oy); ctx.rotate(Math.PI / 2); ctx.drawImage(im, 0, 0, W0 * s, H0 * s); ctx.restore();
+}
 function render() {
   if (kbd && document.activeElement == cv) setTimeout(() => { const x = aw() / 2, y = vh / 2; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.strokeStyle = "rgba(255,255,255,.8)"; ctx.lineWidth = 1.5; ctx.beginPath();
     ctx.moveTo(x - 12, y); ctx.lineTo(x - 4, y); ctx.moveTo(x + 4, y); ctx.lineTo(x + 12, y); ctx.moveTo(x, y - 12); ctx.lineTo(x, y - 4); ctx.moveTo(x, y + 4); ctx.lineTo(x, y + 12); ctx.stroke(); }, 0);
   raf = 0; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.fillStyle = css("--bg") || "#000"; ctx.fillRect(0, 0, vw, vh);
   ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = "high";
   const a = pic(mode), b = fadeFrom && pic(fadeFrom), fa = b && fadeT < 1 ? fadeT : 1;
-  if (b && fadeT < 1) { ctx.globalAlpha = introA; ctx.drawImage(b, ox, oy, W * s, H * s); }
-  if (a && fa > 0) { ctx.globalAlpha = introA * fa; ctx.drawImage(a, ox, oy, W * s, H * s); }
+  if (b && fadeT < 1) { ctx.globalAlpha = introA; drawPic(b); }
+  if (a && fa > 0) { ctx.globalAlpha = introA * fa; drawPic(a); }
   ctx.globalAlpha = 1;
   if (introOn || root.classList.contains("intro")) return;
   const x0 = -ox / s - 30, x1 = (aw() - ox) / s + 30, y0 = -oy / s - 30, y1 = (vh - oy) / s + 30;
@@ -569,6 +587,6 @@ if (playIntro) {
 }
 if (window.self === window.top && root.parentElement === document.body) cv.focus({preventScroll: true});
 const back = $(".back"); if (back && root.dataset.back) { back.href = root.dataset.back; back.hidden = false; }
-root.a26 = {img, sm, rows, get mode() { return mode; }, get view() { return {s, ox, oy, vw, vh, wide, pw}; }, select, show, setView, find: findIndex, setMode, setLabels, pick, pickable, ringR, radOf};   // inspection hook (tests)
+root.a26 = {img, sm, rows, get mode() { return mode; }, get view() { return {s, ox, oy, vw, vh, wide, pw, W, H, rot: ROT}; }, select, show, setView, find: findIndex, setMode, setLabels, pick, pickable, ringR, radOf};   // inspection hook (tests)
 }
 })();
