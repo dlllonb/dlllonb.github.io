@@ -516,7 +516,7 @@ function select(i, fly) {
   else {
     const [v, ch, pr, pct] = confidence(q);
     head = "<p class='verdict'><span>" + esc(v) + "</span><b class='pct' aria-hidden='true'>" + pct + "</b></p><div class='meter" + (mw ? " mw" : "") + "' aria-hidden='true'><i style='width:" + Math.round(100 * pr) + "%'></i></div>" +
-      "<p class='chance'><span class='sr'>" + esc(ch) + "</span><span aria-hidden='true'>" + (mw ? "chance it is a Milky Way star" : "chance it lies beyond the Milky Way") + "</span>" + (q[U] == 2 ? " · some of the evidence conflicts (see below)" : "") + (mw ? " · hidden when Milky Way stars are off" : "") + "</p>";
+      "<p class='chance'><span class='sr'>" + esc(ch) + "</span><span aria-hidden='true'>" + (mw ? "chance it is a Milky Way star" : "chance it lies beyond the Milky Way") + "</span>" + (q[U] == 2 ? " · some of the evidence conflicts (see below)" : "") + "</p>";
   }
   const iq = q[IQ] ? "<p class='iq lv" + q[IQ][0] + "'>" + rich(q[IQ][1]) + "</p>" : "";
   let dist = "";
