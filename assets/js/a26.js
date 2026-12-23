@@ -3,8 +3,13 @@
    <div class="a26" data-base="..."> roots holding the markup in index.html. No dependencies.
    Root attributes: data-base  folder of the images (relative to the page), data-back  optional back link,
                     data-hash  "off" to stop the viewer writing #o=NAME deep links into the address bar.
+                    data-layout  "overlay" for the immersive layout below.
    Layout: on wide screens (aspect >= 1.45, width >= 1000 px) the image fills the full height on the left and a side panel on the right
-   holds the controls and the object details; on narrower screens the image fills the screen and the details open over it. */
+   holds the controls and the object details; on narrower screens the image fills the screen and the details open over it.
+   Overlay layout (data-layout="overlay", used on dlllonb.github.io): the image always fills the whole screen and slightly overfills it, so
+   no edge of the frame shows; the title is a drop-down bar at the top right, details open below it, controls sit bottom right. The page
+   opens with an intro: the photograph fades in with its stars, then the stars fade away (skipped for reduced motion and deep links).
+   Since 2026-12-23 the site's copies of a26.js / a26.css / the page markup are the canonical versions. */
 (() => {
 "use strict";
 const D = window.A26; if (!D) return;
@@ -105,33 +110,39 @@ document.querySelectorAll(".a26").forEach((root, rootN) => { try { init(root, ro
 function init(root, rootN) {
 const base = (root.dataset.base || "").replace(/([^/])$/, "$1/");
 const $ = s => root.querySelector(s), A = a => root.querySelector("[data-a='" + a + "']");
-const cv = $("canvas"), ctx = cv.getContext("2d"), card = $(".card"), live = $(".live");
+const cv = $("canvas"), ctx = cv.getContext("2d"), card = $(".card"), live = $(".live"), tb = $(".tbtn"), info = $(".info");
 const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches, coarse = matchMedia("(pointer: coarse)").matches;
 const css = v => getComputedStyle(root).getPropertyValue(v).trim();
 const useHash = root.dataset.hash != "off" && rootN == 0;
+const overlay = root.dataset.layout == "overlay";
 if (coarse) root.classList.add("touch");
+if (overlay) root.classList.add("overlay");
 
 // ---------- state
 let kbd = false;
 let mode = "bg", labels = false, sel = -1, selN = null, hov = -1, user = false, pad = [0, 0], wide = false, pw = 0;
-let s = 1, ox = 0, oy = 0, dpr = 1, vw = 0, vh = 0, raf = 0, anim = 0, fadeFrom = null, fadeT = 1;
+let s = 1, ox = 0, oy = 0, dpr = 1, vw = 0, vh = 0, raf = 0, anim = 0, fadeFrom = null, fadeT = 1, introA = 1, introOn = false;
+// intro (overlay layout): black, then the photograph with its stars fades in, then the stars fade out
+const playIntro = overlay && !reduce && !/^#o=/.test(location.hash);
+if (playIntro) { root.classList.add("intro"); fadeFrom = "stars"; fadeT = 0; introA = 0; } else root.classList.remove("intro");   // the page markup may start with "intro" so nothing flashes before this runs
 const on = {}, colOf = {};
 CATS.forEach(c => [c.k, ...(c.also || [])].forEach(k => { on[k] = c.on; colOf[k] = c.col; }));
 
 // ---------- images (WebP, JPG fallback; small preview first)
 const img = {bg: new Image(), stars: new Image()}, sm = {bg: new Image(), stars: new Image()};
 const FILES = {bg: "stars_removed", stars: "with_stars"};
-function load(im, stem, cb) { im.onload = cb; im.onerror = () => { if (im.src.endsWith(".webp")) im.src = base + stem + ".jpg"; }; im.src = base + stem + ".webp"; }
+function load(im, stem, cb) { im.onload = () => (im.decode ? im.decode().catch(() => {}) : Promise.resolve()).then(cb); im.onerror = () => { if (im.src.endsWith(".webp")) im.src = base + stem + ".jpg"; }; im.src = base + stem + ".webp"; }
 const ok = im => im.complete && im.naturalWidth > 0;
 const pic = m => ok(img[m]) ? img[m] : ok(sm[m]) ? sm[m] : null;
 for (const m of ["bg", "stars"]) load(sm[m], FILES[m] + "_small", draw);
 let nfull = 0; const ld = $(".loading");
-function loadFull(m) { load(img[m], FILES[m], () => { if (++nfull == 2 && ld) ld.remove(); draw(); }); }
-loadFull("bg"); setTimeout(() => loadFull("stars"), 400);
+function loadFull(m) { load(img[m], FILES[m], () => { if (++nfull == 2 && ld) ld.remove(); draw(); maybeIntro(); }); }
+if (playIntro) { loadFull("stars"); loadFull("bg"); } else { loadFull("bg"); setTimeout(() => loadFull("stars"), 400); }
 
 // ---------- view (the image area is the root minus the side panel on wide screens)
 const aw = () => vw - (wide ? pw : 0);
-const minS = () => Math.min(aw() / W, vh / H), coverS = () => Math.max(aw() / W, vh / H);
+// overlay: the image always overfills the screen by 5%, so no edge of the frame is ever in view
+const coverS = () => Math.max(aw() / W, vh / H) * (overlay ? 1.05 : 1), minS = () => overlay ? coverS() : Math.min(aw() / W, vh / H);
 function clamp() {      // keep the image on screen; while an overlay card is open the image may slide out from under it
   const w = aw(), iw = W * s, ih = H * s, cx = (w - iw) / 2, cy = (vh - ih) / 2, px = wide ? 0 : pad[0], py = wide ? 0 : pad[1];
   ox = Math.min(Math.max(0, cx), Math.max(Math.min(w - px - iw, cx), ox));
@@ -151,13 +162,14 @@ function settle() { const a = [ox, oy]; clamp(); const b = [ox, oy]; if (a[0] ==
   tween(300, e => { ox = a[0] + (b[0] - a[0]) * e; oy = a[1] + (b[1] - a[1]) * e; draw(); }); }
 // start: fill the image area; on a portrait screen centre on the trio M31 + M32 + M110
 const trio = D.named.filter(n => /M31|M32|M110/.test(n.n));
-function startView() {
+function startCentre() {
   let cx = W / 2, cy = H / 2;
   if (vh > aw() * 1.15 && trio.length) { cx = (Math.min(...trio.map(n => n.x - n.r - 120)) + Math.max(...trio.map(n => n.x + n.r))) / 2; cy = (Math.min(...trio.map(n => n.y)) + Math.max(...trio.map(n => n.y + n.r))) / 2; }
-  setView(coverS(), cx, cy);
+  return [cx, cy];
 }
+function startView() { const [cx, cy] = startCentre(); setView(coverS(), cx, cy); }
 function layout() {     // wide: image at full height on the left, side panel on the right (340-480 px)
-  const w0 = wide; wide = vw >= 1000 && vw / vh >= 1.45; pw = wide ? Math.round(Math.min(480, Math.max(340, vw * 0.2 + 96))) : 0;
+  const w0 = wide; wide = !overlay && vw >= 1000 && vw / vh >= 1.45; pw = wide ? Math.round(Math.min(480, Math.max(340, vw * 0.2 + 96))) : 0;
   root.classList.toggle("wide", wide); root.style.setProperty("--pw", pw + "px"); { const t = $(".title"); if (t) root.style.setProperty("--th", (wide ? t.offsetTop + t.offsetHeight : 66) + "px"); }
   if (wide && !card.classList.contains("show")) home(); else if (!wide && w0 && sel < 0 && !selN) close();
 }
@@ -203,9 +215,11 @@ function render() {
     ctx.moveTo(x - 12, y); ctx.lineTo(x - 4, y); ctx.moveTo(x + 4, y); ctx.lineTo(x + 12, y); ctx.moveTo(x, y - 12); ctx.lineTo(x, y - 4); ctx.moveTo(x, y + 4); ctx.lineTo(x, y + 12); ctx.stroke(); }, 0);
   raf = 0; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.fillStyle = css("--bg") || "#000"; ctx.fillRect(0, 0, vw, vh);
   ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = "high";
-  const a = pic(mode), b = fadeFrom && pic(fadeFrom);
-  if (b && fadeT < 1) ctx.drawImage(b, ox, oy, W * s, H * s);
-  if (a) { ctx.globalAlpha = b && fadeT < 1 ? fadeT : 1; ctx.drawImage(a, ox, oy, W * s, H * s); ctx.globalAlpha = 1; }
+  const a = pic(mode), b = fadeFrom && pic(fadeFrom), fa = b && fadeT < 1 ? fadeT : 1;
+  if (b && fadeT < 1) { ctx.globalAlpha = introA; ctx.drawImage(b, ox, oy, W * s, H * s); }
+  if (a && fa > 0) { ctx.globalAlpha = introA * fa; ctx.drawImage(a, ox, oy, W * s, H * s); }
+  ctx.globalAlpha = 1;
+  if (introOn || root.classList.contains("intro")) return;
   const x0 = -ox / s - 30, x1 = (aw() - ox) / s + 30, y0 = -oy / s - 30, y1 = (vh - oy) / s + 30;
   if (labels) {
     for (const k in on) {
@@ -279,12 +293,12 @@ function pickNamed(px, py) {      // the galaxy itself, when no object was hit
 
 // ---------- card (overlay on narrow screens; the side panel on wide screens)
 const sheet = () => !wide && card.getBoundingClientRect().width > vw * .7;
-function pads() { if (wide) return [0, 0]; const rr = root.getBoundingClientRect(), cr = card.getBoundingClientRect(); return sheet() ? [0, rr.bottom - cr.top + 8] : [rr.right - cr.left + 8, 0]; }
+function pads() { if (wide || overlay) return [0, 0]; const rr = root.getBoundingClientRect(), cr = card.getBoundingClientRect(); return sheet() ? [0, rr.bottom - cr.top + 8] : [rr.right - cr.left + 8, 0]; }
 function openCard(html, say) {
   card.innerHTML = "<button class='x' aria-label='Close details'>×</button>" + html;
   card.classList.add("show"); card.classList.remove("home"); root.classList.add("carded"); card.scrollTop = 0; card.querySelector(".x").onclick = () => close(true);
   const mb = card.querySelector(".more"); if (mb) mb.onclick = () => { const f = card.querySelector("li[hidden]"); card.querySelectorAll("[hidden]").forEach(e => e.hidden = false); if (f) { f.tabIndex = -1; f.focus({preventScroll: true}); } mb.remove(); };
-  if (live) { live.textContent = ""; requestAnimationFrame(() => { live.textContent = say; }); } pad = pads(); idle(false); dismissHint();
+  if (live) { live.textContent = ""; requestAnimationFrame(() => { live.textContent = say; }); } pad = pads(); idle(false); dismissHint(); setInfo(false);
 }
 function home() {        // wide screens: what the side panel shows when nothing is selected
   card.innerHTML = "<p class='intro'>Nearly every star scattered over a photograph of Andromeda belongs to our own galaxy. This view removes them, leaving Andromeda, its companions and the galaxies far behind it.</p>" +
@@ -406,14 +420,14 @@ let ptrs = new Map(), moved = false, pinch0 = 0, hint = $(".hint");
 if (hint && coarse) hint.textContent = "Tap anything to see what it is";
 const pos = e => { const r = cv.getBoundingClientRect(); return {x: e.clientX - r.left, y: e.clientY - r.top}; };
 function dismissHint() { if (hint) { hint.classList.add("gone"); const h = hint; setTimeout(() => h.remove(), 700); hint = null; } }
-setTimeout(dismissHint, 9000);
+if (!playIntro) setTimeout(dismissHint, 9000);
 let idleT = 0, touched = false;
 function idle(v) { clearTimeout(idleT); root.classList.remove("idle"); if (v !== false && !coarse && touched) idleT = setTimeout(() => { if (!root.classList.contains("carded") && !root.classList.contains("searching") && !labels) root.classList.add("idle"); }, 5000); }
 root.addEventListener("pointermove", () => idle()); root.addEventListener("keydown", () => idle());
 root.addEventListener("pointerdown", () => { touched = true; idle(); }, true); root.addEventListener("wheel", () => { touched = true; }, {passive: true, capture: true});
 const inImage = c => !wide || c.x < aw();
 let mp = null;               // last mouse position over the canvas, so the hover follows zoom, view and label changes
-function hoverAt(c) { if (!c) return; const h = inImage(c) ? pick(c.x, c.y, 8) : -1; if (h != hov) { hov = h; draw(); } cv.classList.toggle("hot", h >= 0); }
+function hoverAt(c) { if (!c || root.classList.contains("intro")) return; const h = inImage(c) ? pick(c.x, c.y, 8) : -1; if (h != hov) { hov = h; draw(); } cv.classList.toggle("hot", h >= 0); }
 cv.addEventListener("pointerdown", e => { cancelAnimationFrame(anim); cv.setPointerCapture(e.pointerId); ptrs.set(e.pointerId, pos(e)); moved = false;
   if (ptrs.size == 2) { const [a, b] = [...ptrs.values()]; pinch0 = Math.hypot(a.x - b.x, a.y - b.y); } });
 cv.addEventListener("pointermove", e => {
@@ -423,7 +437,8 @@ cv.addEventListener("pointermove", e => {
   else if (ptrs.size == 2) { p.x = c.x; p.y = c.y; const [a, b] = [...ptrs.values()], d = Math.hypot(a.x - b.x, a.y - b.y); if (pinch0) zoomAt(d / pinch0, (a.x + b.x) / 2, (a.y + b.y) / 2); pinch0 = d; moved = true; }
 });
 cv.addEventListener("pointerup", e => {
-  if (ptrs.size == 1 && !moved) {
+  if (ptrs.size == 1 && !moved && infoOpen()) setInfo(false);
+  else if (ptrs.size == 1 && !moved) {
     const c = pos(e), i = inImage(c) ? pick(c.x, c.y, e.pointerType == "touch" ? 18 : 8) : -1;
     if (i >= 0) select(i);
     else if (card.classList.contains("show") && !card.classList.contains("home")) close();          // a click on empty sky first closes the open card
@@ -442,7 +457,7 @@ root.addEventListener("keydown", e => {
   if (aboutEl.classList.contains("show")) { trap(e); return; }
   if (e.ctrlKey || e.metaKey || e.altKey) return;
   const k = e.key, st = 80, onCv = e.target == cv; kbd = true;
-  if (k == "Escape") close(true);
+  if (k == "Escape") { if (infoOpen()) { setInfo(false); tb.focus(); } else close(true); }
   else if ((k == "Enter" || k == " ") && onCv) { const i = pick(aw() / 2, vh / 2, 24); if (i >= 0) select(i, true); else { const n = pickNamed(aw() / 2, vh / 2); if (n) showNamed(n); else flash("Nothing to select at the centre; move with the arrow keys"); } }
   else if (k == "+" || k == "=") zoomAt(1.4, aw() / 2, vh / 2); else if (k == "-") zoomAt(1 / 1.4, aw() / 2, vh / 2);
   else if (k == "s") setMode(mode == "bg" ? "stars" : "bg"); else if (k == "l") setLabels(!labels); else if (k == "/") openSearch();
@@ -464,7 +479,7 @@ function setLabels(v) { if (v) dismissHint(); labels = v; A("labels").setAttribu
 A("stars").onclick = () => setMode(mode == "bg" ? "stars" : "bg");
 A("labels").onclick = () => setLabels(!labels);
 A("in").onclick = () => zoomAt(1.6, aw() / 2, vh / 2); A("out").onclick = () => zoomAt(1 / 1.6, aw() / 2, vh / 2);
-A("fit").onclick = () => { user = true; animTo(minS(), W / 2, H / 2); };
+A("fit").onclick = () => { user = true; if (overlay) { const [cx, cy] = startCentre(); animTo(coverS(), cx, cy); } else animTo(minS(), W / 2, H / 2); };
 const legend = $(".legend"), nOf = c => (counts[c.k] || 0) + (c.also || []).reduce((t, a) => t + (counts[a] || 0), 0);
 legend.innerHTML = CATS.map((c, k) => "<button data-k='" + c.k + "' aria-pressed='" + c.on + "'" + (k >= 3 ? " class='extra'" : "") + "><svg width='12' height='12' aria-hidden='true'><circle cx='6' cy='6' r='4.5' fill='none' stroke='" + c.col + "' stroke-width='1.8'/></svg>" +
   esc(c.n) + " <b>" + nOf(c).toLocaleString("en-US") + "</b></button>").join("") + "<button class='fold' aria-expanded='false'>+" + (CATS.length - 3) + " more</button>";
@@ -515,7 +530,43 @@ const kept = rows.length - (counts.mw || 0);
 const NUMS = [[counts.mw, "Milky Way stars removed"], [kept, "objects kept: Andromeda and beyond"], [(counts.gc || 0) + (counts.yc || 0) + (counts.hc || 0), "star clusters in Andromeda"],
   [(counts.gal || 0) + (counts.gcand || 0), "background galaxies (" + (counts.gal || 0) + " catalogued, " + (counts.gcand || 0) + " identified from this image)"], [counts.qso, "quasars with measured redshifts"]];
 function homeNums() { return NUMS.map(f => "<div><b>" + (f[0] || 0).toLocaleString("en-US") + "</b>" + esc(f[1]) + "</div>").join(""); }
-const nums = $(".about .nums"); if (nums) nums.innerHTML = homeNums();
+root.querySelectorAll(".about .nums, .info .nums").forEach(e => { e.innerHTML = homeNums(); });
+
+// ---------- title drop-down (overlay layout): the project description and the numbers
+function setInfo(v) { if (!tb) return; info.hidden = !v; tb.setAttribute("aria-expanded", v); root.classList.toggle("info-open", v); if (v) { idle(false); draw(); } }
+function infoOpen() { return !!tb && !info.hidden; }
+if (tb) tb.onclick = () => { const v = info.hidden; if (v && card.classList.contains("show") && !wide) close(); setInfo(v); };
+
+// ---------- intro: wait for both full-size images (at most 3.5 s, then use what has arrived), fade in with stars, then remove them
+const T_IN = 1500, T_HOLD = 600, T_OUT = 1400, introT0 = performance.now();
+let introPoll = 0, introDone = !playIntro;
+const ease = u => u < .5 ? 2 * u * u : 1 - (-2 * u + 2) ** 2 / 2;
+function maybeIntro() {
+  if (introDone || introOn) return;
+  if ((ok(img.stars) && ok(img.bg)) || (performance.now() - introT0 > 3500 && pic("stars") && pic("bg"))) startIntro();
+}
+function startIntro() {
+  clearInterval(introPoll); introOn = true; root.classList.add("playing"); let t0 = null; root.dataset.introStarted = Math.round(performance.now());
+  const step = t => {
+    if (!introOn) return; if (t0 === null) t0 = t; const u = t - t0;
+    introA = ease(Math.min(1, u / T_IN)); fadeT = ease(Math.max(0, Math.min(1, (u - T_IN - T_HOLD) / T_OUT)));
+    if (u >= T_IN + T_HOLD + T_OUT) { endIntro(); return; }
+    render(); requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
+}
+function endIntro() {
+  if (introDone) return; introDone = true; introOn = false; clearInterval(introPoll);
+  introA = 1; fadeT = 1; fadeFrom = null; root.classList.remove("intro", "playing"); draw();
+  root.dataset.introEnded = Math.round(performance.now());
+  setTimeout(dismissHint, 8000);
+}
+if (playIntro) {
+  introPoll = setInterval(maybeIntro, 150);
+  const skip = () => endIntro();          // any interaction skips the intro
+  root.addEventListener("pointerdown", skip, {capture: true, once: true}); root.addEventListener("wheel", skip, {capture: true, once: true, passive: true});
+  root.addEventListener("keydown", skip, {capture: true, once: true});
+}
 if (window.self === window.top && root.parentElement === document.body) cv.focus({preventScroll: true});
 const back = $(".back"); if (back && root.dataset.back) { back.href = root.dataset.back; back.hidden = false; }
 root.a26 = {img, sm, rows, get mode() { return mode; }, get view() { return {s, ox, oy, vw, vh, wide, pw}; }, select, show, setView, find: findIndex, setMode, setLabels, pick, pickable, ringR, radOf};   // inspection hook (tests)

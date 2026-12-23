@@ -8,30 +8,39 @@
   <link rel="icon" href="/favicon.ico">
   <link rel="stylesheet" href="/assets/css/site.css">
   <link rel="stylesheet" href="/assets/css/a26.css">
+  <!-- start both full-size images while the object catalogue downloads; the viewer picks them up from the cache -->
+  <link rel="preload" as="image" type="image/webp" href="/assets/img/andromeda26/with_stars.webp" fetchpriority="high">
+  <link rel="preload" as="image" type="image/webp" href="/assets/img/andromeda26/stars_removed.webp" fetchpriority="high">
   <script type="module" src="/assets/js/site.js"></script>
   <style>
-    /* the viewer fills the screen below the site header; no footer on this page */
+    /* immersive: the viewer fills the whole screen; the site header is only a menu button over it (site.css, body.immersive) */
     body.viewer-page { height: 100dvh; min-height: 0; overflow: hidden; }
-    body.viewer-page main { flex: 1; min-height: 0; position: relative; }
-    body.viewer-page .a26 { position: absolute; inset: 0; }
+    body.viewer-page .a26 { position: fixed; inset: 0; }
+    /* hidden during the intro, fades in with the viewer's controls */
+    body:has(.a26.intro) .site-header { opacity: 0; pointer-events: none; }
+    body:has(.a26 .about.show) .site-header { visibility: hidden; }
   </style>
 </head>
-<body class="viewer-page">
+<body class="viewer-page immersive">
   <a class="skip-link" href="#a26-canvas">Skip to the image</a>
   <header class="site-header"></header>
 
   <main id="main">
-    <div class="a26" data-base="/assets/img/andromeda26/" data-back="/astrophotography/">
+    <div class="a26 overlay intro" data-base="/assets/img/andromeda26/" data-layout="overlay">
       <canvas id="a26-canvas" tabindex="0" role="application" aria-roledescription="zoomable image" aria-label="Zoomable image of the Andromeda Galaxy. Drag to pan, scroll to zoom, select an object for details. Keys: arrows move, Enter selects the object at the centre, plus and minus zoom, s stars, l labels, slash to search."></canvas>
 
-      <div class="title">
-        <a class="back" hidden aria-label="Back to Astrophotography">←</a>
-        <h1>Andromeda, without the Milky Way</h1>
-        <button class="round glass" data-a="about" aria-label="About this image">i</button>
+      <div class="title glass">
+        <h1><button class="tbtn" aria-expanded="false" aria-controls="a26-info"><span>Andromeda, without the Milky Way</span><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 5.5 7 9.5l4-4"/></svg></button></h1>
+        <div class="info" id="a26-info" hidden>
+          <p class="intro">Nearly every star scattered over a photograph of Andromeda belongs to our own galaxy. This view removes them, leaving Andromeda, its companions and the galaxies far behind it.</p>
+          <p class="tip">Click or tap any point of light to see what it is and the evidence. Use <b>Milky Way stars</b> to compare with the original photograph.</p>
+          <div class="nums"></div>
+          <button class="how" data-a="about">How each object is classified, and how reliable it is →</button>
+        </div>
       </div>
       <aside class="card glass" aria-label="Object details"></aside>
       <p class="live" aria-live="polite"></p>
-      <div class="loading" aria-hidden="true">Loading full resolution…</div>
+      <div class="loading" aria-hidden="true">Loading the image…</div>
       <div class="hint glass">Click anything to see what it is</div>
 
       <div class="legend glass" aria-label="Label categories"></div>
@@ -52,7 +61,7 @@
       <div class="zoom glass">
         <button class="btn icon" data-a="in" aria-label="Zoom in"><svg width="14" height="14" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M7 2v10M2 7h10"/></svg></button>
         <button class="btn icon" data-a="out" aria-label="Zoom out"><svg width="14" height="14" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 7h10"/></svg></button>
-        <button class="btn icon" data-a="fit" aria-label="Show the whole image"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M1.5 5V1.5H5M9 1.5h3.5V5M12.5 9v3.5H9M5 12.5H1.5V9"/></svg></button>
+        <button class="btn icon" data-a="fit" aria-label="Reset the view" title="Reset the view"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M1.5 5V1.5H5M9 1.5h3.5V5M12.5 9v3.5H9M5 12.5H1.5V9"/></svg></button>
       </div>
 
 

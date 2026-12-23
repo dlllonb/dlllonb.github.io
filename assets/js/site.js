@@ -41,10 +41,19 @@ function renderHeader(el) {
     </div>`;
   const btn = el.querySelector(".nav-toggle");
   const nav = el.querySelector(".site-nav");
-  btn.addEventListener("click", () => {
-    const open = nav.classList.toggle("open");
+  const setOpen = (open) => {
+    nav.classList.toggle("open", open);
     btn.setAttribute("aria-expanded", String(open));
+  };
+  btn.addEventListener("click", () => setOpen(!nav.classList.contains("open")));
+  // close the menu on Escape or a click anywhere outside the header
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && nav.classList.contains("open")) { setOpen(false); btn.focus(); }
   });
+  // (that click only closes the menu: it is not passed on, so it does not also act on the page, e.g. select in a viewer)
+  document.addEventListener("pointerdown", (e) => {
+    if (nav.classList.contains("open") && !el.contains(e.target)) { setOpen(false); e.stopPropagation(); }
+  }, true);
 }
 
 function renderFooter(el) {

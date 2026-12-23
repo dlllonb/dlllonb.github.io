@@ -231,3 +231,50 @@
 .a26.wide .bar { padding-bottom: max(12px, env(safe-area-inset-bottom)); padding-right: max(16px, env(safe-area-inset-right)); }
 .a26 canvas:focus-visible { outline: none; box-shadow: inset 0 0 0 2px var(--accent), inset 0 0 0 4px #000; }
 .a26 .msg { pointer-events: none; }
+
+/* ---------- overlay layout (data-layout="overlay"): the image fills the screen; title drop-down top right; controls bottom right ---------- */
+.a26.overlay { --cw: min(360px, calc(100% - var(--l) - var(--r) - 56px)); }
+.a26.overlay .title { left: auto; right: var(--r); top: var(--t); width: var(--cw); max-width: none; display: block; padding: 0; pointer-events: auto; z-index: 3; }
+.a26.overlay .title h1 { margin: 0; font-size: 17px; text-shadow: none; }
+.a26 .tbtn { display: flex; width: 100%; align-items: center; justify-content: space-between; gap: 10px; min-height: 44px; padding: 0 12px 0 16px;
+  border: 0; background: none; border-radius: 10px; cursor: pointer; font: inherit; color: var(--text); text-align: left; }
+.a26 .tbtn:hover svg { color: #fff; }
+.a26 .tbtn svg { flex: none; color: var(--muted); transition: transform .25s var(--ease), color .2s; }
+.a26 .tbtn[aria-expanded="true"] svg { transform: rotate(180deg); }
+.a26 .info { margin: 0 16px; padding: 12px 0 14px; border-top: 1px solid var(--border); max-height: calc(100dvh - 210px); overflow: auto; overscroll-behavior: contain; }
+.a26 .info:not([hidden]) { animation: a26in .2s var(--ease); }
+.a26 .info .intro { font: 400 16px/1.5 var(--serif); color: var(--text); margin: 0 0 10px; }
+.a26 .info .tip { font-size: 14px; color: #cfd4de; margin: 0 0 4px; }
+.a26 .info .nums { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px 16px; margin: 16px 0 14px; }
+.a26 .info .nums div { border-top: 1px solid var(--border); padding-top: 8px; font-size: 12.5px; line-height: 1.35; color: var(--muted); }
+.a26 .info .nums b { display: block; font: 600 20px/1.2 var(--serif); color: var(--text); margin-bottom: 2px; }
+.a26 .info .nums div:first-child { grid-column: 1 / -1; }
+.a26 .info .nums div:first-child b { font-size: 28px; }
+.a26 .info .how { border: 0; background: none; padding: 0; color: var(--accent); cursor: pointer; font-size: 14px; min-height: 32px; text-align: left; }
+.a26 .info .how:hover { color: #fff; }
+.a26.overlay .card { top: calc(var(--t) + 54px); width: var(--cw); max-height: calc(100% - var(--t) - 54px - var(--b) - 136px); }
+.a26.overlay .bar { left: auto; right: calc(var(--r) + 54px); max-width: calc(100% - var(--l) - var(--r) - 54px); }
+.a26.overlay .scale { right: calc(var(--r) + 58px); bottom: calc(var(--b) + 56px); }
+.a26.overlay .legend { left: auto; right: calc(var(--r) + 54px); bottom: calc(var(--b) + 54px); justify-content: flex-end; }
+.a26.overlay.labels-on .scale { display: none; }
+.a26.overlay .msg { left: 50%; right: auto; transform: translateX(-50%); bottom: calc(var(--b) + 64px); white-space: nowrap; }
+.a26.overlay.touch .bar, .a26.overlay.touch .legend { right: var(--r); }
+.a26.overlay.touch .scale { right: var(--r); }
+.a26.overlay.touch .card { max-height: calc(100% - var(--t) - 54px - var(--b) - 112px); }
+@media (max-width: 640px) {
+  .a26.overlay .card, .a26.overlay.touch .card { left: var(--l); right: var(--r); top: auto; bottom: calc(var(--b) + 58px); width: auto; max-height: 48%; }
+  .a26.overlay.carded .legend { display: none; }
+  .a26.overlay .title h1 { font-size: 15px; }
+  .a26.overlay .tbtn { padding: 0 10px 0 12px; }
+  .a26.overlay .tbtn span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+  .a26.overlay .bar { right: var(--r); }
+  .a26.overlay.searching .bar { left: var(--l); }
+  .a26.overlay .msg { bottom: calc(var(--b) + 58px); max-width: calc(100% - 16px); white-space: normal; }
+}
+
+/* intro: only the image, then the controls fade in */
+.a26.overlay > :not(canvas):not(.about):not(.live) { transition: opacity .8s var(--ease); }
+.a26.intro > :not(canvas):not(.loading) { opacity: 0 !important; pointer-events: none; }
+.a26.intro .loading { left: 50%; top: 50%; bottom: auto; transform: translate(-50%, -50%); opacity: 0; animation: a26wait .6s 1.2s forwards; }
+.a26.intro.playing .loading { display: none; }
+@keyframes a26wait { to { opacity: .75; } }
