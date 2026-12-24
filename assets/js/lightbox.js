@@ -35,6 +35,9 @@ const ICON = {
   prev: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>',
   next: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>',
   info: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.01"/></svg>',
+  plus: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6v12M6 12h12"/></svg>',
+  minus: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12"/></svg>',
+  share: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4M8 8l4-4 4 4M6 12v7h12v-7"/></svg>',
   link: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>',
 };
 
@@ -50,9 +53,11 @@ export class Lightbox {
       <div class="lb-backdrop"></div>
       <div class="lb-stage" aria-live="off"></div>
       <div class="lb-bar">
-        <span class="lb-count" aria-hidden="true"></span>
+        <span class="lb-where"><span class="lb-brand">Dillon Bass · Astrophotography</span><span class="lb-count" aria-hidden="true"></span></span>
         <span class="lb-say visually-hidden" aria-live="polite"></span>
         <span class="lb-tools">
+          <button type="button" class="lb-btn lb-zoom lb-zin" aria-label="Zoom in (+)">${ICON.plus}</button>
+          <button type="button" class="lb-btn lb-zoom lb-zout" aria-label="Zoom out (−)">${ICON.minus}</button>
           <button type="button" class="lb-btn lb-info-btn" aria-label="Show or hide the description (I)" aria-pressed="true">${ICON.info}</button>
           <button type="button" class="lb-btn lb-close" aria-label="Close (Esc)">${ICON.close}</button>
         </span>
@@ -109,7 +114,8 @@ export class Lightbox {
       else if (opts.fromHash) history.replaceState({ lb: 1 }, "", url);
       else { history.pushState({ lb: 1 }, "", url); this.pushed = true; }
     }
-    this.$(".lb-close").focus({ preventScroll: true });
+    // opened from a link rather than the keyboard: focus still moves in, without drawing the focus ring
+    this.$(".lb-close").focus({ preventScroll: true, focusVisible: !opts.fromHash });
     this.wake();
   }
 
@@ -439,8 +445,18 @@ export class Lightbox {
     this.$(".lb-info-btn").addEventListener("click", () => this.setInfo(!this.infoOpen));
     this.$(".lb-backdrop").addEventListener("click", () => this.close());
     this.$(".lb-head").addEventListener("click", () => { if (this.narrow()) this.setInfo(!this.infoOpen); });
+    // phones and tablets with a share sheet: share instead of copying
+    const canShare = !!navigator.share && matchMedia("(pointer: coarse)").matches;
+    if (canShare) this.$(".lb-copy").innerHTML = `${ICON.share}<span>Share</span>`;
+    this.$(".lb-zin").addEventListener("click", () => { const f = this.frame; if (f) this.zoomAt(f, f.z.t * 1.6, 0, 0); });
+    this.$(".lb-zout").addEventListener("click", () => { const f = this.frame; if (f) this.zoomAt(f, f.z.t / 1.6, 0, 0); });
     this.$(".lb-copy").addEventListener("click", async () => {
       const b = this.$(".lb-copy span");
+      if (canShare) {
+        const it = this.items[this.i];
+        try { await navigator.share({ title: `${it.title || "Astrophotography"} · Dillon Bass`, url: location.href }); } catch {}
+        return;
+      }
       try { await navigator.clipboard.writeText(location.href); b.textContent = "Link copied"; }
       catch { b.textContent = "Copy the address bar"; }
       clearTimeout(this.copyT);
