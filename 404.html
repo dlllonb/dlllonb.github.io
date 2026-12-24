@@ -10,24 +10,31 @@
   <link rel="icon" href="/assets/img/icon-192.png" type="image/png" sizes="192x192">
   <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
   <link rel="stylesheet" href="/assets/css/site.css">
+  <style>
+    .stack404 { margin: 0 0 2rem; }
+    .stack404 canvas { display: block; width: 100%; max-width: 900px; aspect-ratio: 240 / 90; border: 1px solid var(--border); border-radius: 6px; background: #080a10; }
+    .stack404 figcaption { font: 500 .75rem/1.3 var(--font-mono); letter-spacing: .04em; text-transform: uppercase; color: var(--text-muted); margin-top: .6rem; }
+  </style>
   <script type="module" src="/assets/js/site.js"></script>
+  <script type="module" src="/assets/js/stack404.js"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header"></header>
 
   <main id="main">
-    <div class="page-banner" style="--banner: url('/assets/img/banners/m33-1600.webp')">
-      <div class="inner">
-        <h1>Nothing here</h1>
-        <p>I stared at this spot for a long time, the way you would for a really faint galaxy, and it's definitely just noise.</p>
-      </div>
+    <div class="page-intro">
+      <p class="kicker">Error 404 · page not found</p>
+      <h1>Nothing here</h1>
+      <p class="lede">I stared at this spot for a long time, the way you would for a really faint galaxy, and it's definitely just noise.</p>
     </div>
 
     <div class="content">
-      <section>
-        <p>Maybe try the <a href="/">home page</a>, the <a href="/astrophotography/">pictures</a>, or the <a href="/research/">research</a>.</p>
-      </section>
+      <figure class="stack404">
+        <canvas role="img" aria-label="Random noise being averaged frame by frame; a faint 404 slowly appears"></canvas>
+        <figcaption><output aria-live="off">frames stacked: 0</output></figcaption>
+      </figure>
+      <p>Maybe try the <a href="/">home page</a>, the <a href="/astrophotography/">pictures</a>, or the <a href="/research/">research</a>.</p>
     </div>
   </main>
 

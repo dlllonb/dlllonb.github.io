@@ -89,10 +89,10 @@
       "text": "<p>In summer 2024 I was a web development intern at Rise Reforming, a startup turning plastic waste into low-carbon chemicals like dimethyl ether, and built their website from scratch. I learned HTML, CSS and JavaScript doing it, and kept it updated for about a year after. (Their domain has since lapsed, so no link, sorry.)</p>"
     },
     {
-      "id": "this-site", "title": "This website", "year": "2026", "tags": ["web"],
+      "id": "this-site", "title": "This website", "year": "2024–26", "tags": ["web"],
       "glyph": "web",
       "blurb": "Plain HTML, CSS and JavaScript, on GitHub Pages.",
-      "text": "<p>No frameworks and no build step, just HTML, CSS and a bit of JavaScript, hosted on GitHub Pages. I built it with a lot of help from an AI coding assistant. The image viewer and the Andromeda page were the hard parts.</p>",
+      "text": "<p>No frameworks and no build step, just HTML, CSS and a bit of JavaScript, hosted on GitHub Pages. The first version went up in 2024, and I rebuilt it in 2026 with a lot of help from an AI coding assistant. The image viewer and the Andromeda page were the hard parts.</p>",
       "links": [["Source on GitHub", "https://github.com/dlllonb/dlllonb.github.io"]]
     },
     {

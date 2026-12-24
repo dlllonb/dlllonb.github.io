@@ -38,7 +38,7 @@
 .m42x5 figcaption b { font-family: var(--font-serif); color: var(--text); font-size: 1rem; }
 @media (max-width: 900px) { .astro-intro { grid-template-columns: 1fr; } }
 
-.lede { font-size: clamp(1.08rem, 1.6vw, 1.22rem); line-height: 1.6; color: #d2d7e2; max-width: 64ch; margin: 2rem 0 0; }
+.lede { font-family: var(--font-serif); font-size: clamp(1.1rem, 1.7vw, 1.26rem); line-height: 1.6; color: #d3d8e3; max-width: 64ch; margin: 2rem 0 0; }
 .lede + .lede { margin-top: 1rem; }
 .section-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .5rem 1.5rem; margin: 3rem 0 1rem; }
 .section-head h2 { margin: 0; }
@@ -269,7 +269,7 @@ html.lb-lock, html.lb-lock body { overflow: hidden; }
 .article section { scroll-margin-top: calc(var(--header-h) + 1rem); }
 .article h2 { margin-top: 3.2rem; }
 .article p, .article li { max-width: 68ch; }
-.article .kicker { font: 600 .74rem/1 var(--font-sans); letter-spacing: .09em; text-transform: uppercase; color: var(--accent-warm); margin: 3.2rem 0 .5rem; }
+.article .kicker { margin: 3.2rem 0 .5rem; }
 .article .kicker + h2 { margin-top: 0; }
 .toc { display: flex; flex-wrap: wrap; gap: .45rem; margin: 1.6rem 0 0; padding: 0; list-style: none; }
 .toc a { display: block; font-size: .88rem; white-space: nowrap; color: var(--text-muted); text-decoration: none; border: 1px solid var(--border); border-radius: 999px; padding: .32rem .8rem; transition: color .25s, border-color .25s; }
@@ -314,9 +314,6 @@ figure:hover .fig-zoom, .fig-zoom:focus-visible { opacity: 1; }
 .kit .new { font: 600 .66rem/1 var(--font-sans); letter-spacing: .06em; text-transform: uppercase; color: var(--bg); background: var(--accent-warm); border-radius: 4px; padding: .18rem .35rem; margin-left: .4rem; vertical-align: .12em; }
 @media (max-width: 520px) { .kit { grid-template-columns: 1fr; gap: .1rem; } .kit dd { margin-bottom: .7rem; } }
 
-.note { border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); padding: 1rem 1.25rem; margin: 1.5rem 0; max-width: 68ch; }
-.note p { margin: 0; color: #cdd2dd; }
-.note p + p { margin-top: .6rem; }
 
 /* numbered process (e.g. a night with the mount) */
 .flow { list-style: none; padding: 0; margin: 1.5rem 0; display: grid; gap: .9rem; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); counter-reset: flow; }
