@@ -1,7 +1,8 @@
 /* story.js: scroll stories. In a [data-story] block, each .chapter carries its own <figure>.
    On wide screens the figures move into one pinned "stage" beside the text and crossfade as
    each chapter comes into view (slow, eased; see motion.css rules in the page CSS). On narrow
-   screens nothing moves: every chapter just shows its own figure. */
+   screens nothing moves: every chapter just shows its own figure. A .story.build block is one picture
+   developing in stages (same framing every time), so its stage stacks the frames instead of swapping them. */
 const WIDE = matchMedia("(min-width: 900px)");
 
 function init(root) {
@@ -21,7 +22,9 @@ function init(root) {
   let cur = -1;
   const show = (i) => {
     if (i === cur) return; cur = i;
-    [...frames.children].forEach((im, k) => im.classList.toggle("on", k === i));
+    // .past: the frames before the current one, so a story that builds an image (.story.build) can keep them
+    // showing underneath, and each new stage fades in on top of the last one instead of through black
+    [...frames.children].forEach((im, k) => { im.classList.toggle("on", k === i); im.classList.toggle("past", k < i); });
     chapters.forEach((ch, k) => ch.classList.toggle("on", k === i));
     cap.classList.remove("on");
     // the caption swaps a moment after the picture starts to change

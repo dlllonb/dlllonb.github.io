@@ -16,7 +16,7 @@ const REVEAL = [
   "main .content > *:not(.subnav)", "main section > *", "main [data-reveal]",
   "main .chapter", "main .entry", "main .pub", "main .tile", "main figure",
 ].join(",");
-const SKIP = ".lb, .lb *, dialog, dialog *, .a26, .a26 *, [data-gallery] *, [data-collection] *, .steps *, .compare *, .no-reveal, .no-reveal *, .story-stage, .story-stage *";
+const SKIP = ".lb, .lb *, dialog, dialog *, .a26, .a26 *, [data-gallery] *, [data-collection] *, .compare *, .no-reveal, .no-reveal *, .story-stage, .story-stage *";
 
 function reveal() {
   if (still || immersive || !("IntersectionObserver" in window)) return;

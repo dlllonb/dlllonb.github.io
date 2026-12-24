@@ -19,27 +19,6 @@
       "aspect": 1.7811
     },
     {
-      "id": "proc-single",
-      "widths": [
-        697
-      ],
-      "aspect": 1.0
-    },
-    {
-      "id": "proc-stack",
-      "widths": [
-        632
-      ],
-      "aspect": 1.0
-    },
-    {
-      "id": "proc-color",
-      "widths": [
-        616
-      ],
-      "aspect": 0.9968
-    },
-    {
       "id": "proc-subjective",
       "widths": [
         640,

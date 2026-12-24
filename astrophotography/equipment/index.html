@@ -24,6 +24,7 @@
   <script type="module" src="/assets/js/site.js"></script>
   <script type="module" src="/assets/js/gallery.js"></script>
   <script type="module" src="/assets/js/explain.js"></script>
+  <script type="module" src="/assets/js/story.js"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -151,27 +152,39 @@
 
       <section id="data">
         <h2>From data to image</h2>
-        <p>Every image starts out monochrome, faint, and noisy. This is roughly what happens between the camera and the final picture, using my 2021 Andromeda:</p>
-        <div class="steps">
-          <div class="steps-view">
-            <img src="/assets/img/astro/fig/proc-single-697.webp" alt="A single raw frame of the Andromeda Galaxy, stretched" width="697" height="697" loading="lazy">
-            <img src="/assets/img/astro/fig/proc-stack-632.webp" alt="A stack of many frames of the Andromeda Galaxy" width="632" height="632" loading="lazy">
-            <img src="/assets/img/astro/fig/proc-color-616.webp" alt="The red, green and blue stacks combined into color" width="616" height="618" loading="lazy">
-            <img src="/assets/img/astro/andromeda-2021-960.webp" alt="The finished 2021 image of the Andromeda Galaxy" width="960" height="659" loading="lazy">
+        <p>Every image starts out monochrome, faint, and noisy. This is what happens between the camera and the final picture, with the real data from my 2026 Andromeda:</p>
+        <div class="story build" data-story>
+          <div class="chapter">
+            <figure><img src="/assets/img/pages/proc26-raw-960.webp" srcset="/assets/img/pages/proc26-raw-480.webp 480w, /assets/img/pages/proc26-raw-960.webp 960w, /assets/img/pages/proc26-raw-1600.webp 1600w" sizes="(max-width: 900px) 100vw, 60vw" width="960" height="703" alt="Andromeda Galaxy: one raw frame, as it was recorded" loading="lazy" decoding="async"><figcaption>One raw frame, as it was recorded</figcaption></figure>
+            <div class="chapter-text"><h3>One frame</h3><p>A single two-minute exposure through the luminance (clear) filter, straight off the camera. It's almost completely black. The camera measures brightness on a linear scale, and apart from the galaxy's core, nearly everything out there is very faint.</p></div>
           </div>
-          <div>
-            <ol class="steps-nav">
-              <li><button type="button">One frame</button></li>
-              <li><button type="button">Stacked</button></li>
-              <li><button type="button">Color combined</button></li>
-              <li><button type="button">Finished</button></li>
-            </ol>
-            <div class="steps-text" aria-live="polite">
-              <p>A single raw exposure, brightened as much as possible. The core of the galaxy is there, and not much else, because everything faint is buried in noise.</p>
-              <p>Many frames aligned on the stars and averaged together. The noise is random, so it averages out, while the galaxy is the same in every frame and builds up. The outer disk and dust lanes appear.</p>
-              <p>Separate stacks through the red, green and blue filters, combined into one color image, the same way any camera makes color.</p>
-              <p>Then calibrating the color, stretching the brightness so the faint and bright parts both show, reducing noise, and a lot of small fiddly adjustments.</p>
-            </div>
+          <div class="chapter">
+            <figure><img src="/assets/img/pages/proc26-raw-stretched-960.webp" srcset="/assets/img/pages/proc26-raw-stretched-480.webp 480w, /assets/img/pages/proc26-raw-stretched-960.webp 960w, /assets/img/pages/proc26-raw-stretched-1600.webp 1600w" sizes="(max-width: 900px) 100vw, 60vw" width="960" height="703" alt="Andromeda Galaxy: the same frame, stretched" loading="lazy" decoding="async"><figcaption>The same frame, stretched</figcaption></figure>
+            <div class="chapter-text"><h3>Stretched</h3><p>The same frame, with the brightness stretched so the faint parts show. Now the disk is there, but it's grainy, and the corners are darker than the middle.</p></div>
+          </div>
+          <div class="chapter">
+            <figure><img src="/assets/img/pages/proc26-calibrated-960.webp" srcset="/assets/img/pages/proc26-calibrated-480.webp 480w, /assets/img/pages/proc26-calibrated-960.webp 960w, /assets/img/pages/proc26-calibrated-1600.webp 1600w" sizes="(max-width: 900px) 100vw, 60vw" width="960" height="703" alt="Andromeda Galaxy: dark and flat calibrated" loading="lazy" decoding="async"><figcaption>Dark and flat calibrated</figcaption></figure>
+            <div class="chapter-text"><h3>Calibrated</h3><p>Subtracting a dark frame (what the sensor records with no light at all) and dividing by a flat frame (a picture of an evenly lit field, which maps the vignetting and the dust on the optics) evens out the background.</p></div>
+          </div>
+          <div class="chapter">
+            <figure><img src="/assets/img/pages/proc26-stack16-960.webp" srcset="/assets/img/pages/proc26-stack16-480.webp 480w, /assets/img/pages/proc26-stack16-960.webp 960w, /assets/img/pages/proc26-stack16-1600.webp 1600w" sizes="(max-width: 900px) 100vw, 60vw" width="960" height="703" alt="Andromeda Galaxy: 16 frames, aligned and averaged" loading="lazy" decoding="async"><figcaption>16 frames, aligned and averaged</figcaption></figure>
+            <div class="chapter-text"><h3>Stacked</h3><p>Sixteen frames, aligned on the stars and averaged together. The noise is random, so it averages out, while the galaxy is the same in every frame and builds up.</p></div>
+          </div>
+          <div class="chapter">
+            <figure><img src="/assets/img/pages/proc26-master-960.webp" srcset="/assets/img/pages/proc26-master-480.webp 480w, /assets/img/pages/proc26-master-960.webp 960w, /assets/img/pages/proc26-master-1600.webp 1600w" sizes="(max-width: 900px) 100vw, 60vw" width="960" height="703" alt="Andromeda Galaxy: 145 frames, 4.8 hours" loading="lazy" decoding="async"><figcaption>145 frames, 4.8 hours</figcaption></figure>
+            <div class="chapter-text"><h3>All of it</h3><p>All 145 luminance frames, from three nights in October 2026. The outer disk and the dust lanes show up.</p></div>
+          </div>
+          <div class="chapter">
+            <figure><img src="/assets/img/pages/proc26-flat-960.webp" srcset="/assets/img/pages/proc26-flat-480.webp 480w, /assets/img/pages/proc26-flat-960.webp 960w, /assets/img/pages/proc26-flat-1600.webp 1600w" sizes="(max-width: 900px) 100vw, 60vw" width="960" height="703" alt="Andromeda Galaxy: sky gradient removed" loading="lazy" decoding="async"><figcaption>Sky gradient removed</figcaption></figure>
+            <div class="chapter-text"><h3>Background</h3><p>The sky itself glows, mostly from light pollution, and that adds a smooth gradient across the frame. Fitting and subtracting it leaves a flat, dark background, so the faint parts can be stretched further.</p></div>
+          </div>
+          <div class="chapter">
+            <figure><img src="/assets/img/pages/proc26-color-960.webp" srcset="/assets/img/pages/proc26-color-480.webp 480w, /assets/img/pages/proc26-color-960.webp 960w, /assets/img/pages/proc26-color-1600.webp 1600w" sizes="(max-width: 900px) 100vw, 60vw" width="960" height="703" alt="Andromeda Galaxy: red, green and blue combined" loading="lazy" decoding="async"><figcaption>Red, green and blue combined</figcaption></figure>
+            <div class="chapter-text"><h3>Color</h3><p>Separate stacks through the red, green and blue filters (about 7.7 more hours), combined into one color image the same way any camera makes color, then calibrated against the known colors of the stars.</p></div>
+          </div>
+          <div class="chapter">
+            <figure><img src="/assets/img/pages/proc26-final-960.webp" srcset="/assets/img/pages/proc26-final-480.webp 480w, /assets/img/pages/proc26-final-960.webp 960w, /assets/img/pages/proc26-final-1600.webp 1600w" sizes="(max-width: 900px) 100vw, 60vw" width="960" height="703" alt="Andromeda Galaxy: the finished image" loading="lazy" decoding="async"><figcaption>The finished image</figcaption></figure>
+            <div class="chapter-text"><h3>Finished</h3><p>Then 8.3 hours of hydrogen-alpha for the red star-forming regions, plus stretching, noise reduction, handling the stars separately, and a lot of small fiddly adjustments. There's also an <a href="/astrophotography/andromeda/">interactive version</a>.</p></div>
           </div>
         </div>
         <div class="split wide-fig">
@@ -215,10 +228,10 @@
       <section id="progress">
         <h2>Getting better</h2>
         <p>The Orion Nebula is the first deep-sky target almost everyone tries, and it's one I keep going back to. Here are five of my attempts, oldest first. Better equipment helped, but honestly most of the difference is me slowly figuring out how to process.</p>
-        <figure class="timeline" data-fig="m42-progress" data-title="Five attempts at the Orion Nebula, oldest first" data-alt="Five images of the Orion Nebula, from earliest to latest" data-w="1800" data-sizes="(max-width: 1100px) 100vw, 1060px">
-          <ol aria-hidden="true"><li>First try</li><li></li><li></li><li></li><li>Latest</li></ol>
+        <figure class="timeline" data-fig="m42-progress" data-title="Five attempts at the Orion Nebula, oldest first" data-alt="Five earlier images of the Orion Nebula, oldest first" data-w="1800" data-sizes="(max-width: 1100px) 100vw, 1060px">
+          <ol aria-hidden="true"><li>First try</li><li></li><li></li><li></li><li>Fifth</li></ol>
         </figure>
-        <p>The newest version is in the <a href="/astrophotography/#orion">gallery</a>.</p>
+        <p>These are all older attempts. The current version, which came after them, is in the <a href="/astrophotography/#orion">gallery</a>.</p>
       </section>
     </div>
   </main>

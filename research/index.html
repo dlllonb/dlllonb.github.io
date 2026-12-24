@@ -32,34 +32,38 @@
     <div class="page-intro">
       <p class="kicker">Research</p>
       <h1>Which way is up?</h1>
-      <p class="lede">Right now I work on calibrating telescopes that measure the polarization of the cosmic microwave background, at UVA with Brad Johnson. Before that it was exoplanets, dark matter, and a balloon.</p>
+      <p class="lede">Calibrating telescopes that measure the polarization of the cosmic microwave background, at UVA with Brad Johnson. Before that: exoplanets, dark matter, and a balloon.</p>
     </div>
 
     <div class="content research">
       <section class="now" aria-labelledby="now-h">
         <h2 id="now-h">The problem</h2>
-        <div class="problem-grid">
-        <div class="prose">
-          <p>The cosmic microwave background (CMB) is the leftover light from about 380,000 years after the Big Bang, and it's very slightly polarized. Most of that polarization comes in a pattern called E-modes. A much, much fainter pattern called B-modes could have been left behind by gravitational waves from inflation, right at the start of everything. Finding those would be a pretty big deal.</p>
-          <p>The catch is that B-modes are weak. If your telescope thinks its detectors are rotated even slightly differently from how they really are, some of the much brighter E-mode signal gets mixed into B and looks like a detection. The <a href="https://simonsobservatory.org/" rel="noopener">Simons Observatory</a> in Chile wants to know its polarization angles to about 0.1°, and there's nothing in the sky that's a good enough reference at that level. So you have to bring your own.</p>
-        </div>
-        <aside class="figures" aria-label="Two numbers">
-          <p><b>380,000</b> years after the Big Bang, when the CMB was released</p>
-          <p><b>0.1°</b> how well the Simons Observatory wants to know its polarization angles</p>
-          <p class="note">Btw, the names E and B have nothing to do with the E and B fields from electromagnetism. Which is a bit confusing.</p>
-        </aside>
-        </div>
-
-        <figure class="demo" data-demo="leak">
-          <canvas aria-hidden="true"></canvas>
-          <div class="demo-controls">
-            <label for="leak-a">Angle error</label>
-            <input id="leak-a" type="range" min="0" max="45" step="0.1" value="0">
-            <output for="leak-a"></output>
-            <div class="leak-bar" aria-hidden="true"><i></i></div>
+        <div class="problem" data-steps>
+          <figure class="demo no-reveal" data-demo="leak">
+            <canvas aria-hidden="true"></canvas>
+            <div class="demo-controls">
+              <label for="leak-a">Angle error</label>
+              <input id="leak-a" type="range" min="0" max="45" step="0.1" value="0">
+              <output for="leak-a"></output>
+              <div class="leak-bar" aria-hidden="true"><i></i></div>
+            </div>
+          </figure>
+          <div class="problem-steps">
+            <div class="step" data-angle="0">
+              <p>The cosmic microwave background (CMB) is the leftover light from about 380,000 years after the Big Bang, and it's very slightly polarized. Most of that polarization comes in a pattern called E-modes. In the picture, the little lines point along the polarization, running around some spots and straight out of others.</p>
+            </div>
+            <div class="step" data-angle="45">
+              <p>A much, much fainter pattern called B-modes could have been left behind by gravitational waves from inflation, right at the start of everything. Finding those would be a pretty big deal. Turn every line by 45° and the pattern is all swirl, which is what pure B-mode looks like.</p>
+            </div>
+            <div class="step" data-angle="4">
+              <p>The catch is that B-modes are weak. If a telescope thinks its detectors are rotated even slightly differently from how they really are, some of the much brighter E-mode signal gets mixed into B and looks like a detection.</p>
+            </div>
+            <div class="step" data-angle="0.1">
+              <p>The <a href="https://simonsobservatory.org/" rel="noopener">Simons Observatory</a> in Chile wants to know its polarization angles to about 0.1°, and there's nothing in the sky that's a good enough reference at that level. So you have to bring your own.</p>
+              <p class="hint">The slider works too.</p>
+            </div>
           </div>
-          <figcaption>An E-mode pattern: the little lines point along the polarization, running around some spots and straight out of others. Drag the slider to pretend your telescope is rotated a bit, and watch them start to swirl. At 45° it's all swirl, which is pure B-mode. Real errors are much smaller than this, but so is the real B-mode signal, which is why the target is 0.1°.</figcaption>
-        </figure>
+        </div>
       </section>
 
       <section class="idea" aria-labelledby="idea-h">
@@ -68,11 +72,12 @@
             <p class="kicker">2025– · UVA</p>
             <h2 id="idea-h">Bring your own polarized light</h2>
             <p>The plan is to fly a source with a known polarization angle, on a drone, in front of the telescope. The hard part is knowing the source's angle on the sky precisely. The usual way is a chain of sensors (a star camera, an IMU, GPS) plus careful mechanical alignment between every piece, and every link in that chain adds error.</p>
-            <p>My idea was to skip the chain. If you put a diffraction grating in front of the star camera and lock it to the wire grid that polarizes the source, every star in the picture gets smeared into a little rainbow that points along the grid. The stars tell you where the camera is pointing on the sky, and the rainbows tell you which way the grid is turned, all in the same image. So nothing else needs to be aligned at all.</p>
+            <p>The idea here is to skip the chain. Put a diffraction grating in front of the star camera and lock it to the wire grid that polarizes the source, and every star in the picture gets smeared into a little rainbow that points along the grid. The stars tell you where the camera is pointing on the sky, and the rainbows tell you which way the grid is turned, all in the same image. So nothing else needs to be aligned at all.</p>
+            <p>The current payload (polarized source, star camera, IMU, GPS) flies on a DJI drone, with a small polarimeter on the ground standing in for a real telescope. The next version, with the grating, is getting built now.</p>
           </div>
           <figure class="frame">
             <img src="/assets/img/pages/gridoptic-sketch-960.webp" srcset="/assets/img/pages/gridoptic-sketch-480.webp 480w, /assets/img/pages/gridoptic-sketch-960.webp 960w, /assets/img/pages/gridoptic-sketch-1600.webp 1600w" sizes="(max-width: 900px) 100vw, 480px" width="960" height="630" alt="A pencil and colored-pencil sketch: starlight passes through a ruled grating onto a camera, making rainbow streaks, while a polarized wave passes through the same grid toward a radio dish" loading="lazy" decoding="async">
-            <figcaption>The idea, as I first drew it. Starlight goes through the grid one way, and the polarized signal goes out the other way to the telescope.</figcaption>
+            <figcaption>The first sketch. Starlight goes through the grid one way, and the polarized signal goes out the other way to the telescope.</figcaption>
           </figure>
         </div>
 
@@ -87,61 +92,50 @@
               <div><dt>Grid angle on the sky</dt><dd><output></output></dd></div>
             </dl>
           </div>
-          <figcaption>What the star camera sees (you can drag the picture to turn the grid too). Tilting the camera turns the stars and the rainbows together, so the answer at the bottom doesn't move. In simulations of 1000 real star fields, one exposure gets the grid angle to about 0.002°, which is about fifty times better than the goal, at least in simulation. Whether real hardware does that well is the next question.</figcaption>
+          <figcaption>What the star camera sees (dragging the picture turns the grid too). Tilting the camera turns the stars and the rainbows together, so the answer at the bottom doesn't move. In simulations of 1000 real star fields, one exposure gets the grid angle to about 0.002°, about fifty times better than the goal. Whether real hardware does that well is the next question.</figcaption>
         </figure>
 
         <p class="links">The paper: <a href="https://arxiv.org/abs/2611.21794" rel="noopener">Bass &amp; Johnson 2026, arXiv:2611.21794</a>. The code: <a href="https://doi.org/10.5281/zenodo.22149694" rel="noopener">SpectrAngle</a> (finds the stars and their spectra and measures the angle) and <a href="https://doi.org/10.5281/zenodo.21796370" rel="noopener">tele-img-sim</a> (makes fake star camera images through a grating, from Gaia).</p>
       </section>
 
-      <section class="also" aria-labelledby="also-h">
-        <h2 id="also-h">Also going on</h2>
-        <ul class="also-list">
-          <li><b>The drone itself.</b> The payload (polarized source, star camera, IMU, GPS) goes on a DJI drone, with a small polarimeter on the ground standing in for a real telescope. I got my FAA drone license for this, and the next version of the payload, with the grating, is getting built now.</li>
-          <li><b>A wire grid for the big telescope.</b> A different take on the same problem for the Simons Observatory's Large Aperture Telescope: a sparse grid of wires in front of the telescope, which I've been simulating in GRASP with the group at UPenn.</li>
-          <li><b>Pointing gadgets.</b> Small, cheap modules that work out which way a telescope or payload is pointing (star camera, IMU, GPS), built with undergrads I've been mentoring.</li>
-        </ul>
-      </section>
-
       <section class="before" aria-labelledby="before-h">
-        <h2 id="before-h">Before</h2>
-        <ol class="timeline">
+        <div class="before-head">
+          <h2 id="before-h">Before</h2>
+          <div class="strip-nav" hidden>
+            <button type="button" class="strip-prev" aria-label="Earlier entries, back">&larr;</button>
+            <button type="button" class="strip-next" aria-label="Next entries">&rarr;</button>
+          </div>
+        </div>
+        <ol class="strip" tabindex="0" aria-label="Earlier research, newest first">
           <li>
-            <div class="when">2025–26<span>UVA · with Jordan Shroyer</span></div>
-            <div class="what">
-              <h3>Spinning dust, or not?</h3>
-              <p>Some clouds in our galaxy glow in microwaves more than they should, and one explanation is tiny dust grains spinning billions of times a second. Jordan's paper looks at one of those clouds (G107.2+5.20) with the Green Bank Telescope. My part was checking whether the glow could just be hot ionized gas instead, using H&alpha; images I took with the ARCSAT telescope at Apache Point (figure 9 and section 4.2). There wasn't much there, so spinning dust it is, probably.</p>
-              <p class="links"><a href="https://doi.org/10.1093/mnras/stag1922" rel="noopener">Shroyer et al. 2026, MNRAS</a></p>
-            </div>
-            <figure class="frame">
-              <img src="/assets/img/pages/ame-arcsat-480.webp" srcset="/assets/img/pages/ame-arcsat-480.webp 480w, /assets/img/pages/ame-arcsat-960.webp 960w" sizes="(max-width: 900px) 100vw, 280px" width="480" height="480" alt="A black and white star field with a faint nebula edge in one corner, overlaid with a coordinate grid" loading="lazy" decoding="async">
+            <p class="when">2025–26 <span>UVA · with Jordan Shroyer</span></p>
+            <h3>Spinning dust, or not?</h3>
+            <p>Some clouds in our galaxy glow in microwaves more than they should, and one explanation is tiny dust grains spinning billions of times a second. Jordan's paper looks at one of those clouds (G107.2+5.20) with the Green Bank Telescope. My part was checking whether the glow could just be hot ionized gas instead, using H&alpha; images from the ARCSAT telescope at Apache Point (figure 9 and section 4.2). There wasn't much there.</p>
+            <p class="links"><a href="https://doi.org/10.1093/mnras/stag1922" rel="noopener">Shroyer et al. 2026, MNRAS</a></p>
+            <figure>
+              <img src="/assets/img/pages/ame-arcsat-480.webp" srcset="/assets/img/pages/ame-arcsat-480.webp 480w, /assets/img/pages/ame-arcsat-960.webp 960w" sizes="380px" width="480" height="480" alt="A black and white star field with a faint nebula edge in one corner, overlaid with a coordinate grid" loading="lazy" decoding="async">
               <figcaption>The ARCSAT field, plate-solved.</figcaption>
             </figure>
           </li>
           <li>
-            <div class="when">2024–25<span>UChicago · with Daniel Gilman</span></div>
-            <div class="what">
-              <h3>Dark matter, by lensing</h3>
-              <p>When a galaxy lines up with something behind it, its gravity bends the background light into arcs, and small clumps of dark matter around the galaxy nudge those arcs a little. I modeled the lens SDSS J0946+1006 with lenstronomy to see what those nudges could tell us. It didn't turn into a paper, but it's where I learned lens modeling.</p>
-            </div>
+            <p class="when">2024–25 <span>UChicago · with Daniel Gilman</span></p>
+            <h3>Dark matter, by lensing</h3>
+            <p>When a galaxy lines up with something behind it, its gravity bends the background light into arcs, and small clumps of dark matter around the galaxy nudge those arcs a little. This was modeling the lens SDSS J0946+1006 with lenstronomy, to see what those nudges could tell us. It didn't turn into a paper, but it's where I learned lens modeling.</p>
           </li>
           <li>
-            <div class="when">2023–25<span>UChicago · Scott Wakely's lab</span></div>
-            <div class="what">
-              <h3>HELIX</h3>
-              <p>HELIX is a balloon experiment that measures cosmic rays from the edge of space. I designed and 3D-printed shielding parts for the magnet's cooling system in Fusion 360, helped assemble the solar skirt, and did a lot of soldering and vacuum testing. It flew from Sweden in 2024, so a few pretty simple things I made have now been up there too, which I still think is fun to say.</p>
-            </div>
+            <p class="when">2023–25 <span>UChicago · Scott Wakely's lab</span></p>
+            <h3>HELIX</h3>
+            <p>HELIX is a balloon experiment that measures cosmic rays from the edge of space. The work: designing and 3D-printing shielding parts for the magnet's cooling system in Fusion 360, helping assemble the solar skirt, and a lot of soldering and vacuum testing. It flew from Sweden in 2024.</p>
           </li>
           <li>
-            <div class="when">2022–24<span>UChicago · with Dan Fabrycky</span></div>
-            <div class="what">
-              <h3>The coolest TESS planets</h3>
-              <p>It started when Dan challenged me to catch a hot Jupiter transiting its star with my own telescope. Then we moved on to TESS, which stares at each patch of sky for about a month at a time. A planet on a long orbit might only transit once or twice in the data, and the gap between transits could hide a shorter period. I wrote <a href="https://doi.org/10.5281/zenodo.11520040" rel="noopener">exo-finder</a> to check all those shorter "alias" periods against the rest of the data.</p>
-              <p>For the coolest TESS candidates, that confirmed the long periods of 9, found 5 more that are probably over 100 days, and turned up 3 with possible timing variations. It was my first paper.</p>
-              <p class="links"><a href="https://doi.org/10.3847/1538-3881/adcac6" rel="noopener">Bass &amp; Fabrycky 2025, AJ 169, 299</a></p>
-            </div>
-            <figure class="frame wide">
-              <img src="/assets/img/pages/tess-curves-960.webp" srcset="/assets/img/pages/tess-curves-480.webp 480w, /assets/img/pages/tess-curves-960.webp 960w, /assets/img/pages/tess-curves-1600.webp 1600w" sizes="(max-width: 900px) 100vw, 900px" width="960" height="220" alt="Three panels of TESS light curves, each showing a small dip in brightness where a planet passes in front of its star" loading="lazy" decoding="async">
-              <figcaption>Transits from the paper. Each dip is a planet passing in front of its star, which only dims it by a fraction of a percent.</figcaption>
+            <p class="when">2022–24 <span>UChicago · with Dan Fabrycky</span></p>
+            <h3>The coolest TESS planets</h3>
+            <p>It started with Dan challenging me to catch a hot Jupiter transiting its star with my own telescope. Then it moved on to TESS, which stares at each patch of sky for about a month at a time. A planet on a long orbit might only transit once or twice in that data, and the gap between transits could hide a shorter period. <a href="https://doi.org/10.5281/zenodo.11520040" rel="noopener">exo-finder</a> checks all those shorter "alias" periods against the rest of the data.</p>
+            <p>For the coolest TESS candidates, that confirmed the long periods of 9, found 5 more that are probably over 100 days, and turned up 3 with possible timing variations.</p>
+            <p class="links"><a href="https://doi.org/10.3847/1538-3881/adcac6" rel="noopener">Bass &amp; Fabrycky 2025, AJ 169, 299</a></p>
+            <figure class="paper">
+              <img src="/assets/img/pages/tess-curves-960.webp" srcset="/assets/img/pages/tess-curves-480.webp 480w, /assets/img/pages/tess-curves-960.webp 960w" sizes="380px" width="960" height="220" alt="Three panels of TESS light curves, each showing a small dip in brightness where a planet passes in front of its star" loading="lazy" decoding="async">
+              <figcaption>Transits from the paper. Each dip only dims the star by a fraction of a percent.</figcaption>
             </figure>
           </li>
         </ol>

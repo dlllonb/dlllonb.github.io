@@ -101,6 +101,74 @@
     {
       "id": "rise-site",
       "src": "@originals/pages/rise-site.png"
+    },
+    {
+      "id": "proc26-raw",
+      "src": "@originals/pages/proc26-raw.png"
+    },
+    {
+      "id": "proc26-raw-stretched",
+      "src": "@originals/pages/proc26-raw-stretched.png"
+    },
+    {
+      "id": "proc26-calibrated",
+      "src": "@originals/pages/proc26-calibrated.png"
+    },
+    {
+      "id": "proc26-stack16",
+      "src": "@originals/pages/proc26-stack16.png"
+    },
+    {
+      "id": "proc26-master",
+      "src": "@originals/pages/proc26-master.png"
+    },
+    {
+      "id": "proc26-flat",
+      "src": "@originals/pages/proc26-flat.png"
+    },
+    {
+      "id": "proc26-color",
+      "src": "@originals/pages/proc26-color.png"
+    },
+    {
+      "id": "proc26-final",
+      "src": "@originals/pages/proc26-final.png"
+    },
+    {
+      "id": "tour-elephant",
+      "src": "@originals/old-site/tour-elephant.png"
+    },
+    {
+      "id": "tour-flaming",
+      "src": "@originals/old-site/tour-flaming.png"
+    },
+    {
+      "id": "tour-horsehead",
+      "src": "@originals/old-site/tour-horsehead.png"
+    },
+    {
+      "id": "tour-sadr",
+      "src": "@originals/old-site/tour-sadr.png"
+    },
+    {
+      "id": "tour-crescent",
+      "src": "@originals/old-site/tour-crescent.png"
+    },
+    {
+      "id": "tour-california",
+      "src": "@originals/old-site/tour-california.png"
+    },
+    {
+      "id": "tour-soul",
+      "src": "@originals/old-site/tour-soul.png"
+    },
+    {
+      "id": "tour-heart",
+      "src": "@originals/old-site/tour-heart.png"
+    },
+    {
+      "id": "tour-orion",
+      "src": "@originals/old-site/tour-orion.png"
     }
   ]
 }

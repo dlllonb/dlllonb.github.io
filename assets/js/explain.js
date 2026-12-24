@@ -1,6 +1,6 @@
 /* explain.js: small interactive figures for the text pages.
    .compare  before/after slider (drag, click, or keyboard via the range input); the divider eases toward the pointer.
-   .steps    step-through of a sequence of images, crossfading between steps. */
+ */
 
 const REDUCED = matchMedia("(prefers-reduced-motion: reduce)");
 
@@ -57,23 +57,4 @@ function compare(el) {
   }
 }
 
-function steps(el) {
-  const btns = [...el.querySelectorAll(".steps-nav button")];
-  const imgs = [...el.querySelectorAll(".steps-view img")];
-  const texts = [...el.querySelectorAll(".steps-text > *")];
-  const set = (k) => {
-    btns.forEach((b, i) => b.setAttribute("aria-pressed", String(i === k)));
-    imgs.forEach((im, i) => { im.classList.toggle("on", i === k); im.setAttribute("aria-hidden", String(i !== k)); });
-    texts.forEach((t, i) => (t.hidden = i !== k));
-  };
-  btns.forEach((b, i) => b.addEventListener("click", () => set(i)));
-  el.addEventListener("keydown", (e) => {
-    const k = btns.findIndex((b) => b.getAttribute("aria-pressed") === "true");
-    if (e.key === "ArrowRight" && k < btns.length - 1) { set(k + 1); btns[k + 1].focus(); }
-    if (e.key === "ArrowLeft" && k > 0) { set(k - 1); btns[k - 1].focus(); }
-  });
-  set(0);
-}
-
 document.querySelectorAll(".compare").forEach(compare);
-document.querySelectorAll(".steps").forEach(steps);

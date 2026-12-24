@@ -21,21 +21,6 @@
       "quality": 90
     },
     {
-      "id": "proc-single",
-      "src": "@originals/old-site/proc-single.png",
-      "quality": 88
-    },
-    {
-      "id": "proc-stack",
-      "src": "@originals/old-site/proc-stack.png",
-      "quality": 88
-    },
-    {
-      "id": "proc-color",
-      "src": "@originals/old-site/proc-color.png",
-      "quality": 88
-    },
-    {
       "id": "proc-subjective",
       "src": "@originals/old-site/proc-subjective.png",
       "quality": 88

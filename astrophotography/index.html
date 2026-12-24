@@ -24,6 +24,7 @@
   <link rel="preload" href="/data/astro.json" as="fetch" crossorigin>
   <script type="module" src="/assets/js/site.js"></script>
   <script type="module" src="/assets/js/gallery.js"></script>
+  <script type="module" src="/assets/js/tour.js"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -56,8 +57,8 @@
           <p class="lede">I do all the processing myself too. Back in high school I wrote that I cut so many corners it was amazing the edges of the images were even straight. It's gotten better since then, mostly.</p>
         </div>
         <figure class="m42x5">
-          <a href="/astrophotography/equipment/#progress"><img src="/assets/img/astro/fig/m42-progress-1200.webp" srcset="/assets/img/astro/fig/m42-progress-640.webp 640w, /assets/img/astro/fig/m42-progress-1200.webp 1200w, /assets/img/astro/fig/m42-progress-1800.webp 1800w" sizes="(max-width: 900px) 100vw, 460px" width="1200" height="236" alt="Five versions of the Orion Nebula side by side, from a blurry first attempt on the left to a detailed recent one on the right" loading="lazy" decoding="async"></a>
-          <figcaption><b>M42 × 5</b> (my improvement over time). The Orion Nebula, oldest on the left. The newest one is in the gallery below.</figcaption>
+          <a href="/astrophotography/equipment/#progress"><img src="/assets/img/astro/fig/m42-progress-1200.webp" srcset="/assets/img/astro/fig/m42-progress-640.webp 640w, /assets/img/astro/fig/m42-progress-1200.webp 1200w, /assets/img/astro/fig/m42-progress-1800.webp 1800w" sizes="(max-width: 900px) 100vw, 460px" width="1200" height="236" alt="Five versions of the Orion Nebula side by side, from a blurry first attempt on the left to a much more detailed one on the right" loading="lazy" decoding="async"></a>
+          <figcaption><b>M42 × 5</b> (my improvement over time). Five earlier attempts at the Orion Nebula, oldest on the left. The current version, newer than all of these, is in the gallery below.</figcaption>
         </figure>
       </div>
       <a class="callout" href="/astrophotography/andromeda/">
@@ -67,6 +68,46 @@
         <span class="go" aria-hidden="true">&rarr;</span>
       </a>
 
+      <section id="tour" class="tour" aria-labelledby="tour-h">
+        <div class="section-head">
+          <h2 id="tour-h">H&alpha; tour of the Milky Way</h2>
+          <div class="strip-nav" hidden><button type="button" aria-label="Previous stop">&larr;</button><button type="button" aria-label="Next stop">&rarr;</button></div>
+        </div>
+        <p class="tour-note">Nine nebulae in hydrogen-alpha, in order along the plane of the galaxy.</p>
+        <div class="tour-plane">
+          <div class="tour-line"><button type="button" style="--x:0.0379" aria-label="Crescent Nebula in Cygnus"></button><button type="button" style="--x:0.0559" aria-label="Butterfly Sadr Nebula in Cygnus"></button><button type="button" style="--x:0.2021" aria-label="Elephant Trunk Nebula in Cepheus"></button><button type="button" style="--x:0.4462" aria-label="Heart Nebula in Cassiopeia"></button><button type="button" style="--x:0.4634" aria-label="Soul Nebula in Cassiopeia"></button><button type="button" style="--x:0.6248" aria-label="California Nebula in Perseus"></button><button type="button" style="--x:0.709" aria-label="Flaming Star and Tadpoles Nebulae in Auriga"></button><button type="button" style="--x:0.9428" aria-label="Flame and Horsehead Nebulae in Orion"></button><button type="button" style="--x:0.9586" aria-label="Orion Nebula in Orion"></button><i class="tour-here" aria-hidden="true"></i></div>
+          <div class="tour-cons" aria-hidden="true"><span style="--x:0.0469">Cygnus</span><span style="--x:0.2021">Cepheus</span><span style="--x:0.4548">Cassiopeia</span><span style="--x:0.6248">Perseus</span><span style="--x:0.709">Auriga</span><span style="--x:0.9507">Orion</span></div>
+        </div>
+        <ol class="tour-strip" tabindex="0" aria-label="Nine nebulae in hydrogen-alpha, in order along the Milky Way">
+          <li data-l="75.5">
+            <figure><img src="/assets/img/pages/tour-crescent-1003.webp" srcset="/assets/img/pages/tour-crescent-480.webp 480w, /assets/img/pages/tour-crescent-1003.webp 1003w" sizes="(max-width: 700px) 90vw, 700px" width="1003" height="740" alt="Crescent Nebula in Cygnus, in hydrogen-alpha" loading="lazy" decoding="async"><figcaption>Crescent Nebula in Cygnus</figcaption></figure>
+          </li>
+          <li data-l="78.1">
+            <figure><img src="/assets/img/pages/tour-sadr-1007.webp" srcset="/assets/img/pages/tour-sadr-480.webp 480w, /assets/img/pages/tour-sadr-1007.webp 1007w" sizes="(max-width: 700px) 90vw, 700px" width="1007" height="743" alt="Butterfly Sadr Nebula in Cygnus, in hydrogen-alpha" loading="lazy" decoding="async"><figcaption>Butterfly Sadr Nebula in Cygnus</figcaption></figure>
+          </li>
+          <li data-l="99.3">
+            <figure><img src="/assets/img/pages/tour-elephant-1019.webp" srcset="/assets/img/pages/tour-elephant-480.webp 480w, /assets/img/pages/tour-elephant-1019.webp 1019w" sizes="(max-width: 700px) 90vw, 700px" width="1019" height="742" alt="Elephant Trunk Nebula in Cepheus, in hydrogen-alpha" loading="lazy" decoding="async"><figcaption>Elephant Trunk Nebula in Cepheus</figcaption></figure>
+          </li>
+          <li data-l="134.7">
+            <figure><img src="/assets/img/pages/tour-heart-1032.webp" srcset="/assets/img/pages/tour-heart-480.webp 480w, /assets/img/pages/tour-heart-1032.webp 1032w" sizes="(max-width: 700px) 90vw, 700px" width="1032" height="762" alt="Heart Nebula in Cassiopeia, in hydrogen-alpha" loading="lazy" decoding="async"><figcaption>Heart Nebula in Cassiopeia</figcaption></figure>
+          </li>
+          <li data-l="137.2">
+            <figure><img src="/assets/img/pages/tour-soul-930.webp" srcset="/assets/img/pages/tour-soul-480.webp 480w, /assets/img/pages/tour-soul-930.webp 930w" sizes="(max-width: 700px) 90vw, 700px" width="930" height="686" alt="Soul Nebula in Cassiopeia, in hydrogen-alpha" loading="lazy" decoding="async"><figcaption>Soul Nebula in Cassiopeia</figcaption></figure>
+          </li>
+          <li data-l="160.6">
+            <figure><img src="/assets/img/pages/tour-california-1002.webp" srcset="/assets/img/pages/tour-california-480.webp 480w, /assets/img/pages/tour-california-1002.webp 1002w" sizes="(max-width: 700px) 90vw, 700px" width="1002" height="740" alt="California Nebula in Perseus, in hydrogen-alpha" loading="lazy" decoding="async"><figcaption>California Nebula in Perseus</figcaption></figure>
+          </li>
+          <li data-l="172.8">
+            <figure><img src="/assets/img/pages/tour-flaming-994.webp" srcset="/assets/img/pages/tour-flaming-480.webp 480w, /assets/img/pages/tour-flaming-994.webp 994w" sizes="(max-width: 700px) 90vw, 700px" width="994" height="717" alt="Flaming Star and Tadpoles Nebulae in Auriga, in hydrogen-alpha" loading="lazy" decoding="async"><figcaption>Flaming Star and Tadpoles Nebulae in Auriga</figcaption></figure>
+          </li>
+          <li data-l="206.7">
+            <figure><img src="/assets/img/pages/tour-horsehead-960.webp" srcset="/assets/img/pages/tour-horsehead-480.webp 480w, /assets/img/pages/tour-horsehead-960.webp 960w, /assets/img/pages/tour-horsehead-1600.webp 1600w" sizes="(max-width: 700px) 90vw, 700px" width="960" height="708" alt="Flame and Horsehead Nebulae in Orion, in hydrogen-alpha" loading="lazy" decoding="async"><figcaption>Flame and Horsehead Nebulae in Orion</figcaption></figure>
+          </li>
+          <li data-l="209.0">
+            <figure><img src="/assets/img/pages/tour-orion-960.webp" srcset="/assets/img/pages/tour-orion-480.webp 480w, /assets/img/pages/tour-orion-960.webp 960w, /assets/img/pages/tour-orion-1600.webp 1600w" sizes="(max-width: 700px) 90vw, 700px" width="960" height="582" alt="Orion Nebula in Orion, in hydrogen-alpha" loading="lazy" decoding="async"><figcaption>Orion Nebula in Orion</figcaption></figure>
+          </li>
+        </ol>
+      </section>
       <section id="gallery">
         <div class="section-head">
           <h2>Gallery</h2>

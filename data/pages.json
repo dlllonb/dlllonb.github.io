@@ -203,6 +203,152 @@
         1440
       ],
       "aspect": 1.6
+    },
+    {
+      "id": "proc26-raw",
+      "widths": [
+        480,
+        960,
+        1600
+      ],
+      "aspect": 1.3658
+    },
+    {
+      "id": "proc26-raw-stretched",
+      "widths": [
+        480,
+        960,
+        1600
+      ],
+      "aspect": 1.3658
+    },
+    {
+      "id": "proc26-calibrated",
+      "widths": [
+        480,
+        960,
+        1600
+      ],
+      "aspect": 1.3658
+    },
+    {
+      "id": "proc26-stack16",
+      "widths": [
+        480,
+        960,
+        1600
+      ],
+      "aspect": 1.3658
+    },
+    {
+      "id": "proc26-master",
+      "widths": [
+        480,
+        960,
+        1600
+      ],
+      "aspect": 1.3658
+    },
+    {
+      "id": "proc26-flat",
+      "widths": [
+        480,
+        960,
+        1600
+      ],
+      "aspect": 1.3658
+    },
+    {
+      "id": "proc26-color",
+      "widths": [
+        480,
+        960,
+        1600
+      ],
+      "aspect": 1.3658
+    },
+    {
+      "id": "proc26-final",
+      "widths": [
+        480,
+        960,
+        1600
+      ],
+      "aspect": 1.3658
+    },
+    {
+      "id": "tour-elephant",
+      "widths": [
+        480,
+        1019
+      ],
+      "aspect": 1.3733
+    },
+    {
+      "id": "tour-flaming",
+      "widths": [
+        480,
+        994
+      ],
+      "aspect": 1.3863
+    },
+    {
+      "id": "tour-horsehead",
+      "widths": [
+        480,
+        960,
+        1600
+      ],
+      "aspect": 1.3552
+    },
+    {
+      "id": "tour-sadr",
+      "widths": [
+        480,
+        1007
+      ],
+      "aspect": 1.3553
+    },
+    {
+      "id": "tour-crescent",
+      "widths": [
+        480,
+        1003
+      ],
+      "aspect": 1.3554
+    },
+    {
+      "id": "tour-california",
+      "widths": [
+        480,
+        1002
+      ],
+      "aspect": 1.3541
+    },
+    {
+      "id": "tour-soul",
+      "widths": [
+        480,
+        930
+      ],
+      "aspect": 1.3557
+    },
+    {
+      "id": "tour-heart",
+      "widths": [
+        480,
+        1032
+      ],
+      "aspect": 1.3543
+    },
+    {
+      "id": "tour-orion",
+      "widths": [
+        480,
+        960,
+        1600
+      ],
+      "aspect": 1.6506
     }
   ]
 }
