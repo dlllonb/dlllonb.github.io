@@ -1,0 +1,102 @@
+{
+  "_comment": "Photos and figures for the About, Research and Projects pages. Sources are copied into _originals/pages/ (gitignored).",
+  "source_root": "_originals",
+  "out_dir": "assets/img/pages",
+  "data_file": "data/pages.json",
+  "widths": [
+    480,
+    960,
+    1600
+  ],
+  "quality": 80,
+  "images": [
+    {
+      "id": "headshot",
+      "src": "@originals/pages/headshot.jpg"
+    },
+    {
+      "id": "refractor-2020",
+      "src": "@originals/pages/refractor-2020.jpg"
+    },
+    {
+      "id": "aurora-chicago",
+      "src": "@originals/pages/aurora-chicago.jpg"
+    },
+    {
+      "id": "gridoptic-sketch",
+      "src": "@originals/pages/gridoptic-sketch.jpg"
+    },
+    {
+      "id": "grating-sky",
+      "src": "@originals/pages/grating-sky.png"
+    },
+    {
+      "id": "gridoptic-schematic",
+      "src": "@originals/pages/gridoptic-schematic.png"
+    },
+    {
+      "id": "gridoptic-field",
+      "src": "@originals/pages/gridoptic-field.png"
+    },
+    {
+      "id": "tess-curves",
+      "src": "@originals/pages/tess-curves.png"
+    },
+    {
+      "id": "tess-tois",
+      "src": "@originals/pages/tess-tois.png"
+    },
+    {
+      "id": "ame-arcsat",
+      "src": "@originals/pages/ame-arcsat.png"
+    },
+    {
+      "id": "heliostat-sketch",
+      "src": "@originals/pages/heliostat-sketch.jpg"
+    },
+    {
+      "id": "heliostat-lensholder",
+      "src": "@originals/pages/heliostat-lensholder.png"
+    },
+    {
+      "id": "pcb-board",
+      "src": "@originals/pages/pcb-board.jpg"
+    },
+    {
+      "id": "pcb-scope",
+      "src": "@originals/pages/pcb-scope.jpg"
+    },
+    {
+      "id": "pcb-mp3",
+      "src": "@originals/pages/pcb-mp3.png"
+    },
+    {
+      "id": "breath-top",
+      "src": "@originals/pages/breath-top.jpg"
+    },
+    {
+      "id": "breath-spin",
+      "src": "@originals/pages/breath-spin.jpg"
+    },
+    {
+      "id": "shades-sketch",
+      "src": "@originals/pages/shades-sketch.jpg"
+    },
+    {
+      "id": "car-sketch",
+      "src": "@originals/pages/car-sketch.jpg"
+    },
+    {
+      "id": "sun-game",
+      "src": "@originals/pages/sun-game.jpg"
+    },
+    {
+      "id": "canvas",
+      "src": "@originals/pages/canvas.jpg"
+    },
+    {
+      "id": "colorwheel-moon",
+      "src": "@originals/pages/colorwheel-moon.jpg"
+    }
+  ]
+}

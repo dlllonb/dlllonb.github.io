@@ -1,0 +1,84 @@
+/* about.css: the About page (intro, three chapters, off-the-clock list, bookshelf) */
+
+.about-intro {
+  max-width: var(--wide); margin: 0 auto; padding: clamp(2.5rem, 7vw, 5rem) var(--gap) 1rem;
+  display: grid; grid-template-columns: 260px minmax(0, 1fr); gap: clamp(1.5rem, 4vw, 3.5rem); align-items: end;
+}
+.about-intro h1 { font-size: clamp(2.2rem, 5vw, 3.4rem); margin: 0 0 .6rem; }
+.about-intro .lede { font: 400 clamp(1.15rem, 2.1vw, 1.45rem)/1.5 var(--font-serif); color: #d3d8e3; max-width: 38ch; margin: 0; }
+.portrait {
+  width: 100%; aspect-ratio: 694 / 803; object-fit: cover; border-radius: 8px;
+  border: 1px solid var(--border); filter: saturate(.9);
+  box-shadow: 0 20px 50px -20px rgba(0, 0, 0, .8);
+}
+@media (max-width: 700px) {
+  .about-intro { grid-template-columns: 1fr; align-items: start; }
+  .portrait { width: 140px; }
+}
+
+/* chapters: picture on one side, text on the other, alternating; a thin rule runs down the left like a logbook margin */
+.about { padding-top: 1rem; }
+.chapter {
+  display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(1.5rem, 4vw, 3.5rem);
+  align-items: center; padding: clamp(2rem, 5vw, 3.5rem) 0; border-top: 1px solid var(--border);
+}
+.chapter:first-child { border-top: 0; }
+.chapter.flip > figure { order: 2; }
+.chapter h2 { margin: 0 0 .8rem; font-size: clamp(1.6rem, 3vw, 2.1rem); }
+.chapter-text p { max-width: 60ch; }
+.chapter figure img { width: 100%; height: auto; }
+.chapter:first-child figure { max-width: 420px; justify-self: center; }
+@media (max-width: 800px) {
+  .chapter { grid-template-columns: 1fr; }
+  .chapter.flip > figure { order: 0; }
+  .chapter:first-child figure { max-width: 340px; justify-self: start; }
+}
+
+/* off the clock: a definition list in two columns */
+.offclock { border-top: 1px solid var(--border); padding-top: 1rem; }
+.offclock dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 1.25rem 2.5rem; margin: 0; }
+.offclock dt { font: 500 .78rem/1.3 var(--font-mono); letter-spacing: .06em; text-transform: uppercase; color: var(--accent-warm); margin-bottom: .35rem; }
+.offclock dd { margin: 0; color: var(--text); }
+
+/* ---------- Bookshelf ---------- */
+.reading { border-top: 1px solid var(--border); margin-top: 3rem; padding-top: 1rem; }
+.shelves { margin-top: 1.75rem; }
+/* each row of spines sits on a board; rows wrap, and the board repeats every --row */
+.books {
+  --row: 168px; --board: 7px;
+  list-style: none; margin: 0; padding: 0 6px;
+  display: flex; flex-wrap: wrap; align-items: flex-end; gap: 0 3px;
+  background: repeating-linear-gradient(to bottom, transparent 0 calc(var(--row) - var(--board)), #2a2218 calc(var(--row) - var(--board)) calc(var(--row) - 2px), #120e09 calc(var(--row) - 2px) var(--row));
+}
+.books li { height: var(--row); display: flex; align-items: flex-end; padding-bottom: var(--board); }
+/* bookend: a small brass tag standing between school years */
+.bookend span {
+  display: block; height: 92px; width: 20px; margin: 0 6px 0 9px; border-radius: 3px 3px 0 0;
+  background: linear-gradient(180deg, #3a2f1d, #241c11); border: 1px solid rgba(232, 184, 106, .35); border-bottom: 0;
+  writing-mode: vertical-rl; font: 500 .62rem/20px var(--font-mono); letter-spacing: .08em; text-align: center; color: var(--accent-warm);
+}
+.bookend:first-child span { margin-left: 0; }
+.spine {
+  --h: 140px; --w: 26px; --c: #3a4a6b;
+  height: var(--h); width: var(--w); padding: 8px 0; margin: 0; border: 0; cursor: pointer;
+  border-radius: 2px 2px 1px 1px; color: rgba(255, 255, 255, .82);
+  background: linear-gradient(90deg, rgba(0, 0, 0, .28), transparent 18%, rgba(255, 255, 255, .07) 45%, transparent 60%, rgba(0, 0, 0, .3)), var(--c);
+  box-shadow: inset 0 3px 0 rgba(255, 255, 255, .08), inset 0 -3px 0 rgba(0, 0, 0, .25);
+  writing-mode: vertical-rl; text-orientation: mixed;
+  font: 500 .68rem/1 var(--font-serif); letter-spacing: .02em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  transition: translate .35s var(--ease), filter .35s var(--ease), opacity .35s var(--ease);
+}
+.spine:hover, .spine:focus-visible { translate: 0 -8px; filter: brightness(1.2); }
+.spine:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.shelves.picked .spine { opacity: .28; }
+.shelves.picked .spine.same { opacity: 1; translate: 0 -8px; filter: brightness(1.15); }
+.shelves.picked .spine.on { filter: brightness(1.35); }
+.readout { min-height: 3.2em; margin: 1.25rem 0 .25rem; font: 400 1.1rem/1.45 var(--font-serif); color: var(--text); }
+.readout .by { color: var(--text-muted); }
+.readout .tag { font: 500 .72rem/1 var(--font-mono); letter-spacing: .06em; text-transform: uppercase; color: var(--accent-warm); margin-left: .5rem; }
+.next { font-size: .92rem; }
+@media (max-width: 600px) {
+  .books { --row: 132px; }
+  .spine { font-size: .6rem; }
+}
+@media (prefers-reduced-motion: reduce) { .spine { transition: none; } }

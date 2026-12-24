@@ -157,6 +157,25 @@ body.immersive .site-nav a[aria-current="page"] { box-shadow: inset 2px 0 0 var(
 @media (max-width: 700px) { .card.feature { grid-template-columns: 1fr; } .card.feature > div { padding: 0 1.25rem 1.25rem; } }
 @media (prefers-reduced-motion: reduce) { .card.feature img { transition: none; } }
 
+
+/* ---------- Shared editorial pieces (used across the inner pages) ---------- */
+/* kicker: the small "logbook" label above a heading, e.g. "2017 · northern Virginia" */
+.kicker { font: 500 .78rem/1.3 var(--font-mono); letter-spacing: .06em; text-transform: uppercase; color: var(--accent-warm); margin: 0 0 .5rem; }
+/* note: an aside, set off like something written in the margin */
+.note { font: italic 400 .95rem/1.55 var(--font-serif); color: var(--text-muted); border-left: 2px solid rgba(232, 184, 106, .45); padding: .1rem 0 .1rem .9rem; margin: 1.2rem 0; max-width: 46ch; }
+.note a { color: inherit; }
+@media (min-width: 1180px) {
+  .has-margin { position: relative; }
+  .has-margin > .note.in-margin { position: absolute; left: calc(100% + 2.5rem); top: 0; width: 220px; margin: 0; }
+}
+/* page-intro: a quieter opening than the photo banner, for pages that lead with text */
+.page-intro { max-width: var(--wide); margin: 0 auto; padding: clamp(2.5rem, 7vw, 5rem) var(--gap) clamp(1rem, 3vw, 2rem); }
+.page-intro h1 { margin-bottom: .4rem; }
+.page-intro .lede { font: 400 clamp(1.2rem, 2.2vw, 1.5rem)/1.5 var(--font-serif); color: #d3d8e3; max-width: 40ch; margin: 0; }
+figure { margin: 0; }
+figcaption { font-size: .88rem; color: var(--text-muted); margin-top: .55rem; line-height: 1.45; }
+.frame img { border-radius: 6px; border: 1px solid var(--border); background: var(--surface); }
+
 /* ---------- Not-yet-written sections ---------- */
 .soon { color: var(--text-muted); font-style: italic; }
 

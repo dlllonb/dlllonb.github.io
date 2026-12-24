@@ -91,7 +91,8 @@ def render(src: Path, stem: str, out_dir: Path, widths, opts, force: bool, expec
     """Write <stem>-<w>.webp for each width (plus <stem>-anim.webp for animated GIFs). Returns the record fields."""
     with Image.open(src) as probe:
         ow, oh = probe.size
-        frames = getattr(probe, "n_frames", 1)
+        # only GIF/WebP/PNG can be real animations: phone JPEGs (MPO) also report extra frames (a depth map, a preview)
+        frames = getattr(probe, "n_frames", 1) if probe.format in ("GIF", "WEBP", "PNG") else 1
         if probe.getexif().get(0x0112) in (5, 6, 7, 8):   # EXIF says rotated 90 degrees: to_srgb_rgb turns it upright
             ow, oh = oh, ow
     box = frame_box((ow, oh), opts.get("crop"))

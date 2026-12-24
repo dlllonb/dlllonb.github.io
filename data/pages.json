@@ -1,0 +1,198 @@
+{
+  "base": "/assets/img/pages/",
+  "images": [
+    {
+      "id": "headshot",
+      "widths": [
+        480,
+        694
+      ],
+      "aspect": 0.8643
+    },
+    {
+      "id": "refractor-2020",
+      "widths": [
+        480,
+        960,
+        1600
+      ],
+      "aspect": 0.75
+    },
+    {
+      "id": "aurora-chicago",
+      "widths": [
+        480,
+        960,
+        1600
+      ],
+      "aspect": 1.5
+    },
+    {
+      "id": "gridoptic-sketch",
+      "widths": [
+        480,
+        960,
+        1600
+      ],
+      "aspect": 1.5247
+    },
+    {
+      "id": "grating-sky",
+      "widths": [
+        480,
+        960,
+        1338
+      ],
+      "aspect": 1.5102
+    },
+    {
+      "id": "gridoptic-schematic",
+      "widths": [
+        480,
+        960,
+        1600
+      ],
+      "aspect": 1.8283
+    },
+    {
+      "id": "gridoptic-field",
+      "widths": [
+        480,
+        960,
+        1542
+      ],
+      "aspect": 1.138
+    },
+    {
+      "id": "tess-curves",
+      "widths": [
+        480,
+        960,
+        1600
+      ],
+      "aspect": 4.3661
+    },
+    {
+      "id": "tess-tois",
+      "widths": [
+        480,
+        715
+      ],
+      "aspect": 1.2768
+    },
+    {
+      "id": "ame-arcsat",
+      "widths": [
+        480,
+        960,
+        1528
+      ],
+      "aspect": 1.0
+    },
+    {
+      "id": "heliostat-sketch",
+      "widths": [
+        480,
+        960,
+        1600
+      ],
+      "aspect": 0.7519
+    },
+    {
+      "id": "heliostat-lensholder",
+      "widths": [
+        480,
+        960,
+        1143
+      ],
+      "aspect": 1.921
+    },
+    {
+      "id": "pcb-board",
+      "widths": [
+        480,
+        960,
+        1600
+      ],
+      "aspect": 1.1463
+    },
+    {
+      "id": "pcb-scope",
+      "widths": [
+        480,
+        960,
+        1512
+      ],
+      "aspect": 0.75
+    },
+    {
+      "id": "pcb-mp3",
+      "widths": [
+        480,
+        697
+      ],
+      "aspect": 0.9831
+    },
+    {
+      "id": "breath-top",
+      "widths": [
+        480,
+        960,
+        1600
+      ],
+      "aspect": 1.0683
+    },
+    {
+      "id": "breath-spin",
+      "widths": [
+        480,
+        960,
+        1600
+      ],
+      "aspect": 0.9721
+    },
+    {
+      "id": "shades-sketch",
+      "widths": [
+        480,
+        640
+      ],
+      "aspect": 1.2214
+    },
+    {
+      "id": "car-sketch",
+      "widths": [
+        480,
+        600
+      ],
+      "aspect": 0.9375
+    },
+    {
+      "id": "sun-game",
+      "widths": [
+        480,
+        960,
+        1600
+      ],
+      "aspect": 1.1976
+    },
+    {
+      "id": "canvas",
+      "widths": [
+        480,
+        960,
+        1600
+      ],
+      "aspect": 1.3333
+    },
+    {
+      "id": "colorwheel-moon",
+      "widths": [
+        480,
+        960,
+        1600
+      ],
+      "aspect": 1.3407
+    }
+  ]
+}
