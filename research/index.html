@@ -37,18 +37,18 @@
 
     <div class="content research">
       <section class="now" aria-labelledby="now-h">
-        <h2 id="now-h">The problem</h2>
         <div class="problem" data-steps>
           <figure class="demo no-reveal" data-demo="leak">
             <canvas aria-hidden="true"></canvas>
             <div class="demo-controls">
               <label for="leak-a">Angle error</label>
               <input id="leak-a" type="range" min="0" max="45" step="0.1" value="0">
-              <output for="leak-a"></output>
+              <output for="leak-a" aria-live="off"></output>
               <div class="leak-bar" aria-hidden="true"><i></i></div>
             </div>
           </figure>
           <div class="problem-steps">
+            <h2 id="now-h">The problem</h2>
             <div class="step" data-angle="0">
               <p>The cosmic microwave background (CMB) is the leftover light from about 380,000 years after the Big Bang, and it's very slightly polarized. Most of that polarization comes in a pattern called E-modes. In the picture, the little lines point along the polarization, running around some spots and straight out of others.</p>
             </div>
@@ -86,9 +86,9 @@
             <div><label for="gr-grid">Turn the grid</label><input id="gr-grid" type="range" min="0" max="180" step="0.1" value="28"></div>
             <div><label for="gr-roll">Tilt the camera</label><input id="gr-roll" type="range" min="-30" max="30" step="0.1" value="0"></div>
             <dl class="readout">
-              <div><dt>Rainbows in the image</dt><dd><output></output></dd></div>
-              <div><dt>Camera rotation, from the stars</dt><dd><output></output></dd></div>
-              <div><dt>Grid angle on the sky</dt><dd><output></output></dd></div>
+              <div><dt>Rainbows in the image</dt><dd><output aria-live="off"></output></dd></div>
+              <div><dt>Camera rotation, from the stars</dt><dd><output aria-live="off"></output></dd></div>
+              <div><dt>Grid angle on the sky</dt><dd><output aria-live="off"></output></dd></div>
             </dl>
           </div>
           <figcaption>What the star camera sees (dragging the picture turns the grid too). Tilting the camera turns the stars and the rainbows together, so the answer at the bottom doesn't move. In simulations of 1000 real star fields, one exposure gets the grid angle to about 0.002°. Whether real hardware does that well is the next question.</figcaption>

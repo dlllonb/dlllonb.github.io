@@ -12,7 +12,7 @@
 .problem .demo { grid-column: 2; grid-row: 1; position: sticky; top: calc(var(--header-h) + 1.5rem); margin: 0; z-index: 1; }
 .problem-steps { grid-column: 1; grid-row: 1; }
 .step { min-height: 62vh; display: flex; flex-direction: column; justify-content: center; opacity: .32; transition: opacity 1.1s var(--ease-long); }
-.step:first-child { min-height: 46vh; justify-content: flex-start; }
+.step:first-of-type { min-height: 46vh; justify-content: flex-start; }
 .step:last-child { min-height: 50vh; }
 .step.on { opacity: 1; }
 .step p { max-width: 46ch; font-size: 1.08rem; }
@@ -24,7 +24,8 @@
   .problem .demo-controls { padding: .6rem 1rem .5rem; }
   .problem .demo-controls output { font-size: .92rem; }
   .problem-steps { grid-row: 2; }
-  .step, .step:first-child, .step:last-child { min-height: 52vh; justify-content: center; }
+  .step, .step:first-of-type { min-height: 40vh; justify-content: center; }
+  .step:last-child { min-height: 32vh; }
 }
 @media (prefers-reduced-motion: reduce) { .step { transition: none; } }
 
@@ -33,7 +34,8 @@
   margin: 2rem 0 0; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
   overflow: hidden;
 }
-.demo canvas { display: block; width: 100%; height: clamp(240px, 38vw, 400px); background: #06080d; touch-action: none; }
+.demo canvas { display: block; width: 100%; height: clamp(240px, 38vw, 400px); background: #06080d; }
+.demo[data-demo="grating"] canvas { touch-action: pan-y; }   /* turning the grid by drag; the page still scrolls vertically */
 .demo[data-demo="grating"] canvas { cursor: grab; }
 .demo[data-demo="grating"] canvas:active { cursor: grabbing; }
 .demo-controls { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: .5rem 1rem; align-items: center; padding: 1rem 1.25rem .25rem; }
@@ -63,13 +65,6 @@
 
 /* ---------- earlier work: a sideways strip of cards, newest first ---------- */
 .before-head { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
-.strip-nav { display: flex; gap: .5rem; }
-.strip-nav button {
-  width: 2.6rem; height: 2.6rem; border-radius: 50%; border: 1px solid var(--border); background: var(--surface);
-  color: var(--text); font-size: 1.1rem; cursor: pointer; transition: border-color .4s var(--ease), opacity .6s var(--ease);
-}
-.strip-nav button:hover:not(:disabled) { border-color: var(--accent-warm); }
-.strip-nav button:disabled { opacity: .3; cursor: default; }
 .strip {
   list-style: none; margin: 1.25rem calc(-1 * var(--gap)) 0; padding: .25rem var(--gap) 1.25rem;
   display: grid; grid-auto-flow: column; grid-auto-columns: min(82vw, 380px); gap: 1.25rem;
@@ -79,6 +74,7 @@
 .strip.more-r { -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 70px), transparent); mask-image: linear-gradient(90deg, #000 calc(100% - 70px), transparent); }
 .strip.more-l { -webkit-mask-image: linear-gradient(90deg, transparent, #000 70px); mask-image: linear-gradient(90deg, transparent, #000 70px); }
 .strip.more-l.more-r { -webkit-mask-image: linear-gradient(90deg, transparent, #000 70px, #000 calc(100% - 70px), transparent); mask-image: linear-gradient(90deg, transparent, #000 70px, #000 calc(100% - 70px), transparent); }
+.strip:focus-visible { -webkit-mask-image: none; mask-image: none; outline: 2px solid var(--accent); outline-offset: -2px; }
 .strip.dragging { cursor: grabbing; user-select: none; }
 .strip > li {
   display: flex; flex-direction: column; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);

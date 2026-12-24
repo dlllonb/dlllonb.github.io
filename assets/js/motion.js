@@ -47,7 +47,7 @@ function reveal() {
 function fadeImages(root = document) {
   if (still) return;
   root.querySelectorAll?.("main img:not(.fi)").forEach((img) => {
-    if (img.closest(".lb, .a26")) return;
+    if (img.closest(".lb, .a26, .story-stage")) return;   // (the story stage does its own fades)
     if (img.complete && img.naturalWidth) return;      // already there: leave it alone
     img.classList.add("fi");
     const done = () => img.classList.add("ok");
@@ -103,9 +103,12 @@ export function flip(items, mutate, { dur = 700 } = {}) {
     const a = before.get(el); if (el.hidden) continue;
     const b = el.getBoundingClientRect();
     if (!a) { el.animate([{ opacity: 0, transform: "scale(.96)" }, { opacity: 1, transform: "none" }], { duration: dur, easing: EASE, delay: 120 }); continue; }
-    const dx = a.left - b.left, dy = a.top - b.top, sx = a.width / b.width, sy = a.height / b.height;
-    if (Math.abs(dx) + Math.abs(dy) < 1 && Math.abs(sx - 1) + Math.abs(sy - 1) < .01) continue;
-    el.animate([{ transformOrigin: "0 0", transform: `translate(${dx}px, ${dy}px) scale(${sx}, ${sy})` }, { transformOrigin: "0 0", transform: "none" }], { duration: dur, easing: EASE });
+    const dx = a.left - b.left, dy = a.top - b.top, resized = Math.abs(a.width - b.width) + Math.abs(a.height - b.height) > 4;
+    if (Math.abs(dx) + Math.abs(dy) < 1 && !resized) continue;
+    // move only (scaling would stretch the text); a tile that changes size also fades back in
+    el.animate(resized
+      ? [{ transform: `translate(${dx}px, ${dy}px)`, opacity: .35 }, { transform: "none", opacity: 1 }]
+      : [{ transform: `translate(${dx}px, ${dy}px)` }, { transform: "none" }], { duration: dur, easing: EASE });
   }
   // tiles that just left get a short fade on a ghost copy, so they don't simply blink out
   // (the ghost goes in the same parent, so the page's styles for it still apply)
@@ -113,10 +116,10 @@ export function flip(items, mutate, { dur = 700 } = {}) {
     const box = el.parentElement, r = before.get(el), g = el.cloneNode(true);
     if (getComputedStyle(box).position === "static") box.style.position = "relative";
     const p = box.getBoundingClientRect();
-    Object.assign(g.style, { position: "absolute", left: `${r.left - p.left - box.clientLeft}px`, top: `${r.top - p.top - box.clientTop}px`, width: `${r.width}px`, height: `${r.height}px`, margin: 0, pointerEvents: "none", zIndex: 1 });
+    Object.assign(g.style, { position: "absolute", left: `${r.left - p.left - box.clientLeft}px`, top: `${r.top - p.top - box.clientTop}px`, width: `${r.width}px`, height: `${r.height}px`, margin: 0, pointerEvents: "none", zIndex: 0 });
     g.hidden = false; g.removeAttribute("id"); g.removeAttribute("data-id"); g.setAttribute("aria-hidden", "true"); g.inert = true;
-    box.append(g);
-    g.animate([{ opacity: 1, transform: "none" }, { opacity: 0, transform: "scale(.94)" }], { duration: 380, easing: "ease-in", fill: "forwards" }).onfinish = () => g.remove();
+    box.prepend(g);   // first, so tiles that are moving paint over it
+    g.animate([{ opacity: 1, transform: "none" }, { opacity: 0, transform: "scale(.94)" }], { duration: 260, easing: "ease-in", fill: "forwards" }).onfinish = () => g.remove();
   }
 }
 

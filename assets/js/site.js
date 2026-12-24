@@ -84,4 +84,8 @@ if (footer) renderFooter(footer);
 fillEmail();
 
 // site-wide motion (reveals, image fades, eased anchor scrolling)
+// home: the header is see-through over the slideshow, and fades to solid once the page scrolls past it
+const hero = document.body.classList.contains("home") && document.querySelector(".hero");
+if (hero) new IntersectionObserver(([e]) => document.body.classList.toggle("past-hero", !e.isIntersecting), { rootMargin: "-64px 0px 0px 0px" }).observe(hero);
+
 import("./motion.js");

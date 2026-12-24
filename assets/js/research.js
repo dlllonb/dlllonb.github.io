@@ -72,7 +72,8 @@ function leak(root) {
       g.beginPath(); g.moveTo(x - Math.cos(ang) * L, y - Math.sin(ang) * L); g.lineTo(x + Math.cos(ang) * L, y + Math.sin(ang) * L); g.stroke();
     }
     const f = Math.sin(2 * a) ** 2;
-    slider.setAttribute("aria-valuetext", `${(+slider.value).toFixed(1)} degrees`);
+    // the readout changes every frame, so it isn't a live region; the slider itself says the result
+    slider.setAttribute("aria-valuetext", `${(+slider.value).toFixed(1)} degrees, ${(f * 100).toPrecision(2)}% leaks into B-mode`);
     out.textContent = `${deg.toFixed(1)}° off → ${f < 0.001 ? (f * 100).toPrecision(2) : (f * 100).toFixed(f < 0.1 ? 2 : 0)}% of the E-mode signal shows up as fake B-mode`;
     bar.style.width = `${Math.max(0.4, f * 100)}%`;
   }

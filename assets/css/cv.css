@@ -36,6 +36,8 @@
 }
 
 /* ---------- the CV itself ---------- */
+/* the shorter sections sit side by side on wide screens, so the page isn't one long column */
+@media (min-width: 1100px) { .cv-pair { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 3.5rem; align-items: start; } .cv-pair .entry, .cv-pair .compact li, .cv-pair .skills div { grid-template-columns: 96px minmax(0, 1fr); gap: 0 1.1rem; } }
 .cv section { padding: .5rem 0 1.25rem; }
 .cv h2 { font-size: 1.35rem; margin: 1.25rem 0 .75rem; padding-bottom: .35rem; border-bottom: 1px solid var(--border); }
 .entry { display: grid; grid-template-columns: 130px minmax(0, 1fr); gap: 0 1.5rem; padding: .55rem .75rem; margin: 0 -.75rem; border-radius: 6px; transition: background .3s var(--ease); }

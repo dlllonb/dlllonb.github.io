@@ -4,14 +4,14 @@
    "Before" cards and the astrophotography page's H-alpha tour. */
 const still = matchMedia("(prefers-reduced-motion: reduce)");
 
-export function strip(ol, { prev, next, nav, onScroll } = {}) {
+export function strip(ol, { prev, next, nav, onScroll, onInput } = {}) {
   let anim = 0;
   const max = () => ol.scrollWidth - ol.clientWidth;
   const sync = () => {
     const over = max() > 4;
     if (nav) nav.hidden = !over;
-    if (prev) prev.disabled = ol.scrollLeft < 4;
-    if (next) next.disabled = ol.scrollLeft > max() - 4;
+    prev?.setAttribute("aria-disabled", String(ol.scrollLeft < 4));
+    next?.setAttribute("aria-disabled", String(ol.scrollLeft > max() - 4));
     ol.classList.toggle("more-l", over && ol.scrollLeft >= 4); ol.classList.toggle("more-r", over && ol.scrollLeft <= max() - 4);
     onScroll?.();
   };
@@ -27,13 +27,13 @@ export function strip(ol, { prev, next, nav, onScroll } = {}) {
   const edges = () => [...ol.children].map((li) => li.offsetLeft - ol.children[0].offsetLeft);
   prev?.addEventListener("click", () => { const x = ol.scrollLeft - 2; glideTo([...edges()].reverse().find((e) => e < x) ?? 0); });
   next?.addEventListener("click", () => { const x = ol.scrollLeft + 2; glideTo(edges().find((e) => e > x) ?? max()); });
-  ol.addEventListener("wheel", () => cancelAnimationFrame(anim), { passive: true });
-  ol.addEventListener("touchstart", () => cancelAnimationFrame(anim), { passive: true });
+  ol.addEventListener("wheel", () => { cancelAnimationFrame(anim); onInput?.(); }, { passive: true });
+  ol.addEventListener("touchstart", () => { cancelAnimationFrame(anim); onInput?.(); }, { passive: true });
 
   let drag = null;
   ol.addEventListener("pointerdown", (e) => {
     if (e.pointerType !== "mouse" || e.button !== 0 || e.target.closest("a, button")) return;
-    cancelAnimationFrame(anim);
+    cancelAnimationFrame(anim); onInput?.();
     drag = { x: e.clientX, s: ol.scrollLeft, t: e.timeStamp, v: 0, moved: false };
   });
   addEventListener("pointermove", (e) => {

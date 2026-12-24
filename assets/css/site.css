@@ -101,6 +101,9 @@ h3 { font-size: 1.2rem; margin: 1.6em 0 .4em; }
 /* Transparent header variant used on the home page over the slideshow */
 .home .site-header { position: fixed; left: 0; right: 0; background: linear-gradient(rgba(0,0,0,.55), transparent); border: 0; backdrop-filter: none; }
 .home .site-name { visibility: hidden; } /* name is shown large in the hero instead */
+.home .site-header { transition: background-color .9s var(--ease), box-shadow .9s var(--ease); }
+.home.past-hero .site-header { background: rgba(7, 9, 15, .94); box-shadow: 0 1px 0 var(--border); }
+.home.past-hero .site-name { visibility: visible; }
 
 /* Immersive pages (full-screen viewers): the header is only a menu button over the content, top left, at every width */
 body.immersive .site-header { position: fixed; top: max(14px, env(safe-area-inset-top)); left: max(14px, env(safe-area-inset-left)); height: auto;
@@ -291,3 +294,13 @@ details[open]::details-content { height: auto; }
   .rv, img.fi { opacity: 1; transform: none; transition: none; }
   details::details-content { transition: none; }
 }
+
+/* ---------- arrow buttons for sideways strips (strip.js); aria-disabled, so focus stays put at the ends ---------- */
+.strip-nav { display: flex; gap: .5rem; flex: none; }
+.strip-nav[hidden] { display: none; }
+.strip-nav button {
+  width: 2.6rem; height: 2.6rem; border-radius: 50%; border: 1px solid var(--border); background: var(--surface);
+  color: var(--text); font-size: 1.1rem; cursor: pointer; transition: border-color .4s var(--ease), opacity .6s var(--ease);
+}
+.strip-nav button:hover:not([aria-disabled="true"]) { border-color: var(--accent-warm); }
+.strip-nav button[aria-disabled="true"] { opacity: .3; cursor: default; }

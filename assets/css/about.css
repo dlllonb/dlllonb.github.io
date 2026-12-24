@@ -28,7 +28,7 @@
   .story.staged .story-stage { display: block; grid-column: 1; grid-row: 1 / span 3; position: sticky; top: calc(var(--header-h) + 2rem); height: calc(100vh - var(--header-h) - 4rem); align-self: start; }
   .story.staged .chapter { grid-column: 2; min-height: 78vh; align-content: center; opacity: .35; transition: opacity 1.2s var(--ease-long); }
   .story.staged .chapter.on { opacity: 1; }
-  .story.staged .chapter figure { display: none; }
+  .story.staged .chapter figure { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }   /* still there for screen readers */
   .story-frames { position: relative; height: calc(100% - 3.5rem); }
   .story-frames img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; object-position: center bottom; opacity: 0; transform: scale(1.03); transition: opacity 1.4s var(--ease-long), transform 2.4s var(--ease-long); filter: drop-shadow(0 24px 40px rgba(0, 0, 0, .55)); border-radius: 8px; }
   .story-frames img.on { opacity: 1; transform: none; }
