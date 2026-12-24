@@ -4,12 +4,12 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>CV · Dillon Bass</title>
-  <meta name="description" content="Curriculum vitae of Dillon Bass.">
+  <meta name="description" content="CV of Dillon Bass, astronomy PhD student at the University of Virginia: research, publications, teaching, outreach and skills.">
   <link rel="canonical" href="https://dlllonb.github.io/cv/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Dillon Bass">
   <meta property="og:title" content="CV · Dillon Bass">
-  <meta property="og:description" content="Curriculum vitae of Dillon Bass.">
+  <meta property="og:description" content="CV of Dillon Bass, astronomy PhD student at the University of Virginia: research, publications, teaching, outreach and skills.">
   <meta property="og:url" content="https://dlllonb.github.io/cv/">
   <meta property="og:image" content="https://dlllonb.github.io/assets/img/social/site.jpg">
   <meta property="og:image:width" content="1200">
@@ -20,23 +20,169 @@
   <link rel="icon" href="/assets/img/icon-192.png" type="image/png" sizes="192x192">
   <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
   <link rel="stylesheet" href="/assets/css/site.css">
+  <link rel="stylesheet" href="/assets/css/cv.css">
   <script type="module" src="/assets/js/site.js"></script>
+  <script type="module" src="/assets/js/cv.js"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header"></header>
 
   <main id="main">
-    <div class="page-banner" style="--banner: url('/assets/img/banners/soul-1600.webp')">
-      <div class="inner">
-        <h1>CV</h1>
-        <p>Curriculum vitae.</p>
+    <div class="page-intro cv-head">
+      <div>
+        <p class="kicker">Curriculum vitae</p>
+        <h1>Dillon J. Bass</h1>
+        <p class="cv-sub">Astronomy PhD student, University of Virginia</p>
+        <p class="cv-contact"><span data-email></span> · <a href="https://dlllonb.github.io">dlllonb.github.io</a> · <a href="https://github.com/dlllonb" rel="noopener">github.com/dlllonb</a> · <a href="https://orcid.org/0009-0001-1448-315X" rel="noopener">ORCID 0009-0001-1448-315X</a></p>
       </div>
+      <p class="cv-actions no-print"><a class="pdf" href="/assets/files/cv.pdf" download>Download PDF</a> <span class="muted">Updated December 2026</span></p>
     </div>
 
-    <div class="content">
-      <section>
-        <p class="soon">Coming soon.</p>
+    <div class="content cv">
+      <figure class="lanes no-print" aria-labelledby="lanes-cap">
+        <div class="lanes-chart" data-lanes></div>
+        <figcaption id="lanes-cap">The same CV, on a timeline. Hover over a bar (or tap it) to find it below.</figcaption>
+      </figure>
+
+      <section aria-labelledby="edu-h">
+        <h2 id="edu-h">Education</h2>
+        <div class="entry" id="cv-uva">
+          <p class="when">2025–present</p>
+          <div><h3>PhD, Astronomy · University of Virginia</h3>
+            <p>Advisor: Bradley Johnson. Passed the M.S. qualifying exam in February 2026.</p></div>
+        </div>
+        <div class="entry" id="cv-uchicago">
+          <p class="when">2021–2025</p>
+          <div><h3>B.S. Astrophysics and B.S. Computer Science · University of Chicago</h3></div>
+        </div>
+      </section>
+
+      <section aria-labelledby="res-h">
+        <h2 id="res-h">Research</h2>
+        <div class="entry" id="cv-cmb">
+          <p class="when">2025–present</p>
+          <div><h3>CMB polarization calibration · UVA, with Bradley Johnson</h3>
+            <ul>
+              <li>Came up with and simulated a single-shot polarization angle calibrator: a diffraction grating locked to a wire grid, read by a star camera (Bass &amp; Johnson 2026). Wrote the SpectrAngle and tele-img-sim packages.</li>
+              <li>Building a drone-borne polarized calibration source and a ground polarimeter. FAA Part 107 certified drone pilot.</li>
+              <li>GRASP simulations of wire-grid calibrators and polarization systematics for the Simons Observatory Large Aperture Telescope, with collaborators at UPenn.</li>
+              <li>H&alpha; imaging and analysis with ARCSAT at Apache Point for a spinning dust study (Shroyer et al. 2026).</li>
+              <li>Simons Observatory member and trained remote observing coordinator.</li>
+            </ul></div>
+        </div>
+        <div class="entry" id="cv-tess">
+          <p class="when">2022–2024</p>
+          <div><h3>Long-period TESS exoplanets · UChicago, with Daniel Fabrycky</h3>
+            <ul><li>Wrote exo-finder, a modified box-fitting least squares search over period aliases, and used it to validate the periods of the coolest TESS planet candidates (Bass &amp; Fabrycky 2025).</li></ul></div>
+        </div>
+        <div class="entry" id="cv-lensing">
+          <p class="when">2024–2025</p>
+          <div><h3>Dark matter substructure with strong lensing · UChicago, with Daniel Gilman</h3>
+            <ul><li>Lens modeling of SDSS J0946+1006 with lenstronomy.</li></ul></div>
+        </div>
+        <div class="entry" id="cv-helix">
+          <p class="when">2023–2025</p>
+          <div><h3>HELIX balloon experiment · UChicago, Scott Wakely's lab</h3>
+            <ul><li>Designed and 3D-printed shielding for the magnet cooling system in Fusion 360; assembled the solar skirt; soldering and vacuum testing. HELIX first flew in 2024.</li></ul></div>
+        </div>
+      </section>
+
+      <section aria-labelledby="tech-h">
+        <h2 id="tech-h">Other technical work</h2>
+        <div class="entry" id="cv-heliostat">
+          <p class="when">2023–2025</p>
+          <div><h3>Heliostat research and development · UChicago Engineering and Technical Support</h3>
+            <ul><li>Designed, 3D-printed, and installed a new primary lens and holder for the physics department's heliostat; ran public demonstrations.</li></ul></div>
+        </div>
+        <div class="entry" id="cv-pulsea">
+          <p class="when">2024–2025</p>
+          <div><h3>PULSE-A CubeSat · UChicago Space Program</h3>
+            <ul><li>Lead telescope operator for the 11-inch auto-tracking laser communication ground station.</li></ul></div>
+        </div>
+        <div class="entry" id="cv-rise">
+          <p class="when">2024</p>
+          <div><h3>Web development intern · Rise Reforming</h3>
+            <ul><li>Built and maintained the startup's website.</li></ul></div>
+        </div>
+        <div class="entry" id="cv-astro">
+          <p class="when">2017–present</p>
+          <div><h3>Astrophotography</h3>
+            <ul><li>Deep-sky imaging with a remotely controlled 72 mm refractor rig; variable star photometry with my own Python code; stellar spectroscopy; extragalactic supernovae, asteroids, and the M87 jet. <a href="/astrophotography/">Gallery</a>.</li></ul></div>
+        </div>
+      </section>
+
+      <section aria-labelledby="pub-h">
+        <h2 id="pub-h">Publications</h2>
+        <ol class="refs">
+          <li><b>Bass, D. J.</b> &amp; Johnson, B. R. 2026, A Single-Shot Method for the Absolute Polarization Angle Calibration of CMB Telescopes with Artificial Sky Sources via Stellar Diffraction Encoding, submitted to ApJ, <a href="https://arxiv.org/abs/2611.21794" rel="noopener">arXiv:2611.21794</a></li>
+          <li>Shroyer, J. E., Johnson, B. R., <b>Bass, D. J.</b>, et al. 2026, Investigating anomalous microwave emission near G107.2+5.20 in Ku band with the Green Bank Telescope, <i>MNRAS</i>, 553, stag1922</li>
+          <li>Dachlythra, N., et al. (incl. <b>Bass, D. J.</b>) 2026, The Simons Observatory: Frequency-resolved beam calibration for the SO SATs with POLOCALC, <a href="https://arxiv.org/abs/2610.15913" rel="noopener">arXiv:2610.15913</a></li>
+          <li><b>Bass, D. J.</b> &amp; Fabrycky, D. C. 2025, Validating the Orbital Periods of the Coolest TESS Planet Candidates, <i>AJ</i>, 169, 299</li>
+        </ol>
+        <p class="muted small">Software: SpectrAngle (2026), tele-img-sim (2026), exo-finder (2024), all on Zenodo. More detail on the <a href="/publications/">publications page</a>.</p>
+      </section>
+
+      <section aria-labelledby="talk-h">
+        <h2 id="talk-h">Presentations</h2>
+        <ul class="compact">
+          <li><span class="when">2026</span> Calibration work, presented to collaborators at the University of Pennsylvania</li>
+          <li><span class="when">2025–26</span> Research presentations, UVA Astronomy (each semester)</li>
+          <li><span class="when">2024</span> Poster, UChicago Undergraduate Research Symposium</li>
+          <li><span class="when">2024</span> Astrophotography lectures (February, November), Ryerson Astronomical Society</li>
+          <li><span class="when">2024</span> Telescope demonstrations, South Side Science Festival</li>
+          <li><span class="when">2023</span> Poster, Midstates Consortium Research Symposium</li>
+        </ul>
+      </section>
+
+      <section aria-labelledby="teach-h">
+        <h2 id="teach-h">Teaching and mentoring</h2>
+        <div class="entry" id="cv-mentor">
+          <p class="when">2026</p>
+          <div><h3>Undergraduate research mentor · UVA</h3>
+            <ul><li>Double Hoo Award project: a low-cost orientation and environment sensing module for observing platforms. Also supervising an undergraduate pointing instrument project.</li></ul></div>
+        </div>
+        <div class="entry" id="cv-ta-uva">
+          <p class="when">2025</p>
+          <div><h3>Head teaching assistant, telescope observing lab · UVA</h3>
+            <ul><li>Also grader for Physics of Compact Stars.</li></ul></div>
+        </div>
+        <div class="entry" id="cv-ta-uc">
+          <p class="when">2024</p>
+          <div><h3>Teaching assistant, ASTR 21200 Observational Techniques · UChicago, with Bradford Benson</h3>
+            <ul><li>Led students through remote observations with the Stone Edge Observatory and taught basic image processing.</li></ul></div>
+        </div>
+      </section>
+
+      <section aria-labelledby="out-h">
+        <h2 id="out-h">Outreach and leadership</h2>
+        <div class="entry" id="cv-ras">
+          <p class="when">2022–2025</p>
+          <div><h3>Vice President and main telescope operator · Ryerson Astronomical Society, UChicago</h3>
+            <ul>
+              <li>Helped bring the club back after COVID to its largest size since Carl Sagan was president; weekly public observing nights and talks.</li>
+              <li>Took 60 students to the path of totality for the 2024 eclipse; won a Dean's grant for a 25-student trip to Yerkes Observatory; started an astrophotography interest group.</li>
+            </ul></div>
+        </div>
+      </section>
+
+      <section aria-labelledby="hon-h">
+        <h2 id="hon-h">Awards, grants, and schools</h2>
+        <ul class="compact">
+          <li><span class="when">2026</span> Double Hoo Award, University of Virginia</li>
+          <li><span class="when">2026</span> CMB summer school, Flatiron Institute</li>
+          <li><span class="when">2021–25</span> Quad Undergraduate Research Grant; Jeff Metcalf Internship grant; National Merit Scholarship</li>
+        </ul>
+      </section>
+
+      <section aria-labelledby="skill-h">
+        <h2 id="skill-h">Skills</h2>
+        <dl class="skills">
+          <div><dt>Code</dt><dd>Python, C, C++, HTML/CSS/JavaScript, ARM and x86 assembly</dd></div>
+          <div><dt>Software</dt><dd>GRASP, lenstronomy, KiCad, Fusion 360, PixInsight, GIMP, Photoshop, DS9, LaTeX, Linux, Git, Jupyter</dd></div>
+          <div><dt>Lab</dt><dd>Electronics and soldering, PCB design, machine shop, 3D printing, telescope operation, drone piloting (FAA Part 107)</dd></div>
+          <div><dt>Languages</dt><dd>English, French (proficient)</dd></div>
+        </dl>
       </section>
     </div>
   </main>
