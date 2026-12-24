@@ -79,7 +79,7 @@
       "id": "photometry", "title": "Light curves from the backyard", "tags": ["code", "sky"],
       "glyph": "star",
       "blurb": "My own photometry code, for variable stars.",
-      "text": "<p>Back in high school I wrote Python code to measure how the brightness of variable stars changes over a night, from my own images. The curves matched published TESS data fairly well, at about a tenth of a magnitude. That's not good enough for exoplanets yet, but I was pretty happy with it for a backyard.</p>",
+      "text": "<p>Back in high school I wrote Python code to measure how the brightness of variable stars changes over a night, from my own images. The curves matched published TESS data fairly well, at about a tenth of a magnitude. That's not good enough for exoplanets yet.</p>",
       "links": [["Science with the same telescope", "/astrophotography/science/"]]
     },
     {

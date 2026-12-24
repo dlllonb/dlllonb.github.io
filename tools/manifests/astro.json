@@ -137,7 +137,7 @@
       "year": 2023,
       "con": "Cassiopeia",
       "dist": "7,500 light-years",
-      "text": "The Heart Nebula's neighbor in Cassiopeia (yes, the names were picked as a pair). This one is in the Hubble palette, where hydrogen gets mapped to green, which is why it looks so different from the usual red."
+      "text": "The Heart Nebula's neighbor in Cassiopeia (the names were picked as a pair). This one is in the Hubble palette, where hydrogen gets mapped to green, which is why it looks so different from the usual red."
     },
     {
       "id": "lagoon",
@@ -216,7 +216,7 @@
       "year": 2023,
       "con": "Auriga",
       "dist": "12,000 light-years",
-      "text": "The 'tadpoles' are the two dark knots with tails near the center, each about 10 light-years long (so, fairly large tadpoles). Their tails point away from the young cluster NGC 1893, whose radiation and winds are pushing them back."
+      "text": "The 'tadpoles' are the two dark knots with tails near the center, each about 10 light-years long. Their tails point away from the young cluster NGC 1893, whose radiation and winds are pushing them back."
     },
     {
       "id": "m33",
@@ -375,7 +375,7 @@
       "year": 2021,
       "con": "Sagittarius",
       "dist": "5,500 light-years",
-      "text": "Also known as the Swan Nebula, which honestly matches the shape better than \"Omega\" does. It's one of the brightest and most massive star-forming regions in our galaxy."
+      "text": "Also known as the Swan Nebula, which matches the shape better than \"Omega\" does. It's one of the brightest and most massive star-forming regions in our galaxy."
     },
     {
       "id": "leo-triplet",
@@ -456,7 +456,7 @@
       "label": "Sunspots",
       "title": "The Sun",
       "year": 2020,
-      "text": "Solar imaging needs a special filter that blocks almost all of the Sun's light (please never point a telescope at the Sun without one). These show a sunspot group with the grainy texture of the surface around it, magnetic field lines around a sunspot, a prominence changing shape over a few minutes, and one bird with excellent timing.",
+      "text": "Solar imaging needs a special filter that blocks almost all of the Sun's light (never point a telescope at the Sun without one). These show a sunspot group with the grainy texture of the surface around it, magnetic field lines around a sunspot, a prominence changing shape over a few minutes, and one bird with excellent timing.",
       "variants": [
         {
           "id": "sun-disk",
@@ -531,7 +531,7 @@
       "label": "Plato",
       "title": "Plato Crater",
       "year": 2020,
-      "text": "A 100 km crater with an unusually smooth, dark floor, which got flooded by lava long after the impact. It sits on the edge of the Sea of Rains (Mare Imbrium), right next to the Alps (the lunar ones).",
+      "text": "A 100 km crater with an unusually smooth, dark floor, which got flooded by lava long after the impact. It sits on the edge of the Sea of Rains (Mare Imbrium), right next to the Alps.",
       "variants": [
         {
           "id": "plato-close",
@@ -639,7 +639,7 @@
       "year": 2021,
       "con": "Orion",
       "dist": "6,400 light-years",
-      "text": "A small emission nebula up near Orion's raised club. With some imagination (a fair amount, honestly), the dark lanes make a monkey's face in profile."
+      "text": "A small emission nebula up near Orion's raised club. With some imagination, the dark lanes make a monkey's face in profile."
     },
     {
       "id": "lunar-xv",
@@ -658,7 +658,7 @@
       "year": 2021,
       "con": "Cepheus",
       "dist": "7,000 light-years",
-      "text": "A young star cluster still wrapped in the gas it formed from. The outline is supposed to look like a wizard in a pointed hat, which I'll leave up to you. In hydrogen-alpha."
+      "text": "A young star cluster still wrapped in the gas it formed from. The outline is supposed to look like a wizard in a pointed hat. In hydrogen-alpha."
     },
     {
       "id": "mw-hills",
