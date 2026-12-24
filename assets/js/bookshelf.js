@@ -29,7 +29,7 @@ async function init(root) {
   }).join("");
   const years = data.shelves.map((s) => `${s.years}: ${s.books.length}`).join(", ");
   root.innerHTML = `<p class="visually-hidden">Books per school year, ${years}.</p><ul class="books">${lis}</ul>`;
-  if (data.next?.length) next.textContent = `Next up, supposedly: ${data.next.join(", ")}.`;
+  if (data.next?.length) next.textContent = `Next up: ${data.next.join(", ")}.`;
 
   const spines = [...root.querySelectorAll(".spine")];
   let picked = -1, cur = 0;

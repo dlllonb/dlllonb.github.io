@@ -48,7 +48,7 @@ if (cv && out) {
       d[i * 4] = 200 * v + 8; d[i * 4 + 1] = 212 * v + 10; d[i * 4 + 2] = 235 * v + 16; d[i * 4 + 3] = 255;
     }
     ctx.putImageData(img, 0, 0);
-    out.textContent = `frames stacked: ${n} · signal-to-noise: ${(SIG * Math.sqrt(n)).toFixed(1)}${n >= MAXN ? ' · ok, maybe not just noise' : ''}`;
+    out.textContent = `frames stacked: ${n} · signal-to-noise: ${(SIG * Math.sqrt(n)).toFixed(1)}`;
   };
 
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;

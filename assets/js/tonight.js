@@ -71,9 +71,9 @@ function render(el) {
     : darkEnd ? `It stays dark until ${clock(darkEnd)}.` : "";
   const moon = `The Moon is ${moonWord}, and ${moonUp ? `up, ${Math.round(m)}° high` : "below the horizon"} right now.`;
   const bright = ph.illum > 0.6;
-  const verdict = bright ? "Bright Moon, so it's narrowband nebulae or nothing. Assuming it's clear, which it probably isn't."
-    : ph.illum < 0.25 ? "A good night for galaxies, if it's clear. It probably isn't."
-    : "A decent night, if it's clear. It probably isn't.";
+  const verdict = bright ? "Bright Moon: a night for narrowband nebulae, if it's clear."
+    : ph.illum < 0.25 ? "Dark Moon: a good night for galaxies, if it's clear."
+    : "A decent night, if it's clear.";
 
   // only touch the DOM when something changed, so the live region isn't re-announced every refresh
   const svg = moonSvg(ph), txt = `<p>${now} ${when}</p><p>${moon}</p><p class="verdict">${verdict}</p>`;

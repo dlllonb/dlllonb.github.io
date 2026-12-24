@@ -82,3 +82,6 @@ const footer = document.querySelector(".site-footer");
 if (header) renderHeader(header);
 if (footer) renderFooter(footer);
 fillEmail();
+
+// site-wide motion (reveals, image fades, eased anchor scrolling)
+import("./motion.js");

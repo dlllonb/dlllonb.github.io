@@ -23,6 +23,7 @@
   <link rel="stylesheet" href="/assets/css/about.css">
   <script type="module" src="/assets/js/site.js"></script>
   <script type="module" src="/assets/js/bookshelf.js"></script>
+  <script type="module" src="/assets/js/story.js"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -33,65 +34,67 @@
       <img class="portrait" src="/assets/img/pages/portrait-lab-960.webp" srcset="/assets/img/pages/portrait-lab-480.webp 480w, /assets/img/pages/portrait-lab-960.webp 960w" sizes="(max-width: 700px) 140px, 260px" width="960" height="1111" alt="Dillon Bass in the lab" decoding="async" fetchpriority="high">
       <div>
         <p class="kicker">About</p>
-        <h1>Hi, I'm Dillon.</h1>
-        <p class="lede">I'm an astronomy PhD student at UVA. Most days I'm trying to work out exactly which way a grid of wires is pointing, to within a few thousandths of a degree. It turns out that's pretty important, for reasons involving the Big Bang.</p>
+        <h1>Dillon Bass</h1>
+        <p class="lede">Astronomy PhD student at UVA. Most days go into working out exactly which way a grid of wires is pointing, to within a few thousandths of a degree, which turns out to matter for reasons involving the Big Bang.</p>
       </div>
     </div>
 
-    <div class="content about">
+    <div class="story" data-story>
       <article class="chapter">
-        <figure class="frame">
+        <figure>
           <img src="/assets/img/pages/refractor-2020-960.webp" srcset="/assets/img/pages/refractor-2020-480.webp 480w, /assets/img/pages/refractor-2020-960.webp 960w, /assets/img/pages/refractor-2020-1600.webp 1600w" sizes="(max-width: 800px) 100vw, 420px" width="960" height="1280" alt="A small white refractor telescope with a red astronomy camera on a tracking mount, set up indoors" loading="lazy" decoding="async">
-          <figcaption>The imaging rig in 2020. It's mostly the same today, plus a mini PC and an autofocuser.</figcaption>
+          <figcaption>The imaging rig in 2020. Mostly the same today, plus a mini PC and an autofocuser.</figcaption>
         </figure>
         <div class="chapter-text">
           <p class="kicker">2017 · northern Virginia</p>
           <h2>The backyard</h2>
-          <p>I got into astronomy in high school because I wanted to take pictures of the sky. It turns out cheap telescopes take pretty bad pictures, so I spent the next few years slowly building something better: a 72&nbsp;mm refractor, a cooled monochrome camera, a mount that can track the sky for hours, and eventually a little computer so the whole thing can run itself while I stay inside where it's warm.</p>
-          <p>I taught myself the image processing too, badly at first. Later I started doing science with the same gear, like light curves of variable stars and the redshift of a quasar. The <a href="/astrophotography/">astrophotography section</a> is pretty much a record of all that, including some of the bad early pictures.</p>
-        </div>
-      </article>
-
-      <article class="chapter flip">
-        <figure class="frame">
-          <img src="/assets/img/pages/aurora-chicago-960.webp" srcset="/assets/img/pages/aurora-chicago-480.webp 480w, /assets/img/pages/aurora-chicago-960.webp 960w, /assets/img/pages/aurora-chicago-1600.webp 1600w" sizes="(max-width: 800px) 100vw, 520px" width="960" height="640" alt="Green and purple aurora above the lit-up Hyde Park skyline in Chicago" loading="lazy" decoding="async">
-          <figcaption>The aurora over Hyde Park on May 10, 2024. You basically never get to see it from Chicago, so that was a pretty good night.</figcaption>
-        </figure>
-        <div class="chapter-text">
-          <p class="kicker">2021 · Chicago</p>
-          <h2>The roof</h2>
-          <p>At UChicago I double majored in astrophysics and computer science, but a lot of what I actually learned happened on the roof of the Ryerson Laboratory. The Ryerson Astronomical Society had nearly died during COVID, and observing nights my first year were mostly just me sitting alone in the ladder shaft trying not to freeze.</p>
-          <p>By the end, as vice president, I was running weekly observing nights, and at one of them more than a hundred people lined up to look through the antique refractor in the dome. We also packed the roof (somehow without it collapsing) for an aurora, then a comet, and took 60 students to the path of totality for the 2024 eclipse. The wooden observing chair up there is the same one Carl Sagan used when he ran the club in the 1950s. Thankfully, nothing collapsed.</p>
-          <p class="note">Somewhere in there I also did my first real research: long-period exoplanets in TESS data, dark matter with gravitational lensing, and parts for a balloon payload. More on the <a href="/research/">research page</a>.</p>
+          <p>It started in high school, with wanting pictures of the sky. Cheap telescopes take pretty bad pictures, so the next few years went into slowly building something better: a 72&nbsp;mm refractor, a cooled monochrome camera, a mount that tracks the sky for hours, and eventually a little computer so the whole thing runs itself from inside, where it's warm.</p>
+          <p>The processing was self-taught, badly at first, and later the same gear did some science too, like variable-star light curves and a quasar's redshift. The <a href="/astrophotography/">astrophotography section</a> is the record, bad early pictures included.</p>
         </div>
       </article>
 
       <article class="chapter">
-        <figure class="frame">
+        <figure>
+          <img src="/assets/img/pages/aurora-chicago-960.webp" srcset="/assets/img/pages/aurora-chicago-480.webp 480w, /assets/img/pages/aurora-chicago-960.webp 960w, /assets/img/pages/aurora-chicago-1600.webp 1600w" sizes="(max-width: 800px) 100vw, 520px" width="960" height="640" alt="Green and purple aurora above the lit-up Hyde Park skyline in Chicago" loading="lazy" decoding="async">
+          <figcaption>The aurora over Hyde Park, May 10, 2024. You basically never get to see it from Chicago.</figcaption>
+        </figure>
+        <div class="chapter-text">
+          <p class="kicker">2021 · Chicago</p>
+          <h2>The roof</h2>
+          <p>UChicago: astrophysics and computer science, though a lot of the real learning happened on the roof of the Ryerson Laboratory. The Ryerson Astronomical Society had nearly died during COVID, and first-year observing nights were mostly one person alone in the ladder shaft, trying not to freeze.</p>
+          <p>A few years later there were weekly observing nights, one with more than a hundred people lined up for the antique refractor in the dome, a packed roof (somehow without it collapsing) for an aurora and a comet, and 60 students in the path of totality for the 2024 eclipse. The wooden observing chair up there is the one Carl Sagan used when he ran the club in the 1950s.</p>
+          <p class="note">The first real research happened in there too: long-period exoplanets in TESS data, dark matter with gravitational lensing, and parts for a balloon payload. More on the <a href="/research/">research page</a>.</p>
+        </div>
+      </article>
+
+      <article class="chapter">
+        <figure>
           <img src="/assets/img/pages/grating-sky-960.webp" srcset="/assets/img/pages/grating-sky-480.webp 480w, /assets/img/pages/grating-sky-960.webp 960w, /assets/img/pages/grating-sky-1338.webp 1338w" sizes="(max-width: 800px) 100vw, 520px" width="960" height="636" alt="A star field photographed through a diffraction grating: every star is smeared into a short rainbow streak, all pointing the same way" loading="lazy" decoding="async">
-          <figcaption>The sky through a diffraction grating. Every star becomes a little rainbow, and they all point the same way. This turned into a paper.</figcaption>
+          <figcaption>The sky through a diffraction grating. Every star becomes a little rainbow, all pointing the same way. This turned into a paper.</figcaption>
         </figure>
         <div class="chapter-text">
           <p class="kicker">2025 · Charlottesville</p>
           <h2>The lab</h2>
-          <p>Now I'm at UVA in Brad Johnson's group, working on calibration for telescopes that measure the polarization of the cosmic microwave background, mostly for the Simons Observatory in Chile. In practice that means simulations, building hardware, a lot of Python, and (as of this year) a drone pilot license.</p>
-          <p>Is instrumentation really "astronomy"? Not exactly. But I've always liked building the thing that takes the data at least as much as the data itself, and I still have a camera pointed at the sky most clear nights (from inside, where it's warm), so it works out.</p>
+          <p>Now: UVA, in Brad Johnson's group, on calibration for telescopes that measure the polarization of the cosmic microwave background, mostly for the Simons Observatory in Chile. In practice that's simulations, hardware, a lot of Python, and (as of this year) a drone pilot license.</p>
+          <p>Is instrumentation really "astronomy"? Not exactly. But building the thing that takes the data is at least as fun as the data, and there's still a camera pointed at the sky most clear nights.</p>
         </div>
       </article>
+    </div>
 
+    <div class="content about">
       <section class="offclock" aria-labelledby="offclock-h">
-        <h2 id="offclock-h">Off the clock</h2>
-        <dl>
-          <div><dt>Running</dt><dd>Marathon best: 2:59, Chicago, spring 2024. I still run a lot, though Charlottesville is a lot hillier than Chicago.</dd></div>
-          <div><dt>Intramurals</dt><dd>At UChicago I captained 24 intramural teams and played on 56, which as far as I know is the most anyone managed in four years. We also won the 2023 House Cup, a la Harry Potter.</dd></div>
-          <div><dt>Languages</dt><dd>French (proficient). Greek (Duolingo, so: not proficient).</dd></div>
-          <div><dt>Also</dt><dd>Table tennis, hockey, baseball, soccer, Scrabble, golf, and Minecraft.</dd></div>
-        </dl>
+        <h2 id="offclock-h" class="kicker">Off the clock</h2>
+        <ul>
+          <li><b>2:59</b><span>marathon, Chicago, 2024</span></li>
+          <li><b>56</b><span>intramural teams at UChicago, 24 as captain</span></li>
+          <li><b>2023</b><span>House Cup, a la Harry Potter</span></li>
+          <li><b>FR · EL</b><span>French, and Greek (on Duolingo)</span></li>
+        </ul>
       </section>
 
       <section class="reading" aria-labelledby="reading-h">
         <h2 id="reading-h">Reading</h2>
-        <p class="prose">I've kept a list of every book I've read since starting college. There's a lot of fantasy (Malazan and The Dark Tower took up a lot of shelf space), a run of political philosophy in second year, and a steep drop-off around the time grad school applications started. Pick a spine to see what it is, and every other book by the same author lights up.</p>
+        <p class="prose">Every book since starting college. A lot of fantasy (Malazan and The Dark Tower take up a lot of shelf space), a run of political philosophy in second year, and a steep drop-off around grad school applications. Pick a spine to see what it is; books by the same author light up.</p>
         <div class="shelves" data-books="/data/books.json">
           <noscript><p class="muted">The bookshelf needs JavaScript to load.</p></noscript>
         </div>

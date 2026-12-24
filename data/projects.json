@@ -2,116 +2,212 @@
   "_comment": "Projects page tiles, in order. img = an id from data/pages.json (or imgsrc for any other image). size: big (2x2), wide (2x1), tall (1x2). glyph for tiles without a picture. href makes the tile a plain link instead of opening the detail panel. Rendered by assets/js/projects.js.",
   "projects": [
     {
-      "id": "andromeda", "title": "Andromeda, without the Milky Way", "year": "2026", "tags": ["sky", "code"], "size": "big",
-      "imgsrc": "/assets/img/andromeda26/stars_removed_small.webp", "aspect": 1.366,
-      "blurb": "My deep image of Andromeda with every foreground star removed, and 30,000 objects you can click on.",
+      "id": "andromeda",
+      "title": "Andromeda, without the Milky Way",
+      "year": "2026",
+      "tags": [
+        "sky",
+        "code"
+      ],
+      "size": "big",
+      "imgsrc": "/assets/img/andromeda26/stars_removed_small.webp",
+      "aspect": 1.366,
+      "blurb": "A deep image of Andromeda with every foreground star removed, and 30,000 objects to click on.",
       "href": "/astrophotography/andromeda/"
     },
     {
-      "id": "grid-optic", "title": "A star camera that measures polarization", "year": "2026", "tags": ["hardware", "code"], "size": "wide",
+      "id": "grid-optic",
+      "title": "A star camera that measures polarization",
+      "year": "2026",
+      "tags": [
+        "hardware",
+        "code"
+      ],
+      "size": "wide",
       "img": "gridoptic-sketch",
       "blurb": "A diffraction grating locked to a wire grid, so the stars tell you which way it's turned.",
-      "text": "<p>The main thing I work on. Calibrating CMB telescopes means knowing the angle of a polarized source on the sky really precisely, and my idea was to put a diffraction grating in front of the star camera and lock it to the wire grid that polarizes the source. Every star in the picture turns into a little rainbow pointing along the grid, so one photo tells you both where the camera is pointing and how the grid is turned.</p><p>In simulations it gets the angle to about 0.002°. The hardware is getting built now, to fly on a drone.</p>",
-      "links": [["How it works (with demos)", "/research/"], ["The paper", "https://arxiv.org/abs/2611.21794"]]
+      "text": "<p>The current main project. Calibrating CMB telescopes means knowing the angle of a polarized source on the sky very precisely. The idea: put a diffraction grating in front of the star camera and lock it to the wire grid that polarizes the source. Every star in the picture turns into a little rainbow pointing along the grid, so one photo gives both where the camera is pointing and how the grid is turned.</p><p>In simulations it gets the angle to about 0.002°. The hardware is being built now, to fly on a drone.</p>",
+      "links": [
+        [
+          "How it works (with demos)",
+          "/research/"
+        ],
+        [
+          "The paper",
+          "https://arxiv.org/abs/2611.21794"
+        ]
+      ]
     },
     {
-      "id": "stability-sensor", "title": "A weather station for a telescope", "year": "2025", "tags": ["hardware"], "size": "tall",
-      "img": "pcb-board", "img2": "pcb-scope",
+      "id": "stability-sensor",
+      "title": "A weather station for a telescope",
+      "year": "2025",
+      "tags": [
+        "hardware"
+      ],
+      "size": "tall",
+      "img": "pcb-board",
+      "img2": "pcb-scope",
       "blurb": "A custom board that rides on the telescope and keeps an eye on the conditions.",
-      "text": "<p>For a PCB design class, I designed a board around a SAMD21 microcontroller in KiCad, had it made, and soldered it up. It mounts on the telescope and logs light level, vibration, temperature, humidity and pressure. If it gets too bright, it sends the command to close the dome.</p>"
+      "text": "<p>For a PCB design class: a board around a SAMD21 microcontroller, designed in KiCad, fabricated, and soldered by hand. It mounts on the telescope and logs light level, vibration, temperature, humidity and pressure, and if it gets too bright it sends the command to close the dome.</p>"
     },
     {
-      "id": "heliostat", "title": "A new lens for the heliostat", "year": "2023–25", "tags": ["hardware", "sky"], "size": "tall",
-      "img": "heliostat-sketch", "img2": "heliostat-lensholder",
-      "blurb": "UChicago's Sun telescope needed a new lens, so I figured out which one and put it in.",
-      "text": "<p>The Kersten physics building at UChicago has a heliostat: a mirror on the roof that tracks the Sun and sends its light about 10 meters down to a table, where you can look at a big projected image of the Sun. It needed a new primary lens, so I worked out what focal length it needed with a simple optics simulation (and the sketch here), designed and 3D-printed a holder, and installed it. Then I ran public demos with it.</p>"
+      "id": "heliostat",
+      "title": "A new lens for the heliostat",
+      "year": "2023–25",
+      "tags": [
+        "hardware",
+        "sky"
+      ],
+      "size": "tall",
+      "img": "heliostat-sketch",
+      "img2": "heliostat-lensholder",
+      "blurb": "A new primary lens for UChicago's Sun telescope.",
+      "text": "<p>The Kersten physics building at UChicago has a heliostat: a mirror on the roof that tracks the Sun and sends its light about 10 meters down to a table, where it makes a big projected image of the Sun. It needed a new primary lens. The work: finding the focal length it needed with a simple optics simulation (and the sketch here), then designing and 3D-printing a holder and installing it.</p>"
     },
     {
-      "id": "pulse-a", "title": "PULSE-A ground station", "year": "2024–25", "tags": ["hardware", "sky"],
+      "id": "pulse-a",
+      "title": "PULSE-A ground station",
+      "year": "2024–25",
+      "tags": [
+        "hardware",
+        "sky"
+      ],
       "glyph": "satellite",
       "blurb": "Pointing a telescope at a tiny satellite to catch its laser.",
-      "text": "<p>PULSE-A is a CubeSat designed and built entirely by UChicago students, which talks to the ground with a laser instead of radio. I was the lead telescope operator for the ground station: an 11-inch telescope that has to track the satellite across the sky closely enough to catch the signal.</p>"
+      "text": "<p>PULSE-A is a CubeSat designed and built by UChicago students, which talks to the ground with a laser instead of radio. The ground station is an 11-inch telescope that has to track the satellite across the sky closely enough to catch the signal; the role here was lead telescope operator.</p>"
     },
     {
-      "id": "contours", "title": "Controlled Contours", "year": "2025", "tags": ["hardware"], "size": "wide",
+      "id": "contours",
+      "title": "Controlled Contours",
+      "year": "2025",
+      "tags": [
+        "hardware"
+      ],
+      "size": "wide",
       "img": "canvas",
       "blurb": "A fabric surface you reshape by waving your hand over it.",
-      "text": "<p>For an actuated interfaces class: a stretchy fabric over a set of servo-driven supports, each with its own distance sensor. Moving your hand over a sensor raises or lowers that support, so you can sculpt the shape of the surface without ever touching it.</p><p>I originally wanted the supports to move straight up and down, and ended up using the servos' rotation instead. It's the same idea, just a slightly different interaction.</p>"
+      "text": "<p>For an actuated interfaces class: a stretchy fabric over a set of servo-driven supports, each with its own distance sensor. Moving a hand over a sensor raises or lowers that support, so the surface can be sculpted without touching it.</p><p>The original plan had the supports moving straight up and down; the final version uses the servos' rotation instead. Same idea, slightly different interaction.</p>"
     },
     {
-      "id": "orrery", "title": "An exoplanet orrery", "year": "2025", "tags": ["hardware", "code"],
+      "id": "orrery",
+      "title": "An exoplanet orrery",
+      "year": "2025",
+      "tags": [
+        "hardware",
+        "code"
+      ],
       "glyph": "orbit",
       "blurb": "Little robots driving around a table as real exoplanet systems.",
       "text": "<p>With classmates in the same actuated interfaces class: small toio robots carrying 3D-printed planets, driving around a table as a scale model of real exoplanet systems, with each planet's mass, radius, period and orbit shown on screen.</p>"
     },
     {
-      "id": "sun-game", "title": "The Sun, in a ball", "tags": ["hardware", "fun"],
+      "id": "sun-game",
+      "title": "The Sun, in a ball",
+      "tags": [
+        "hardware",
+        "fun"
+      ],
       "img": "sun-game",
       "blurb": "A 3D-printed sphere that controls a game made from real images of the Sun.",
       "text": "<p>A class project about the Sun: a 3D-printed ball with an Arduino and a Bluetooth board inside, which you hold and turn to control a game on screen. The Sun in the game is built from real solar observations.</p>"
     },
     {
-      "id": "auto-shades", "title": "Automatic sunglasses", "year": "2025", "tags": ["hardware", "fun"],
+      "id": "auto-shades",
+      "title": "Automatic sunglasses",
+      "year": "2025",
+      "tags": [
+        "hardware",
+        "fun"
+      ],
       "img": "shades-sketch",
       "blurb": "They lower themselves when it gets too bright.",
       "text": "<p>A light sensor on the frame and two servos that lower the shades when it gets too bright, plus a manual button in case you disagree. The final project for an HCI engineering class, and the sketch is the original plan.</p>"
     },
     {
-      "id": "mp3", "title": "A tiny MP3 player", "year": "2025", "tags": ["hardware"],
+      "id": "mp3",
+      "title": "A tiny MP3 player",
+      "year": "2025",
+      "tags": [
+        "hardware"
+      ],
       "img": "pcb-mp3",
       "blurb": "An ATtiny85, an SD card, and a headphone jack.",
       "text": "<p>The first board from the same PCB class: a small MP3 player built around an ATtiny85, with an SD card slot, a headphone jack and a few buttons. Designed in KiCad.</p>"
     },
     {
-      "id": "breathalyzer", "title": "The breathalyzer game", "year": "2025", "tags": ["hardware", "fun"],
+      "id": "breathalyzer",
+      "title": "The breathalyzer game",
+      "year": "2025",
+      "tags": [
+        "hardware",
+        "fun"
+      ],
       "glyph": "sensor",
       "blurb": "What else do you do with an ethanol sensor?",
       "text": "<p>An Arduino homework for an HCI engineering class: an analog ethanol sensor read into Python, with single-player and multiplayer modes. From the readme I turned in: \"I'm not exactly sure what else I was supposed to do with an ethanol sensor other than build a drinking game... I suppose it will be sort of hard to demo in class, though that might be fun.\"</p>"
     },
     {
-      "id": "exo-finder", "title": "exo-finder", "year": "2024", "tags": ["code", "sky"],
+      "id": "exo-finder",
+      "title": "exo-finder",
+      "year": "2024",
+      "tags": [
+        "code",
+        "sky"
+      ],
       "glyph": "curve",
       "blurb": "Checking every shorter period a long-period TESS planet could secretly have.",
-      "text": "<p>The code behind my first paper. A planet candidate that only transits twice in TESS data could really have any period that divides the gap between the transits, and exo-finder searches the rest of the data for each of those \"alias\" periods with a modified box-fitting least squares search.</p>",
-      "links": [["Zenodo", "https://doi.org/10.5281/zenodo.11520040"], ["The paper", "https://doi.org/10.3847/1538-3881/adcac6"]]
+      "text": "<p>The code behind the TESS paper. A planet candidate that only transits twice in TESS data could have any period that divides the gap between the transits, and exo-finder searches the rest of the data for each of those \"alias\" periods with a modified box-fitting least squares search.</p>",
+      "links": [
+        [
+          "Zenodo",
+          "https://doi.org/10.5281/zenodo.11520040"
+        ],
+        [
+          "The paper",
+          "https://doi.org/10.3847/1538-3881/adcac6"
+        ]
+      ]
     },
     {
-      "id": "photometry", "title": "Light curves from the backyard", "tags": ["code", "sky"],
+      "id": "photometry",
+      "title": "Light curves from the backyard",
+      "tags": [
+        "code",
+        "sky"
+      ],
       "glyph": "star",
-      "blurb": "My own photometry code, for variable stars.",
-      "text": "<p>Back in high school I wrote Python code to measure how the brightness of variable stars changes over a night, from my own images. The curves matched published TESS data fairly well, at about a tenth of a magnitude. That's not good enough for exoplanets yet.</p>",
-      "links": [["Science with the same telescope", "/astrophotography/science/"]]
+      "blurb": "Photometry code for variable stars, from scratch.",
+      "text": "<p>Python code that measures how the brightness of variable stars changes over a night, from backyard images. The curves matched published TESS data to about a tenth of a magnitude, which isn't yet good enough for exoplanets.</p>",
+      "links": [
+        [
+          "Science with the same telescope",
+          "/astrophotography/science/"
+        ]
+      ]
     },
     {
-      "id": "rise", "title": "Rise Reforming's website", "year": "2024", "tags": ["web"], "size": "wide",
+      "id": "rise",
+      "title": "Rise Reforming's website",
+      "year": "2024",
+      "tags": [
+        "web"
+      ],
+      "size": "wide",
       "img": "rise-site",
-      "blurb": "A summer internship building a startup's site from scratch.",
-      "text": "<p>In summer 2024 I was a web development intern at Rise Reforming, a startup turning plastic waste into low-carbon chemicals like dimethyl ether, and built their website from scratch. I learned HTML, CSS and JavaScript doing it, and kept it updated for about a year after. (Their domain has since lapsed, so no link, sorry.)</p>"
+      "blurb": "The first version of a climate-tech startup's website.",
+      "text": "<p>A summer 2024 web development internship at Rise Reforming, a startup turning plastic waste into low-carbon chemicals like dimethyl ether: building the first version of their website from scratch, and learning HTML, CSS and JavaScript along the way. The company has long since outgrown that first site.</p>"
     },
     {
-      "id": "this-site", "title": "This website", "year": "2024–26", "tags": ["web"],
-      "glyph": "web",
-      "blurb": "Plain HTML, CSS and JavaScript, on GitHub Pages.",
-      "text": "<p>No frameworks and no build step, just HTML, CSS and a bit of JavaScript, hosted on GitHub Pages. The first version went up in 2024, and I rebuilt it in 2026 with a lot of help from an AI coding assistant. The image viewer and the Andromeda page were the hard parts.</p>",
-      "links": [["Source on GitHub", "https://github.com/dlllonb/dlllonb.github.io"]]
-    },
-    {
-      "id": "arachne", "title": "arachne", "year": "2026", "tags": ["code"],
-      "glyph": "spider",
-      "blurb": "Giving an AI assistant a memory of my research projects.",
-      "text": "<p>An experiment in giving an AI coding assistant a working memory across all my research projects, so it doesn't start from scratch every time I open a new folder. It's a spider because it sits in a web. Mostly still a plan.</p>"
-    },
-    {
-      "id": "color-wheel", "title": "A color wheel, over the Moon", "tags": ["fun", "sky"],
+      "id": "color-wheel",
+      "title": "A color wheel, over the Moon",
+      "tags": [
+        "fun",
+        "sky"
+      ],
       "img": "colorwheel-moon",
       "blurb": "Photos sorted by color, over the Moon.",
-      "text": "<p>For an art class: a color wheel built out of photos sorted by color, laid over one of my Moon pictures.</p>"
-    },
-    {
-      "id": "minecraft", "title": "A very slow Minecraft world", "tags": ["fun"],
-      "glyph": "cube",
-      "blurb": "Hard mode, no cheats, and a written plan.",
-      "text": "<p>I normally play too fast and burn out on survival worlds, so for this one I wrote a plan first and went slowly on purpose: hard mode, no cheats. It took 179 in-game days and 46 hours, with zero deaths.</p>"
+      "text": "<p>For an art class: a color wheel built out of photos sorted by color, laid over a picture of the Moon.</p>"
     }
   ]
 }
