@@ -144,7 +144,23 @@
 .sgrid .tile .cap .m { font-size: .72rem; max-height: 0; opacity: 0; overflow: hidden; transition: max-height .5s var(--ease), opacity .5s var(--ease); }
 .sgrid .tile:hover .cap .m, .sgrid .tile:focus-visible .cap .m { max-height: 2.4em; opacity: 1; }
 @media (max-width: 560px) { .sgrid { grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 5px; } }
-.jump { display: flex; flex-wrap: wrap; gap: .45rem; margin-top: 1.5rem; }
+.jump { margin-top: 1.5rem; }
+.jump-chips { display: flex; flex-wrap: wrap; gap: .45rem; }
+/* Hubble's tuning fork as the way into the sections (chips for the two types that aren't on it; all chips on phones) */
+.fork { display: block; width: 100%; max-width: 760px; height: auto; margin: 0 0 .75rem -1rem; overflow: visible; }
+.fork .stem { fill: none; stroke: #33405a; stroke-width: 1.5; }
+.fork .ell, .fork .core { fill: #e9dcc6; opacity: .8; }
+.fork .halo { fill: #e9dcc6; opacity: .1; }
+.fork .arm { fill: none; stroke: #e9dcc6; stroke-width: 2.6; opacity: .95; stroke-linecap: round; }
+.fork text { font: 500 15px var(--font-sans); fill: var(--text-muted); text-anchor: middle; transition: fill .5s var(--ease); }
+.fork .fk > g { transition: opacity .6s var(--ease), transform 1.2s var(--ease-long); transform-box: fill-box; transform-origin: center; opacity: .8; }
+.fork .fk:hover > g, .fork .fk:focus-visible > g { opacity: 1; transform: scale(1.06); }
+.fork .fk:hover text, .fork .fk:focus-visible text { fill: var(--text); }
+.fork .fk:focus-visible { outline: none; }
+.fork .fk:focus-visible text { text-decoration: underline; }
+@media (min-width: 640px) { .jump-chips .fk-alt { display: none; } }
+@media (max-width: 639px) { .fork { display: none; } }
+@media (prefers-reduced-motion: reduce) { .fork .fk > g, .fork text { transition: none; } }
 .jump a { font-size: .9rem; color: var(--text-muted); text-decoration: none; border: 1px solid var(--border); border-radius: 999px; padding: .35rem .8rem; transition: color .25s, border-color .25s; }
 .jump a:hover { color: var(--text); border-color: #3a4660; }
 

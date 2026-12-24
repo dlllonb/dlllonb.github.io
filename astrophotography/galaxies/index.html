@@ -52,7 +52,14 @@
       <p class="lede">Any wide image of the sky around Virgo, Leo or the Big Dipper ends up full of small, faint galaxies that are easy to miss when you're looking at the whole frame. Over a couple of years I went back through my images, cropped out as many as I could find, and sorted them by shape, roughly the way Edwin Hubble did in the 1920s.</p>
       <p class="lede">They're all in luminance (no color), and a lot of them are only a few dozen pixels across in the original frame, so they're not exactly Hubble quality. But each one is a whole galaxy of billions of stars, most of them tens of millions of light-years away.</p>
       <nav class="jump" aria-label="Galaxy types">
-        <a href="#spiral">Spirals</a><a href="#lenticular">Lenticulars</a><a href="#elliptical">Ellipticals</a><a href="#irregular">Irregulars</a><a href="#group">Groups and pairs</a>
+        <svg class="fork" viewBox="0 0 720 176">
+          <defs><filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="2.2"/></filter></defs>
+          <path class="stem" d="M178 86H300M342 86C372 86 380 44 420 44H676M342 86C372 86 380 128 420 128H676"/>
+          <a href="#elliptical" class="fk"><rect x="18" y="56" width="156" height="94" fill="transparent"/><g filter="url(#glow)"><ellipse cx="44" cy="86" rx="17" ry="17" class="ell"/><ellipse cx="96" cy="86" rx="17" ry="12.5" class="ell"/><ellipse cx="146" cy="86" rx="17" ry="7.5" class="ell"/></g><text x="96" y="140">Ellipticals</text></a>
+          <a href="#lenticular" class="fk"><rect x="282" y="64" width="80" height="86" fill="transparent"/><g filter="url(#glow)"><ellipse cx="322" cy="86" rx="18" ry="6" class="ell"/><ellipse cx="322" cy="86" rx="6" ry="5" class="core"/></g><text x="322" y="140">Lenticulars</text></a>
+          <a href="#spiral" class="fk"><g filter="url(#glow)"><g transform="translate(480 44) rotate(-20) scale(1.5 0.825)"><ellipse rx="5" ry="5" class="core"/><path d="M0-4c9-3 15 3 13 10M0 4c-9 3-15-3-13-10" class="arm"/><ellipse rx="17" ry="17" class="halo"/></g><g transform="translate(590 44) rotate(-20) scale(1.5 0.9)"><ellipse rx="5" ry="5" class="core"/><path d="M0-4c9-3 15 3 13 10M0 4c-9 3-15-3-13-10" class="arm"/><ellipse rx="17" ry="17" class="halo"/></g><g transform="translate(480 128) rotate(-20) scale(1.5 0.825)"><ellipse rx="5" ry="5" class="core"/><path d="M0-4c9-3 15 3 13 10M0 4c-9 3-15-3-13-10" class="arm"/><ellipse rx="17" ry="17" class="halo"/></g><g transform="translate(590 128) rotate(-20) scale(1.5 0.9)"><ellipse rx="5" ry="5" class="core"/><path d="M0-4c9-3 15 3 13 10M0 4c-9 3-15-3-13-10" class="arm"/><ellipse rx="17" ry="17" class="halo"/></g></g><rect x="420" y="20" width="250" height="132" fill="transparent"/><text x="535" y="90">Spirals</text></a>
+        </svg>
+        <div class="jump-chips"><a href="#spiral" class="fk-alt">Spirals</a><a href="#lenticular" class="fk-alt">Lenticulars</a><a href="#elliptical" class="fk-alt">Ellipticals</a><a href="#irregular">Irregulars</a><a href="#group">Groups and pairs</a></div>
       </nav>
 
       <div data-collection="/data/galaxies.json">
