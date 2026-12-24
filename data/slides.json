@@ -5,6 +5,7 @@
       "id": "andromeda",
       "group": "andromeda",
       "title": "Andromeda Galaxy (M31)",
+      "link": "/astrophotography/#andromeda",
       "widths": [
         960,
         1600,
@@ -16,6 +17,7 @@
       "id": "andromeda-2021",
       "group": "andromeda",
       "title": "Andromeda Galaxy (M31), 2021",
+      "link": "/astrophotography/#andromeda-2021",
       "widths": [
         960,
         1600,
@@ -27,6 +29,7 @@
       "id": "andromeda-stars",
       "group": "andromeda",
       "title": "Andromeda Galaxy (M31), stars only",
+      "link": "/astrophotography/andromeda/",
       "widths": [
         960,
         1600,
@@ -37,6 +40,7 @@
     {
       "id": "m33",
       "title": "Triangulum Galaxy (M33)",
+      "link": "/astrophotography/#m33",
       "widths": [
         960,
         1600,
@@ -47,6 +51,7 @@
     {
       "id": "leo-triplet",
       "title": "Leo Triplet",
+      "link": "/astrophotography/#leo-triplet",
       "widths": [
         960,
         1600,
@@ -58,6 +63,7 @@
       "id": "heart-sho",
       "group": "heart",
       "title": "Heart Nebula (IC 1805)",
+      "link": "/astrophotography/#heart",
       "widths": [
         960,
         1600,
@@ -69,6 +75,7 @@
       "id": "heart",
       "group": "heart",
       "title": "Heart Nebula (IC 1805), 2021",
+      "link": "/astrophotography/#heart-2021",
       "widths": [
         960,
         1600,
@@ -80,6 +87,7 @@
       "id": "melotte15",
       "group": "heart",
       "title": "Melotte 15",
+      "link": "/astrophotography/#heart",
       "widths": [
         960,
         1620
@@ -90,6 +98,7 @@
       "id": "fishhead",
       "group": "heart",
       "title": "Fish Head Nebula (IC 1795)",
+      "link": "/astrophotography/#heart",
       "widths": [
         960,
         1600,
@@ -100,6 +109,7 @@
     {
       "id": "flaming-star",
       "title": "Flaming Star & Tadpole Nebulae",
+      "link": "/astrophotography/#flaming-star",
       "widths": [
         960,
         1600,
@@ -110,6 +120,7 @@
     {
       "id": "soul",
       "title": "Soul Nebula (IC 1848)",
+      "link": "/astrophotography/#soul",
       "widths": [
         960,
         1600,
@@ -121,6 +132,7 @@
       "id": "rosette",
       "group": "rosette",
       "title": "Rosette Nebula",
+      "link": "/astrophotography/#rosette",
       "widths": [
         960,
         1600,
@@ -132,6 +144,7 @@
       "id": "rosette-starless",
       "group": "rosette",
       "title": "Rosette Nebula, starless",
+      "link": "/astrophotography/#rosette-starless",
       "widths": [
         960,
         1600,
@@ -142,6 +155,7 @@
     {
       "id": "lagoon",
       "title": "Lagoon Nebula (M8)",
+      "link": "/astrophotography/#lagoon",
       "widths": [
         960,
         1600,
@@ -152,6 +166,7 @@
     {
       "id": "trifid",
       "title": "Trifid Nebula (M20) & M21",
+      "link": "/astrophotography/#trifid",
       "widths": [
         960,
         1600,
@@ -162,6 +177,7 @@
     {
       "id": "north-america",
       "title": "North America Nebula (NGC 7000)",
+      "link": "/astrophotography/#north-america",
       "widths": [
         960,
         1600,
@@ -172,6 +188,7 @@
     {
       "id": "orion",
       "title": "Orion Nebula (M42)",
+      "link": "/astrophotography/#orion",
       "widths": [
         960,
         1600,
@@ -182,6 +199,7 @@
     {
       "id": "eagle",
       "title": "Eagle Nebula (M16)",
+      "link": "/astrophotography/#eagle",
       "widths": [
         960,
         1600,
@@ -192,6 +210,7 @@
     {
       "id": "omega",
       "title": "Omega Nebula (M17)",
+      "link": "/astrophotography/#omega",
       "widths": [
         960,
         1600,
@@ -202,6 +221,7 @@
     {
       "id": "western-veil",
       "title": "Western Veil Nebula",
+      "link": "/astrophotography/#veil-west",
       "widths": [
         960,
         1600,
@@ -212,6 +232,7 @@
     {
       "id": "sadr-crescent",
       "title": "Sadr Region & Crescent Nebula",
+      "link": "/astrophotography/#sadr",
       "widths": [
         960,
         1600,
@@ -222,6 +243,7 @@
     {
       "id": "cone",
       "title": "Cone Nebula (NGC 2264)",
+      "link": "/astrophotography/#cone",
       "widths": [
         960,
         1600,
@@ -232,6 +254,7 @@
     {
       "id": "wizard",
       "title": "Wizard Nebula (NGC 7380)",
+      "link": "/astrophotography/#wizard",
       "widths": [
         960,
         1600,
@@ -242,6 +265,7 @@
     {
       "id": "m3",
       "title": "Globular Cluster M3",
+      "link": "/astrophotography/#m3",
       "widths": [
         960,
         1600,
@@ -253,6 +277,7 @@
       "id": "milky-way-core",
       "group": "milky-way",
       "title": "Milky Way Core",
+      "link": "/astrophotography/#mw-core",
       "widths": [
         960,
         1600,
@@ -264,6 +289,7 @@
       "id": "milky-way",
       "group": "milky-way",
       "title": "Milky Way",
+      "link": "/astrophotography/#mw-hills",
       "widths": [
         960,
         1600,
@@ -275,6 +301,7 @@
       "id": "moon",
       "group": "moon",
       "title": "The Moon",
+      "link": "/astrophotography/#moon",
       "widths": [
         960,
         1600,
@@ -286,6 +313,7 @@
       "id": "lunar-x-v",
       "group": "moon",
       "title": "Lunar X & V along the terminator",
+      "link": "/astrophotography/#lunar-xv",
       "widths": [
         960,
         1600,
@@ -297,6 +325,7 @@
       "id": "plato",
       "group": "moon",
       "title": "Plato Crater",
+      "link": "/astrophotography/#plato",
       "widths": [
         858
       ],

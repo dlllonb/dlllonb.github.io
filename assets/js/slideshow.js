@@ -60,7 +60,10 @@ function mixedOrder(images) {
 }
 
 function setCaption(img) {
-  if (caption) caption.textContent = img.title || "";
+  if (!caption) return;
+  caption.textContent = img.title || "";
+  // the caption opens this photo in the gallery viewer (or its own page)
+  caption.href = img.link || "/astrophotography/";
 }
 
 async function run() {
