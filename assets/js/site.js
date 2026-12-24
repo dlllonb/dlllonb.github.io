@@ -49,6 +49,10 @@ function renderHeader(el) {
   document.addEventListener("keydown", (e) => {
     if (e.key === "Escape" && nav.classList.contains("open")) { e.preventDefault(); setOpen(false); btn.focus(); }
   });
+  // and when keyboard focus moves out of the header
+  el.addEventListener("focusout", (e) => {
+    if (nav.classList.contains("open") && e.relatedTarget && !el.contains(e.relatedTarget)) setOpen(false);
+  });
   // (that click only closes the menu: it is not passed on, so it does not also act on the page, e.g. select in a viewer)
   document.addEventListener("pointerdown", (e) => {
     if (nav.classList.contains("open") && !el.contains(e.target)) { setOpen(false); e.stopPropagation(); }

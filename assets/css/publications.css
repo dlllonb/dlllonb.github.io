@@ -72,3 +72,6 @@ details p { margin: .5rem 0 0; font: italic 400 1rem/1.55 var(--font-serif); col
   .pub-links { margin-left: 0; width: 100%; }
   .talk-list li { grid-template-columns: 1fr; gap: 0; }
 }
+
+.pub .authors b, .refs b { white-space: nowrap; }
+.talk-list li { align-items: baseline; }

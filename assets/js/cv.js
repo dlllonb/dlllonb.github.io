@@ -30,6 +30,10 @@ if (root) {
         aria-label="${label}, ${Math.floor(a)} to ${b === NOW ? "now" : Math.floor(b)}"><span>${label}</span></a>`).join("")}</div></div>`; }).join("")}
     <div class="lane-now" style="left:calc(var(--name-w) + (100% - var(--name-w)) * ${pct(NOW) / 100})" aria-hidden="true"><span>now</span></div>`;
 
+  // on narrow screens the chart scrolls sideways; start at the recent end, where most of the bars are
+  const box = root.closest(".lanes");
+  if (box && box.scrollWidth > box.clientWidth) box.scrollLeft = box.scrollWidth;
+
   const light = (id, on) => document.getElementById(id)?.classList.toggle("lit", on);
   root.addEventListener("pointerover", (e) => { const b = e.target.closest(".bar"); if (b) light(b.dataset.ref, true); });
   root.addEventListener("pointerout", (e) => { const b = e.target.closest(".bar"); if (b) light(b.dataset.ref, false); });
@@ -40,6 +44,7 @@ if (root) {
     e.preventDefault();
     const el = document.getElementById(b.dataset.ref);
     el.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "center" });
+    el.tabIndex = -1; el.focus({ preventScroll: true }); history.replaceState(null, "", `#${b.dataset.ref}`);
     el.classList.add("lit", "flash"); setTimeout(() => el.classList.remove("lit", "flash"), 1800);
   });
 }

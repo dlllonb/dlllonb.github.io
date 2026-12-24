@@ -253,3 +253,10 @@ figcaption { font-size: .88rem; color: var(--text-muted); margin-top: .55rem; li
 /* ---------- Utilities ---------- */
 .muted { color: var(--text-muted); }
 .visually-hidden { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* review fixes (2026-12-24) */
+html { scroll-padding-top: calc(var(--header-h) + 1rem); }
+h1, h2, h3, .lede, .home-lede { text-wrap: balance; }
+p, li, figcaption, dd { text-wrap: pretty; }
+.home-log li { align-items: baseline; }
+@media (max-width: 600px) { .slide-caption { bottom: 3.2rem; } }

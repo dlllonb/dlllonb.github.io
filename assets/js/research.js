@@ -40,6 +40,7 @@ function leak(root) {
       g.beginPath(); g.moveTo(x - Math.cos(ang) * L, y - Math.sin(ang) * L); g.lineTo(x + Math.cos(ang) * L, y + Math.sin(ang) * L); g.stroke();
     }
     const f = Math.sin(2 * a) ** 2;
+    slider.setAttribute("aria-valuetext", `${(+slider.value).toFixed(1)} degrees`);
     out.textContent = `${(+slider.value).toFixed(1)}° off → ${f < 0.001 ? (f * 100).toPrecision(2) : (f * 100).toFixed(f < 0.1 ? 2 : 0)}% of the E-mode signal shows up as fake B-mode`;
     bar.style.width = `${Math.max(0.4, f * 100)}%`;
   }
@@ -87,6 +88,7 @@ function grating(root) {
     outs[0].textContent = `${wrap(+gridIn.value + +rollIn.value).toFixed(1)}°`;
     outs[1].textContent = `${(+rollIn.value).toFixed(1)}°`;
     outs[2].textContent = `${wrap(+gridIn.value + jitter).toFixed(3)}°`;
+    for (const i of [gridIn, rollIn]) i.setAttribute("aria-valuetext", `${(+i.value).toFixed(1)} degrees`);
   }
   for (const i of [gridIn, rollIn]) i.addEventListener("input", draw);
   // dragging on the picture turns the grid

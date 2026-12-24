@@ -5,7 +5,7 @@
   font: inherit; font-size: .9rem; color: var(--text-muted); background: none; cursor: pointer;
   border: 1px solid var(--border); border-radius: 999px; padding: .35rem .9rem; transition: color .2s, border-color .2s, background .2s;
 }
-.board-filters button span { font: 500 .75rem/1 var(--font-mono); opacity: .7; margin-left: .2rem; }
+.board-filters button span { font: 500 .75rem/1 var(--font-mono); margin-left: .2rem; }
 .board-filters button:hover { color: var(--text); border-color: var(--text-muted); }
 .board-filters button[aria-pressed="true"] { color: var(--bg); background: var(--accent-warm); border-color: var(--accent-warm); }
 
@@ -28,7 +28,9 @@
 .tile .art { position: absolute; inset: 0; }
 .tile.has-img .art img { width: 100%; height: 100%; object-fit: cover; transition: transform .8s var(--ease); }
 .tile.has-img:hover .art img { transform: scale(1.04); }
-.tile.has-img .art::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(7, 9, 15, .96) 0%, rgba(7, 9, 15, .7) 35%, rgba(7, 9, 15, 0) 70%); }
+.tile.has-img .art::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(7, 9, 15, .6), rgba(7, 9, 15, 0) 60%); }
+.tile.has-img .cap { background: linear-gradient(to top, rgba(7, 9, 15, .95) 55%, transparent); padding-top: 2.5rem; }
+.nw { white-space: nowrap; }
 .tile.no-img .art { display: grid; place-items: start end; padding: 1rem; }
 .glyph { width: 64px; height: 64px; fill: none; stroke: var(--accent-warm); stroke-width: 1.3; stroke-linecap: round; stroke-linejoin: round; opacity: .85; }
 
@@ -58,10 +60,13 @@
 .project-panel::backdrop { background: rgba(3, 5, 9, .72); backdrop-filter: blur(3px); animation: fade .35s var(--ease); }
 @keyframes pp-in { from { opacity: 0; transform: translateY(10px) scale(.985); } }
 @keyframes fade { from { opacity: 0; } }
+.pp-art, .pp-text { grid-row: 1; }
+.pp-art { grid-column: 1; }
+.pp-text { grid-column: 2; }
 .pp-art { background: #06080d; display: grid; align-content: center; gap: 2px; }
 .pp-art img { width: 100%; height: 100%; max-height: 80vh; object-fit: cover; }
 .pp-art.two img.main { height: auto; max-height: 52vh; }
-.pp-art.two img.second { height: auto; max-height: 34vh; object-fit: contain; background: #fff; }
+.pp-art.two img.second { height: auto; max-height: 34vh; object-fit: contain; background: #06080d; }
 .pp-art.glyph-only { place-items: center; min-height: 260px; }
 .glyph.big { width: 140px; height: 140px; stroke-width: 1; }
 .pp-text { padding: 2rem 2rem 1.75rem; }
@@ -69,7 +74,8 @@
 .pp-text p { max-width: 60ch; }
 .pp-links { display: flex; flex-wrap: wrap; gap: .5rem 1.25rem; margin-top: 1.25rem; }
 .pp-close {
-  position: absolute; top: .6rem; right: .6rem; width: 40px; height: 40px; border-radius: 50%;
+  position: sticky; top: .6rem; grid-column: 1 / -1; grid-row: 1; justify-self: end; align-self: start; margin: .6rem .6rem 0 0; z-index: 3;
+  width: 40px; height: 40px; border-radius: 50%;
   border: 1px solid rgba(255, 255, 255, .18); background: rgba(14, 19, 32, .85); color: var(--text); font-size: 1.4rem; line-height: 1; cursor: pointer;
 }
 .pp-close:hover { background: var(--surface-2); }
@@ -77,6 +83,7 @@
   .project-panel { grid-template-columns: 1fr; }
   .pp-art img { max-height: 46vh; }
   .pp-art.two img.second { display: none; }
-  .pp-text { padding: 1.5rem 1.25rem 1.5rem; }
+  .pp-text { padding: 1.5rem 1.25rem 1.5rem; grid-row: 2; grid-column: 1; }
+  .pp-close { grid-row: 1 / span 2; }
 }
 @media (prefers-reduced-motion: reduce) { .project-panel[open], .project-panel::backdrop { animation: none; } }

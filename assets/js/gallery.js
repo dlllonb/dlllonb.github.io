@@ -212,9 +212,10 @@ async function figures() {
   }
 }
 
-document.querySelectorAll("[data-gallery]").forEach(gallery);
-document.querySelectorAll("[data-collection]").forEach(collection);
-figures();
+const failed = (el) => () => el.insertAdjacentHTML("beforeend", '<p class="muted">The pictures didn\'t load. Try reloading the page.</p>');
+document.querySelectorAll("[data-gallery]").forEach((el) => gallery(el).catch(failed(el)));
+document.querySelectorAll("[data-collection]").forEach((el) => collection(el).catch(failed(el)));
+figures().catch(() => {});
 
 /* section nav: on small screens the row scrolls sideways; keep the current page in view and fade the cut-off edge */
 function subnav() {

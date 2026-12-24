@@ -256,7 +256,8 @@ html.lb-lock, html.lb-lock body { overflow: hidden; }
   .lb-body { display: block; max-height: 0; overflow: hidden; transition: max-height .5s var(--ease); }
   .lb.info-open .lb-body { max-height: 60vh; }
   .lb-text { margin-top: .8rem; font-size: .94rem; }
-  .lb-nav { display: none; }
+  .lb-next { right: max(14px, env(safe-area-inset-right)); }
+  .lb.chrome-hidden .lb-nav { opacity: 0; pointer-events: none; }
   .lb-info-btn, .lb-zoom { display: none; }
   .lb.chrome-hidden .lb-bar, .lb.chrome-hidden .lb-info { opacity: 0; pointer-events: none; }
   .lb-info { transition: opacity .45s var(--ease); }
@@ -310,7 +311,7 @@ figcaption { color: var(--text-muted); font-size: .88rem; line-height: 1.5; marg
 figure:hover .fig-zoom, .fig-zoom:focus-visible { opacity: 1; }
 @media (hover: none) { .fig-zoom { opacity: .85; } }
 
-.split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(1.5rem, 4vw, 3.5rem); align-items: center; margin: 1.5rem 0; }
+.split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(1.5rem, 4vw, 3.5rem); align-items: start; margin: 1.5rem 0; }
 .split.wide-fig { grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); }
 .split.rev > figure { order: 2; }
 .split:has(> .kit) { align-items: start; }
@@ -404,3 +405,8 @@ figure:hover .fig-zoom, .fig-zoom:focus-visible { opacity: 1; }
 .numbers th, .numbers td { text-align: left; padding: .45rem 1.2rem .45rem 0; border-bottom: 1px solid var(--border); }
 .numbers th { color: var(--text-muted); font-weight: 500; font-size: .85rem; }
 .table-scroll { overflow-x: auto; }
+
+/* review fixes (2026-12-24) */
+.sgrid .tile .cap { gap: 0; }
+.jgrid .tile-link { flex-grow: 9999999; }
+@media (max-width: 560px) { .jgrid .tile-link { flex: 1 1 100%; aspect-ratio: auto; height: 96px; } }

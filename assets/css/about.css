@@ -27,7 +27,7 @@
 .chapter h2 { margin: 0 0 .8rem; font-size: clamp(1.6rem, 3vw, 2.1rem); }
 .chapter-text p { max-width: 60ch; }
 .chapter figure img { width: 100%; height: auto; }
-.chapter:first-child figure { max-width: 420px; justify-self: center; }
+.chapter:first-child figure { max-width: 420px; justify-self: start; }
 @media (max-width: 800px) {
   .chapter { grid-template-columns: 1fr; }
   .chapter.flip > figure { order: 0; }
@@ -73,12 +73,15 @@
 .shelves.picked .spine { opacity: .28; }
 .shelves.picked .spine.same { opacity: 1; translate: 0 -8px; filter: brightness(1.15); }
 .shelves.picked .spine.on { filter: brightness(1.35); }
-.readout { min-height: 3.2em; margin: 1.25rem 0 .25rem; font: 400 1.1rem/1.45 var(--font-serif); color: var(--text); }
+.readout { position: sticky; bottom: 0; z-index: 2; min-height: 3.2em; margin: .5rem 0 .25rem; padding: 1.2rem 0 .6rem; background: linear-gradient(transparent, var(--bg) 40%); font: 400 1.1rem/1.45 var(--font-serif); color: var(--text); }
 .readout .by { color: var(--text-muted); }
 .readout .tag { font: 500 .72rem/1 var(--font-mono); letter-spacing: .06em; text-transform: uppercase; color: var(--accent-warm); margin-left: .5rem; }
 .next { font-size: .92rem; }
 @media (max-width: 600px) {
   .books { --row: 132px; }
+  .spine { height: calc(var(--h) * .82); }
   .spine { font-size: .6rem; }
 }
 @media (prefers-reduced-motion: reduce) { .spine { transition: none; } }
+
+@media (pointer: coarse) { .spine { width: max(24px, var(--w)); } }

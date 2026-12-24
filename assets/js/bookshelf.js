@@ -17,13 +17,14 @@ async function init(root) {
   // one continuous bookcase in reading order; a bookend marks the start of each school year
   const lis = data.shelves.map((s) => {
     const n = s.books.length;
-    const end = `<li class="bookend" aria-hidden="true"><span>${esc(s.years)}</span></li>`;
-    return end + s.books.map((b) => {
+    // the bookend shares an <li> with the year's first book, so a year label never ends a row by itself
+    const end = `<span aria-hidden="true">${esc(s.years)}</span>`;
+    return s.books.map((b, i) => {
       const k = all.push(b) - 1, h = hash(b.t);
       const w = Math.round(Math.min(36, Math.max(18, 14 + b.t.length * 0.55 + (h % 7))));
       const ht = 104 + (h % 46);
       const c = COLORS[hash(b.a) % COLORS.length];
-      return `<li><button class="spine" type="button" tabindex="-1" data-k="${k}" style="--w:${w}px;--h:${ht}px;--c:${c}" aria-label="${esc(b.t)} by ${esc(b.a)}, ${esc(s.label.toLowerCase())}${b.reread ? ", reread" : ""}">${esc(b.t)}</button></li>`;
+      return `<li${i === 0 ? ' class="bookend"' : ""}>${i === 0 ? end : ""}<button class="spine" type="button" tabindex="-1" aria-pressed="false" data-k="${k}" style="--w:${w}px;--h:${ht}px;--c:${c}" aria-label="${esc(b.t)} by ${esc(b.a)}, ${esc(s.label.toLowerCase())}${b.reread ? ", reread" : ""}">${esc(b.t)}</button></li>`;
     }).join("");
   }).join("");
   const years = data.shelves.map((s) => `${s.years}: ${s.books.length}`).join(", ");

@@ -18,6 +18,9 @@ const GLYPH = {
   cube: '<path d="M22 5l15 8v18l-15 8-15-8V13z"/><path d="M7 13l15 8 15-8M22 21v18"/><path d="M14 17v6M30 17v6" opacity=".5"/>',
 };
 
+// year and tags; each kept whole so a wrapped line never starts or ends on a stray dot
+const meta = (p) => [p.year, ...p.tags.map((t) => TAG_LABEL[t])].filter(Boolean).map((t) => `<span class="nw">${esc(t)}</span>`).join(" · ");
+
 async function init(root) {
   const [pd, im] = await Promise.all([root.dataset.projects, root.dataset.images].map((u) => fetch(u).then((r) => r.json())));
   const imgs = Object.fromEntries(im.images.map((i) => [i.id, i]));
@@ -43,7 +46,7 @@ async function init(root) {
 
   root.innerHTML = items.map((p) => {
     const kind = p.img || p.imgsrc ? "has-img" : "no-img";
-    const inner = `<span class="art">${tileArt(p)}</span><span class="cap"><span class="meta">${[p.year, ...p.tags.map((t) => TAG_LABEL[t])].filter(Boolean).map(esc).join(" · ")}</span><b>${esc(p.title)}</b><span class="blurb">${esc(p.blurb)}</span></span>`;
+    const inner = `<span class="art">${tileArt(p)}</span><span class="cap"><span class="meta">${meta(p)}</span><b>${esc(p.title)}</b><span class="blurb">${esc(p.blurb)}</span></span>`;
     return p.href
       ? `<a class="tile ${kind} ${p.size || ""}" href="${p.href}" data-id="${p.id}">${inner}<span class="go" aria-hidden="true">→</span></a>`
       : `<button class="tile ${kind} ${p.size || ""}" type="button" data-id="${p.id}" aria-haspopup="dialog">${inner}</button>`;
@@ -59,16 +62,30 @@ async function init(root) {
     const art = p.img ? pic(p.img, "(max-width: 760px) 100vw, 720px", "main") : `<svg class="glyph big" viewBox="0 0 44 44" aria-hidden="true">${GLYPH[p.glyph] || GLYPH.star}</svg>`;
     const art2 = p.img2 ? pic(p.img2, "(max-width: 760px) 100vw, 360px", "second") : "";
     const links = (p.links || []).map(([t, h]) => `<a href="${h}"${h.startsWith("http") ? ' rel="noopener"' : ""}>${esc(t)} →</a>`).join("");
-    dlg.innerHTML = `<div class="pp-art${p.img ? "" : " glyph-only"}${art2 ? " two" : ""}">${art}${art2}</div>
-      <div class="pp-text"><p class="kicker">${[p.year, ...p.tags.map((t) => TAG_LABEL[t])].filter(Boolean).map(esc).join(" · ")}</p>
-      <h2 id="pp-title">${esc(p.title)}</h2>${p.text}${links ? `<p class="pp-links">${links}</p>` : ""}</div>
-      <button class="pp-close" type="button" aria-label="Close">×</button>`;
+    dlg.innerHTML = `<button class="pp-close" type="button" aria-label="Close">×</button><div class="pp-art${p.img ? "" : " glyph-only"}${art2 ? " two" : ""}">${art}${art2}</div>
+      <div class="pp-text"><p class="kicker">${meta(p)}</p>
+      <h2 id="pp-title">${esc(p.title)}</h2>${p.text}${links ? `<p class="pp-links">${links}</p>` : ""}</div>`;
+    dlg.querySelectorAll("img").forEach((i) => { i.loading = "eager"; });
     dlg.showModal();
     dlg.querySelector(".pp-close").focus({ focusVisible: false });
-    history.replaceState(null, "", `#${p.id}`);
+    // a history entry per panel, so Back closes it (like the gallery viewer)
+    if (location.hash !== `#${p.id}`) history.pushState({ panel: p.id }, "", `#${p.id}`);
   };
   const close = () => dlg.close();
-  dlg.addEventListener("close", () => { history.replaceState(null, "", location.pathname); opener?.focus({ preventScroll: true }); });
+  dlg.addEventListener("close", () => {
+    if (history.state?.panel) history.back(); else history.replaceState(null, "", location.pathname + location.search);
+    if (!opener) return;
+    const r = opener.getBoundingClientRect();
+    if (r.bottom < 0 || r.top > innerHeight) opener.scrollIntoView({ block: "nearest" });
+    opener.focus({ preventScroll: true });
+  });
+  const fromHash = () => {
+    const id = decodeURIComponent(location.hash.slice(1)), p = items.find((x) => x.id === id && !x.href);
+    if (p && !dlg.open) open(p, root.querySelector(`[data-id="${id}"]`));
+    else if (!p && dlg.open) dlg.close();
+  };
+  addEventListener("popstate", fromHash);
+  addEventListener("hashchange", fromHash);
   dlg.addEventListener("click", (e) => { if (e.target === dlg || e.target.closest(".pp-close")) close(); });
 
   root.addEventListener("click", (e) => {
@@ -85,9 +102,7 @@ async function init(root) {
     });
   });
 
-  const id = decodeURIComponent(location.hash.slice(1));
-  const hit = items.find((p) => p.id === id && !p.href);
-  if (hit) open(hit, root.querySelector(`[data-id="${id}"]`));
+  fromHash();
 }
 
 document.querySelectorAll("[data-projects]").forEach((el) => init(el).catch(() => (el.innerHTML = '<p class="muted">The projects didn\'t load.</p>')));

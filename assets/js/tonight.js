@@ -75,8 +75,12 @@ function render(el) {
     : ph.illum < 0.25 ? "A good night for galaxies, if it's clear. It probably isn't."
     : "A decent night, if it's clear. It probably isn't.";
 
-  el.querySelector(".moon").innerHTML = moonSvg(ph);
-  el.querySelector(".sky-text").innerHTML = `<p>${now} ${when}</p><p>${moon}</p><p class="verdict">${verdict}</p>`;
+  // only touch the DOM when something changed, so the live region isn't re-announced every refresh
+  const svg = moonSvg(ph), txt = `<p>${now} ${when}</p><p>${moon}</p><p class="verdict">${verdict}</p>`;
+  if (el.dataset.last === txt) return;
+  el.dataset.last = txt;
+  el.querySelector(".moon").innerHTML = svg;
+  el.querySelector(".sky-text").innerHTML = txt;
   el.querySelector(".asof").textContent = `As of ${clock(t)} Eastern. Computed in your browser, good to a degree or so.`;
 }
 

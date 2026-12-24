@@ -55,7 +55,7 @@
           <div class="demo-controls">
             <label for="leak-a">Angle error</label>
             <input id="leak-a" type="range" min="0" max="45" step="0.1" value="0">
-            <output for="leak-a" aria-live="polite"></output>
+            <output for="leak-a"></output>
             <div class="leak-bar" aria-hidden="true"><i></i></div>
           </div>
           <figcaption>An E-mode pattern: the little lines point along the polarization, running around some spots and straight out of others. Drag the slider to pretend your telescope is rotated a bit, and watch them start to swirl. At 45° it's all swirl, which is pure B-mode. Real errors are much smaller than this, but so is the real B-mode signal, which is why the target is 0.1°.</figcaption>
@@ -81,7 +81,7 @@
           <div class="demo-controls two">
             <div><label for="gr-grid">Turn the grid</label><input id="gr-grid" type="range" min="0" max="180" step="0.1" value="28"></div>
             <div><label for="gr-roll">Tilt the camera</label><input id="gr-roll" type="range" min="-30" max="30" step="0.1" value="0"></div>
-            <dl class="readout" aria-live="polite">
+            <dl class="readout">
               <div><dt>Rainbows in the image</dt><dd><output></output></dd></div>
               <div><dt>Camera rotation, from the stars</dt><dd><output></output></dd></div>
               <div><dt>Grid angle on the sky</dt><dd><output></output></dd></div>
