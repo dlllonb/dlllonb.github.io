@@ -2,10 +2,11 @@
   "base": "/assets/img/pages/",
   "images": [
     {
-      "id": "headshot",
+      "id": "portrait-lab",
       "widths": [
         480,
-        694
+        960,
+        1600
       ],
       "aspect": 0.8643
     },

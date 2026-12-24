@@ -11,8 +11,8 @@
   "quality": 80,
   "images": [
     {
-      "id": "headshot",
-      "src": "@originals/pages/headshot.jpg"
+      "id": "portrait-lab",
+      "src": "@originals/pages/portrait-lab.jpg"
     },
     {
       "id": "refractor-2020",

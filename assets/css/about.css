@@ -73,7 +73,8 @@
 .shelves.picked .spine { opacity: .28; }
 .shelves.picked .spine.same { opacity: 1; translate: 0 -8px; filter: brightness(1.15); }
 .shelves.picked .spine.on { filter: brightness(1.35); }
-.readout { position: sticky; bottom: 0; z-index: 2; min-height: 3.2em; margin: .5rem 0 .25rem; padding: 1.2rem 0 .6rem; background: linear-gradient(transparent, var(--bg) 40%); font: 400 1.1rem/1.45 var(--font-serif); color: var(--text); }
+.readout:empty { background: none; }
+.readout { pointer-events: none; position: sticky; bottom: 0; z-index: 2; min-height: 3.2em; margin: .5rem 0 .25rem; padding: 1.2rem 0 .6rem; background: linear-gradient(transparent, var(--bg) 40%); font: 400 1.1rem/1.45 var(--font-serif); color: var(--text); }
 .readout .by { color: var(--text-muted); }
 .readout .tag { font: 500 .72rem/1 var(--font-mono); letter-spacing: .06em; text-transform: uppercase; color: var(--accent-warm); margin-left: .5rem; }
 .next { font-size: .92rem; }
