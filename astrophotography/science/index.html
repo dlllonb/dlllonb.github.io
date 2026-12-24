@@ -72,7 +72,7 @@
             <figcaption>One night on SW Andromedae (blue). It fades steadily while the five comparison stars stay flat, which is how you know the change is the star and not the sky.</figcaption>
           </figure>
           <div>
-            <p>The goal here was to measure how a variable star's brightness changes over a night using only my own images and code, and eventually to get precise enough to catch an exoplanet passing in front of its star.</p>
+            <p>The goal here was to measure how a variable star's brightness changes over a night using only backyard images and homemade code, and eventually to get precise enough to catch an exoplanet passing in front of its star.</p>
             <p>The raw data was a few hundred 60-second frames of one patch of sky, all from a single night. After aligning and cropping them in PixInsight, I wrote Python code to find the stars in every frame, measure how much light each one gives off above the sky background, and follow those numbers through the night.</p>
           </div>
         </div>
@@ -94,7 +94,7 @@
             <figcaption><b>SZ Lyncis</b>, a delta Scuti star that pulses about every 2.9 hours, so three full cycles fit into one night.</figcaption>
           </figure>
         </div>
-        <p>Both curves match the published ones pretty well, but there's room for improvement. The first peak of SZ Lyncis looks brighter than the other two, and that is almost certainly the atmosphere or the calibration, not the star. I also took the data without a filter, so the magnitudes don't line up exactly with any standard system. From the scatter, the method is good to about 0.1 magnitudes. Most exoplanets dim their star by 1% or less (about 0.01 magnitudes), so that's not quite enough yet, but it isn't out of the question with better data. (A few years later I did end up working on exoplanets for real, with TESS data, which is a lot easier than building the telescope yourself.)</p>
+        <p>Both curves match the published ones pretty well, but there's room for improvement. The first peak of SZ Lyncis looks brighter than the other two, and that is almost certainly the atmosphere or the calibration, not the star. The data were also taken without a filter, so the magnitudes don't line up exactly with any standard system. From the scatter, the method is good to about 0.1 magnitudes. Most exoplanets dim their star by 1% or less (about 0.01 magnitudes), so that's not quite enough yet, but it isn't out of the question with better data.</p>
       </section>
 
       <!-- ===== Spectroscopy ===== -->
@@ -137,7 +137,7 @@
         <div class="split">
           <div>
             <p>Its spectrum gives it away. Hydrogen-gamma, a line that should be at 434&nbsp;nm, shows up at 501.7&nbsp;nm, stretched toward the red by the expansion of the universe. Every wavelength is 15.6% longer than it should be, which is what a redshift (z) of 0.156 means. That's within about 1% of the published value of 0.158.</p>
-            <p>From the redshift, 3C 273 is moving away from us at about 46,700&nbsp;km/s, or 16% of the speed of light, and Hubble's law puts it around 690 megaparsecs away (a megaparsec is about 3.3 million light-years). The light I recorded has been on its way for about two billion years, since a time when the only life on Earth was single-celled. (The quasar is farther than two billion light-years away now, because the universe kept expanding while the light was traveling.)</p>
+            <p>From the redshift, 3C 273 is moving away from us at about 46,700&nbsp;km/s, or 16% of the speed of light, and Hubble's law puts it around 690 megaparsecs away (a megaparsec is about 3.3 million light-years). The light I recorded has been on its way for about two billion years, since a time when life on Earth was still mostly single-celled. (The quasar is farther than two billion light-years away now, because the universe kept expanding while the light was traveling.)</p>
           </div>
           <figure data-fig="q-compare" class="plain" data-alt="The spectrum of 3C 273 compared with the star Alphecca" data-w="640">
             <figcaption>3C 273 (blue) against the ordinary star Alphecca (red). The quasar's bumps don't match anything a star does.</figcaption>

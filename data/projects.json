@@ -75,7 +75,7 @@
       ],
       "glyph": "satellite",
       "blurb": "Pointing a telescope at a tiny satellite to catch its laser.",
-      "text": "<p>PULSE-A is a CubeSat designed and built by UChicago students, which talks to the ground with a laser instead of radio. The ground station is an 11-inch telescope that has to track the satellite across the sky closely enough to catch the signal; the role here was lead telescope operator.</p>"
+      "text": "<p>PULSE-A is a CubeSat designed and built by UChicago students, designed to talk to the ground with a laser instead of radio. The ground station is an 11-inch telescope that has to track the satellite across the sky closely enough to catch the signal; the role here was lead telescope operator.</p>"
     },
     {
       "id": "contours",
@@ -196,7 +196,7 @@
       "size": "wide",
       "img": "rise-site",
       "blurb": "The first version of a climate-tech startup's website.",
-      "text": "<p>A summer 2024 web development internship at Rise Reforming, a startup turning plastic waste into low-carbon chemicals like dimethyl ether: building the first version of their website from scratch, and learning HTML, CSS and JavaScript along the way. The company has long since outgrown that first site.</p>"
+      "text": "<p>A summer 2024 web development internship at Rise Reforming, a startup turning plastic waste into low-carbon chemicals like dimethyl ether: building the first version of their website from scratch, and learning HTML, CSS and JavaScript along the way.</p>"
     },
     {
       "id": "color-wheel",
