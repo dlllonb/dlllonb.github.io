@@ -152,10 +152,12 @@ const FILES = {bg: "stars_removed", stars: "with_stars"};
 function load(im, stem, cb) { im.onload = () => (im.decode ? im.decode().catch(() => {}) : Promise.resolve()).then(cb); im.onerror = () => { if (im.src.endsWith(".webp")) im.src = base + stem + ".jpg"; }; im.src = base + stem + ".webp"; }
 const ok = im => im.complete && im.naturalWidth > 0;
 const pic = m => ok(img[m]) ? img[m] : ok(sm[m]) ? sm[m] : null;
-for (const m of ["bg", "stars"]) load(sm[m], FILES[m] + "_small", draw);
 let nfull = 0; const ld = $(".loading");
 function loadFull(m) { load(img[m], FILES[m], () => { if (++nfull == 2 && ld) ld.remove(); draw(); maybeIntro(); }); }
 if (playIntro) { loadFull("stars"); loadFull("bg"); } else { loadFull("bg"); setTimeout(() => loadFull("stars"), 400); }
+// the page preloads the full images while the catalogue downloads, so they are usually ready by now: a small preview
+// is only fetched if its full image still hasn't arrived shortly after this point
+for (const m of ["bg", "stars"]) setTimeout(() => { if (!ok(img[m])) load(sm[m], FILES[m] + "_small", draw); }, 150);
 
 // ---------- view (the image area is the root minus the side panel on wide screens)
 const aw = () => vw - (wide ? pw : 0);
