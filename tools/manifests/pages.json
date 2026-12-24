@@ -97,6 +97,10 @@
     {
       "id": "colorwheel-moon",
       "src": "@originals/pages/colorwheel-moon.jpg"
+    },
+    {
+      "id": "rise-site",
+      "src": "@originals/pages/rise-site.png"
     }
   ]
 }

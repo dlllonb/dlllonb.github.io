@@ -4,12 +4,12 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Projects · Dillon Bass</title>
-  <meta name="description" content="Projects by Dillon Bass: software, hardware, and instruments.">
+  <meta name="description" content="Things Dillon Bass has built: telescope electronics, a heliostat lens, class projects, code, websites, and a very slow Minecraft world.">
   <link rel="canonical" href="https://dlllonb.github.io/projects/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Dillon Bass">
   <meta property="og:title" content="Projects · Dillon Bass">
-  <meta property="og:description" content="Projects by Dillon Bass: software, hardware, and instruments.">
+  <meta property="og:description" content="Things Dillon Bass has built: telescope electronics, a heliostat lens, class projects, code, websites, and a very slow Minecraft world.">
   <meta property="og:url" content="https://dlllonb.github.io/projects/">
   <meta property="og:image" content="https://dlllonb.github.io/assets/img/social/site.jpg">
   <meta property="og:image:width" content="1200">
@@ -20,36 +20,24 @@
   <link rel="icon" href="/assets/img/icon-192.png" type="image/png" sizes="192x192">
   <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
   <link rel="stylesheet" href="/assets/css/site.css">
+  <link rel="stylesheet" href="/assets/css/projects.css">
   <script type="module" src="/assets/js/site.js"></script>
+  <script type="module" src="/assets/js/projects.js"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header"></header>
 
   <main id="main">
-    <div class="page-banner" style="--banner: url('/assets/img/banners/trifid-1600.webp')">
-      <div class="inner">
-        <h1>Projects</h1>
-        <p>Things I've built, coded, and tinkered with.</p>
-      </div>
+    <div class="page-intro">
+      <p class="kicker">Projects</p>
+      <h1>The workbench</h1>
+      <p class="lede">Things I've built, coded, soldered, or 3D-printed, some for research and some for classes. A few are just for fun. Pick one to read more.</p>
     </div>
-
     <div class="content">
-      <section>
-        <h2>Featured</h2>
-        <a class="card feature" href="/astrophotography/andromeda/">
-          <img src="/assets/img/andromeda26/stars_removed_small.webp" alt="The Andromeda Galaxy with the foreground stars removed" width="1135" height="831">
-          <div>
-            <p class="eyebrow">Astrophotography + data · 2026</p>
-            <h3>Andromeda, without the Milky Way</h3>
-            <p>A deep image of the Andromeda Galaxy with every foreground star from our own galaxy found and removed, and about 30,000 objects classified against Gaia, Pan-STARRS and published catalogues. The result is an interactive, zoomable page where each star cluster, background galaxy and quasar has its own card.</p>
-            <p class="cta">Explore the image →</p>
-          </div>
-        </a>
-      </section>
-      <section>
-        <p class="soon">More projects coming soon.</p>
-      </section>
+      <div class="board" data-projects="/data/projects.json" data-images="/data/pages.json">
+        <p class="muted">The projects need JavaScript to load.</p>
+      </div>
     </div>
   </main>
 
