@@ -10,7 +10,7 @@
       "year": 2025,
       "con": "Cassiopeia",
       "dist": "7,500 light-years",
-      "text": "A huge cloud of glowing hydrogen that really does look like a heart, if you squint a little. The young cluster in the middle, Melotte 15, is what powers it: its hottest stars carve out the hollow center and make the gas around it glow. The 2025 version is in the Hubble palette, with sulfur, hydrogen and oxygen mapped to red, green and blue. In the 2021 one the hydrogen stays red, the color it actually glows.",
+      "text": "A huge cloud of glowing hydrogen that does actually look like a heart, if you squint a little. The thing powering it is Melotte 15, the young cluster in the middle, whose hottest stars carve out the hollow center and light up the gas around it. The 2025 version is in the Hubble palette (sulfur, hydrogen and oxygen mapped to red, green and blue). In the 2021 one the hydrogen stays red, which is the color it really glows.",
       "widths": [
         480,
         640,
@@ -44,7 +44,7 @@
       "year": 2026,
       "con": "Andromeda",
       "dist": "2.5 million light-years",
-      "text": "Our nearest big neighbor, a spiral galaxy a bit larger than the Milky Way. It is about six full Moons across in the sky, so it fits a small telescope perfectly. This 2026 version also has an <a href=\"/astrophotography/andromeda/\">interactive page</a> where you can click on its star clusters, the background galaxies behind it, and the foreground stars I removed.",
+      "text": "Our nearest big neighbor, a spiral galaxy a bit larger than the Milky Way. In the sky it's about six full Moons across, so it fits a small telescope pretty much perfectly. The 2026 version also has its own <a href=\"/astrophotography/andromeda/\">interactive page</a>, where you can click on its star clusters, the background galaxies behind it, and the foreground stars I removed.",
       "widths": [
         480,
         640,
@@ -78,7 +78,7 @@
       "year": 2021,
       "con": "Orion",
       "dist": "1,400 light-years",
-      "text": "The Horsehead is a cloud of dark dust standing in front of a sheet of glowing hydrogen. The bright star is Alnitak, the easternmost star in Orion's belt, and the Flame Nebula next to it is lit up by the stars hiding behind its dust lanes.",
+      "text": "The Horsehead is just a cloud of dark dust, and the only reason it shows up at all is that it's standing in front of a sheet of glowing hydrogen. The bright star is Alnitak, the easternmost star in Orion's belt. The Flame Nebula next to it is lit up by stars hiding behind its own dust lanes.",
       "widths": [
         480,
         640,
@@ -111,7 +111,7 @@
       "year": 2021,
       "con": "Orion",
       "dist": "1,350 light-years",
-      "text": "The closest large star-forming region to us, and visible without a telescope as the fuzzy middle star of Orion's sword. The core is hundreds of times brighter than the faint dust around it, which makes this one much harder to process than it looks. The hydrogen-alpha version is a wider view that also takes in the Running Man Nebula.",
+      "text": "The closest large star-forming region to us, and you can see it without a telescope as the fuzzy middle \"star\" of Orion's sword. The core is hundreds of times brighter than the faint dust around it, which makes this one a lot harder to process than it looks. The hydrogen-alpha version is a wider view that also takes in the Running Man Nebula.",
       "widths": [
         480,
         640,
@@ -144,7 +144,7 @@
       "year": 2021,
       "con": "Canes Venatici",
       "dist": "30 million light-years",
-      "text": "A spiral galaxy seen face-on, caught in the middle of an encounter with its smaller companion, NGC 5195. The bridge of stars between them is the companion pulling on one of the Whirlpool's arms.",
+      "text": "A face-on spiral galaxy, caught in the middle of a run-in with its smaller companion, NGC 5195. The bridge of stars between the two is the companion pulling on one of the Whirlpool's arms.",
       "widths": [
         480,
         640,
@@ -177,7 +177,7 @@
       "year": 2021,
       "con": "Monoceros",
       "dist": "5,200 light-years",
-      "text": "A ring of hydrogen around the young star cluster NGC 2244, whose radiation and winds have blown the middle clear. Taking the stars out makes the dark globules of dust in the ring a lot easier to see.",
+      "text": "A ring of hydrogen around the young star cluster NGC 2244, whose radiation and winds have blown the middle clear. With the stars taken out, the dark globules of dust in the ring are a lot easier to see.",
       "widths": [
         480,
         640,
@@ -209,7 +209,7 @@
       "year": 2023,
       "con": "Cassiopeia",
       "dist": "7,500 light-years",
-      "text": "The Heart Nebula's neighbor in Cassiopeia (the names were picked as a pair). In the Hubble palette, hydrogen is mapped to green, which is why it looks so different from the usual red.",
+      "text": "The Heart Nebula's neighbor in Cassiopeia (yes, the names were picked as a pair). This one is in the Hubble palette, where hydrogen gets mapped to green, which is why it looks so different from the usual red.",
       "widths": [
         480,
         640,
@@ -228,7 +228,7 @@
       "year": 2022,
       "con": "Sagittarius",
       "dist": "4,100 light-years",
-      "text": "One of the brightest nebulae of the summer, in the direction of the center of the Milky Way. From Virginia it never gets more than about 28° above the horizon, so imaging it is always a race against the trees and the haze.",
+      "text": "One of the brightest nebulae of the summer, off in the direction of the center of the Milky Way. From Virginia it never gets more than about 28° above the horizon, so every night on it is a race against the trees and the haze.",
       "widths": [
         480,
         640,
@@ -261,7 +261,7 @@
       "year": 2021,
       "con": "Cygnus",
       "dist": "2,600 light-years",
-      "text": "Named for their shapes: in a wide view the North America Nebula really does look like the continent. This frame is centered on the dark cloud between the two, with the bright 'Cygnus Wall' along the top and the Pelican's head at the bottom. Both are part of the same cloud, split up by that band of dust in front.",
+      "text": "Named for their shapes, and in a wide view the North America Nebula really does look like the continent. This frame is centered on the dark cloud between the two, with the bright 'Cygnus Wall' along the top and the Pelican's head at the bottom. They're actually one cloud, just split up by that band of dust in front.",
       "widths": [
         480,
         640,
@@ -290,7 +290,7 @@
       "cat": "moon",
       "title": "The Moon",
       "con": "",
-      "text": "A 20-panel mosaic of the full Moon, taken through a 6-inch Schmidt-Cassegrain telescope. The Moon is too big for that telescope's field of view, so the panels were shot one at a time and stitched together afterwards.",
+      "text": "A 20-panel mosaic of the full Moon, taken through a 6-inch Schmidt-Cassegrain telescope. The Moon is too big to fit in that telescope's field of view, so I shot the panels one at a time and stitched them together afterwards.",
       "widths": [
         480,
         640,
@@ -308,7 +308,7 @@
       "year": 2022,
       "con": "Sagittarius",
       "dist": "5,200 light-years",
-      "text": "The Trifid is split into three lobes by dark lanes of dust, and it has all three kinds of nebula in one place: red emission from hydrogen, blue light reflected off dust, and dark dust blocking the light behind it. The open cluster M21 sits off to the side.",
+      "text": "The Trifid is split into three lobes by dark lanes of dust, and it manages to have all three kinds of nebula in one place. There's red emission from hydrogen, blue light reflected off dust, and dark dust blocking the light behind it. The open cluster M21 sits off to the side.",
       "widths": [
         480,
         640,
@@ -326,7 +326,7 @@
       "year": 2021,
       "con": "Taurus",
       "dist": "440 light-years",
-      "text": "The Seven Sisters, probably the best-known star cluster in the sky. The haze around the stars is a cloud of dust that the cluster happens to be passing through, reflecting their light. This is 30 minutes of luminance only, so the haze isn't its usual blue, but it is all there.",
+      "text": "The Seven Sisters, probably the best-known star cluster in the sky. The haze around the stars is a cloud of dust the cluster happens to be passing through, reflecting their light. This is only 30 minutes of luminance, so the haze isn't its usual blue, but it is all there.",
       "widths": [
         480,
         640,
@@ -344,7 +344,7 @@
       "year": 2023,
       "con": "Auriga",
       "dist": "12,000 light-years",
-      "text": "The 'tadpoles' are the two dark knots with tails near the center, each about 10 light-years long. Their tails point away from the young cluster NGC 1893, whose radiation and winds are pushing them back.",
+      "text": "The 'tadpoles' are the two dark knots with tails near the center, each about 10 light-years long (so, fairly large tadpoles). Their tails point away from the young cluster NGC 1893, whose radiation and winds are pushing them back.",
       "widths": [
         480,
         640,
@@ -361,7 +361,7 @@
       "year": 2022,
       "con": "Triangulum",
       "dist": "2.7 million light-years",
-      "text": "The third-largest galaxy in our Local Group, after Andromeda and the Milky Way. The pink knots in its arms are star-forming regions like the Orion Nebula, only many times larger.",
+      "text": "The third-largest galaxy in our Local Group, after Andromeda and the Milky Way. The pink knots in its arms are star-forming regions like the Orion Nebula, just many times bigger.",
       "widths": [
         480,
         640,
@@ -376,7 +376,7 @@
       "cat": "sun",
       "title": "Mars",
       "year": 2020,
-      "text": "About three hours of rotation near the October 2020 opposition, when Mars was unusually close to us. The dark feature is Syrtis Major, and the bright patch to the south is the Hellas Basin, one of the largest impact craters in the solar system.",
+      "text": "About three hours of Mars rotating, near the October 2020 opposition when it was unusually close to us. The dark feature is Syrtis Major, and the bright patch to the south is the Hellas Basin, one of the largest impact craters in the solar system.",
       "widths": [
         448
       ],
@@ -392,7 +392,7 @@
       "year": 2021,
       "con": "Serpens",
       "dist": "5,700 light-years",
-      "text": "Home of the Pillars of Creation, the columns of gas and dust that Hubble made famous in 1995. They are the small dark fingers near the center. The other views zoom in on them and put them next to Hubble's version (theirs is a bit sharper).",
+      "text": "Home of the Pillars of Creation, the columns of gas and dust that Hubble made famous in 1995. They're the small dark fingers near the center. The other views zoom in on them and put them next to Hubble's version (theirs is a bit sharper).",
       "widths": [
         480,
         640,
@@ -435,7 +435,7 @@
       "year": 2021,
       "con": "Cygnus",
       "dist": "1,800–5,000 light-years",
-      "text": "A mosaic across the clouds of hydrogen around Sadr, the star in the middle of the Northern Cross. The small bubble at the edge is the Crescent Nebula. The whole area is part of the Milky Way's disk, which is why it is so packed with stars and gas.",
+      "text": "A mosaic across the clouds of hydrogen around Sadr, the star in the middle of the Northern Cross. The small bubble at the edge is the Crescent Nebula. This whole area is in the disk of the Milky Way, which is why it's so packed with stars and gas.",
       "widths": [
         480,
         640,
@@ -467,7 +467,7 @@
       "year": 2021,
       "con": "Virgo",
       "dist": "55 million light-years",
-      "text": "A curved line of galaxies through the heart of the Virgo Cluster. The two big round ones are the elliptical galaxies M84 and M86, and there are dozens of smaller ones if you look closely. Some of them have their own close-ups in the <a href=\"/astrophotography/galaxies/\">galaxy collection</a>.",
+      "text": "A curved line of galaxies running through the heart of the Virgo Cluster. The two big round ones are the elliptical galaxies M84 and M86, and if you look closely there are dozens of smaller ones. Some of them get their own close-ups in the <a href=\"/astrophotography/galaxies/\">galaxy collection</a>.",
       "widths": [
         480,
         640,
@@ -484,7 +484,7 @@
       "catalog": "M8 · M20",
       "year": 2021,
       "con": "Sagittarius",
-      "text": "A wider view of the same part of the sky as the Lagoon and Trifid images: the Lagoon is the big pink cloud, the Trifid is the smaller one, and everything around them is the dense star fields toward the center of our galaxy.",
+      "text": "A wider view of the same patch of sky as the Lagoon and Trifid images. The Lagoon is the big pink cloud, the Trifid is the smaller one, and pretty much everything else is the dense star fields toward the center of our galaxy.",
       "widths": [
         480,
         640,
@@ -499,7 +499,7 @@
       "cat": "sun",
       "title": "Jupiter",
       "year": 2020,
-      "text": "Two hours of Jupiter's rotation near the July 2020 opposition, with its moon Io off to the side. Jupiter turns once every 10 hours, so the cloud bands visibly move in just a couple of hours.",
+      "text": "Two hours of Jupiter rotating near the July 2020 opposition, with its moon Io off to the side. Jupiter turns once every 10 hours, which is fast enough that the cloud bands visibly move in just a couple of hours.",
       "widths": [
         366
       ],
@@ -514,7 +514,7 @@
       "year": 2021,
       "con": "Monoceros",
       "dist": "2,700 light-years",
-      "text": "The Cone is the small dark spike of dust on the left, pointing into the glowing gas. The bright stars around it form the Christmas Tree Cluster, which is easier to see if you turn your head (the tree is sideways in this framing).",
+      "text": "The Cone is the small dark spike of dust on the left, poking into the glowing gas. The bright stars around it are the Christmas Tree Cluster, which is easier to see if you tilt your head (the tree is sideways in this framing).",
       "widths": [
         480,
         640,
@@ -533,7 +533,7 @@
       "year": 2023,
       "con": "Canes Venatici",
       "dist": "34,000 light-years",
-      "text": "A ball of about half a million stars, some of the oldest in the galaxy. Globular clusters orbit in the halo around the Milky Way rather than in its disk.",
+      "text": "A ball of about half a million stars, some of the oldest in the galaxy. Globular clusters like this one orbit out in the halo around the Milky Way rather than in its disk.",
       "widths": [
         480,
         640,
@@ -567,7 +567,7 @@
       "year": 2020,
       "con": "Cygnus",
       "dist": "2,400 light-years",
-      "text": "The expanding shell of a star that exploded something like 10,000 to 20,000 years ago. It now covers about six full Moons of sky. The mosaic shows the whole loop in hydrogen-alpha, and the color views zoom in on its eastern and western edges.",
+      "text": "The expanding shell of a star that exploded something like 10,000 to 20,000 years ago, and it now covers about six full Moons of sky. The mosaic shows the whole loop in hydrogen-alpha, and the color views zoom in on its eastern and western edges.",
       "widths": [
         480,
         640,
@@ -611,7 +611,7 @@
       "year": 2021,
       "con": "Sagittarius",
       "dist": "5,500 light-years",
-      "text": "Also known as the Swan Nebula, which matches the shape better than the Omega does. It is one of the brightest and most massive star-forming regions in our galaxy.",
+      "text": "Also known as the Swan Nebula, which honestly matches the shape better than \"Omega\" does. It's one of the brightest and most massive star-forming regions in our galaxy.",
       "widths": [
         480,
         640,
@@ -629,7 +629,7 @@
       "year": 2021,
       "con": "Leo",
       "dist": "35 million light-years",
-      "text": "Three spiral galaxies in the same small group, close enough to pull on each other. The edge-on one, NGC 3628, has a long faint tail of stars that was stretched out by the interaction.",
+      "text": "Three spiral galaxies in the same small group, close enough to pull on each other. The edge-on one, NGC 3628, has a long faint tail of stars that got stretched out by the interaction.",
       "widths": [
         480,
         640,
@@ -647,7 +647,7 @@
       "year": 2021,
       "con": "Taurus",
       "dist": "6,500 light-years",
-      "text": "What is left of a star whose explosion was recorded in 1054 AD, when it was bright enough to see in daylight for weeks. At its center is a pulsar, the collapsed core of the star, still spinning about 30 times a second.",
+      "text": "What's left of a star whose explosion was recorded in 1054 AD, when it was bright enough to see in daylight for weeks. At the center is a pulsar, the collapsed core of the star, still spinning about 30 times a second almost a thousand years later.",
       "widths": [
         480,
         640,
@@ -663,7 +663,7 @@
       "title": "Comet NEOWISE",
       "catalog": "C/2020 F3",
       "year": 2020,
-      "text": "The brightest comet in years, low over the trees in July 2020. It was easy to see without a telescope, tail and all.",
+      "text": "The brightest comet in years, low over the trees in July 2020. You could see it without a telescope, tail and all.",
       "widths": [
         480,
         640,
@@ -679,7 +679,7 @@
       "catalog": "IC 405 · IC 410",
       "year": 2023,
       "con": "Auriga",
-      "text": "Two nebulae that only look like neighbors. The Flaming Star (top right) is about 1,500 light-years away, and the Tadpoles (bottom left) are roughly eight times farther away.",
+      "text": "Two nebulae that only look like neighbors. The Flaming Star (top right) is about 1,500 light-years away, and the Tadpoles (bottom left) are roughly eight times farther than that.",
       "widths": [
         480,
         640,
@@ -697,7 +697,7 @@
       "year": 2021,
       "con": "Cygnus",
       "dist": "5,000 light-years",
-      "text": "A shell blown by a Wolf-Rayet star, a massive, very hot star near the end of its life. Its strong wind is slamming into the gas it shed earlier, and the crescent is where they collide. In hydrogen-alpha.",
+      "text": "A shell blown by a Wolf-Rayet star, which is a massive, very hot star near the end of its life. Its strong wind is slamming into the gas it shed earlier, and the crescent is where the two collide. In hydrogen-alpha.",
       "widths": [
         480,
         640,
@@ -716,7 +716,7 @@
       "year": 2022,
       "con": "Pegasus",
       "dist": "33,000 light-years",
-      "text": "One of the densest globular clusters known. Its core is so crowded that it has collapsed in on itself, and it may hide a black hole at its center.",
+      "text": "One of the densest globular clusters known. The core is so crowded that it has collapsed in on itself, and there may be a black hole hiding in the middle.",
       "widths": [
         480,
         665
@@ -744,7 +744,7 @@
       "label": "Sunspots",
       "title": "The Sun",
       "year": 2020,
-      "text": "Solar imaging needs a special filter that blocks almost all of the Sun's light (never point a telescope at the Sun without one). These show a sunspot group with the grainy texture of the surface around it, magnetic field lines around a sunspot, a prominence changing shape over a few minutes, and one bird with excellent timing.",
+      "text": "Solar imaging needs a special filter that blocks almost all of the Sun's light (please never point a telescope at the Sun without one). These show a sunspot group with the grainy texture of the surface around it, magnetic field lines around a sunspot, a prominence changing shape over a few minutes, and one bird with excellent timing.",
       "widths": [
         547
       ],
@@ -795,7 +795,7 @@
       "label": "Photo",
       "title": "Milky Way over the water",
       "year": 2021,
-      "text": "The summer Milky Way setting over a lake, with a camera on a tripod. The timelapse shows the sky turning above it through the night.",
+      "text": "The summer Milky Way setting over a lake, shot with just a camera on a tripod. The timelapse shows the sky turning above it through the night.",
       "widths": [
         480,
         640,
@@ -825,7 +825,7 @@
       "year": 2021,
       "con": "Virgo",
       "dist": "30 million light-years",
-      "text": "Seen almost exactly edge-on, with a dark dust lane cutting across a very bright central bulge. In luminance only.",
+      "text": "Seen almost exactly edge-on, with a dark dust lane cutting across a very bright central bulge. Luminance only.",
       "widths": [
         480,
         640,
@@ -842,7 +842,7 @@
       "year": 2021,
       "con": "Ursa Major",
       "dist": "21 million light-years",
-      "text": "A big face-on spiral, nearly twice the size of the Milky Way. Its light is spread out over a large area, so it takes a lot of exposure time to bring out the faint outer arms.",
+      "text": "A big face-on spiral, nearly twice the size of the Milky Way. Its light is spread out over a big area, so it takes a lot of exposure time to pull out the faint outer arms.",
       "widths": [
         480,
         640,
@@ -858,7 +858,7 @@
       "label": "Plato",
       "title": "Plato Crater",
       "year": 2020,
-      "text": "A 100 km crater with an unusually smooth, dark floor, flooded by lava long after the impact. It sits on the edge of the Sea of Rains (Mare Imbrium), next to the Alps.",
+      "text": "A 100 km crater with an unusually smooth, dark floor, which got flooded by lava long after the impact. It sits on the edge of the Sea of Rains (Mare Imbrium), right next to the Alps (the lunar ones).",
       "widths": [
         480,
         640,
@@ -882,7 +882,7 @@
       "cat": "moon",
       "title": "Mineral Moon",
       "year": 2020,
-      "text": "The full Moon with the color saturation turned way up. The colors are real, just exaggerated: the blue areas are rich in titanium, and the orange-brown areas have less of it.",
+      "text": "The full Moon with the color saturation turned way up. The colors are real, just exaggerated. The blue areas are rich in titanium, and the orange-brown ones have less of it.",
       "widths": [
         480,
         640,
@@ -899,7 +899,7 @@
       "catalog": "IC 1396",
       "con": "Cepheus",
       "dist": "2,400 light-years",
-      "text": "From my hydrogen-alpha tour of the Milky Way. IC 1396 is a huge, faint ring of hydrogen, and the trunk is the dark, curling column of dust pushing into it.",
+      "text": "From my hydrogen-alpha tour of the Milky Way. IC 1396 is a huge and pretty faint ring of hydrogen, and the trunk is the dark, curling column of dust pushing into it.",
       "widths": [
         480,
         640,
@@ -914,7 +914,7 @@
       "catalog": "Open clusters",
       "year": 2021,
       "con": "Gemini",
-      "text": "Two star clusters that just happen to line up. M35 is young and fairly close, at about 2,800 light-years. NGC 2158, the small, dense, yellowish clump, is about four times farther away and much older.",
+      "text": "Two star clusters that just happen to line up. M35 is young and fairly close, at about 2,800 light-years. NGC 2158, the small, dense, yellowish clump, is about four times farther away and a lot older.",
       "widths": [
         480,
         640,
@@ -931,7 +931,7 @@
       "title": "Comet ZTF",
       "catalog": "C/2022 E3",
       "year": 2023,
-      "text": "The 'green comet' of early 2023. The green comes from carbon molecules in the comet's coma glowing in sunlight. In the animation you can watch it move against the background stars.",
+      "text": "The \"green comet\" of early 2023. The green comes from carbon molecules in its coma glowing in sunlight. In the animation you can watch it move against the background stars.",
       "widths": [
         480,
         640,
@@ -960,7 +960,7 @@
       "year": 2021,
       "con": "Gemini",
       "dist": "5,000 light-years",
-      "text": "Another supernova remnant, much older than the Crab: estimates of its age run from about 3,000 to 30,000 years. In hydrogen-alpha.",
+      "text": "Another supernova remnant, much older than the Crab, though nobody quite agrees how old. Estimates run from about 3,000 to 30,000 years, which is a pretty generous error bar. In hydrogen-alpha.",
       "widths": [
         480,
         640,
@@ -975,7 +975,7 @@
       "cat": "sun",
       "title": "Saturn",
       "year": 2020,
-      "text": "Near opposition in July 2020. The Cassini Division, the gap between the two main rings, is just visible.",
+      "text": "Near opposition in July 2020. The Cassini Division (the gap between the two main rings) is just visible.",
       "widths": [
         406
       ],
@@ -986,7 +986,7 @@
       "cat": "moon",
       "title": "Montes Apenninus",
       "year": 2020,
-      "text": "A lunar mountain range on the edge of the Sea of Rains, with peaks up to about 5 km high. The mountains are the raised rim of the basin, thrown up by the impact that made it.",
+      "text": "A lunar mountain range on the edge of the Sea of Rains, with peaks up to about 5 km high. The mountains are actually the raised rim of the basin, thrown up by the same impact that made it.",
       "widths": [
         480,
         640,
@@ -1002,7 +1002,7 @@
       "catalog": "NGC 1499",
       "con": "Perseus",
       "dist": "1,000 light-years",
-      "text": "Another stop on the hydrogen-alpha tour. It is named for its shape, and it stretches about five full Moons across the sky, but it is very faint.",
+      "text": "Another stop on the hydrogen-alpha tour. It's named for its shape, and it stretches about five full Moons across the sky, but it's also very faint.",
       "widths": [
         480,
         640,
@@ -1030,7 +1030,7 @@
       "year": 2021,
       "con": "Orion",
       "dist": "6,400 light-years",
-      "text": "A small emission nebula up near Orion's raised club. With some imagination, the dark lanes make a monkey's face in profile.",
+      "text": "A small emission nebula up near Orion's raised club. With some imagination (a fair amount, honestly), the dark lanes make a monkey's face in profile.",
       "widths": [
         480,
         640,
@@ -1045,7 +1045,7 @@
       "cat": "moon",
       "title": "Along the terminator",
       "year": 2021,
-      "text": "The terminator is the line between lunar day and night. The Sun is low there, so even small craters cast long shadows, which is why this is the best place to look with a telescope.",
+      "text": "The terminator is the line between lunar day and night. The Sun is low in the sky there, so even small craters cast long shadows, which makes it the best place to look with a telescope.",
       "widths": [
         480,
         640,
@@ -1063,7 +1063,7 @@
       "year": 2021,
       "con": "Cepheus",
       "dist": "7,000 light-years",
-      "text": "A young star cluster wrapped in the gas it formed from. The outline is supposed to look like a wizard in a pointed hat. In hydrogen-alpha.",
+      "text": "A young star cluster still wrapped in the gas it formed from. The outline is supposed to look like a wizard in a pointed hat, which I'll leave up to you. In hydrogen-alpha.",
       "widths": [
         480,
         640,
@@ -1078,7 +1078,7 @@
       "cat": "sky",
       "title": "Milky Way over the hills",
       "year": 2021,
-      "text": "The core of the Milky Way above a line of hills, from a dark site away from city lights.",
+      "text": "The core of the Milky Way above a line of hills, shot from a dark site away from city lights.",
       "widths": [
         480,
         640,
@@ -1110,7 +1110,7 @@
       "year": 2021,
       "con": "Cepheus",
       "dist": "2,400 light-years",
-      "text": "A faint nebula with a bright rim along one edge and a dark 'mouth' of dust, which is where the name comes from. It is hard to pull out of the dust around it.",
+      "text": "A faint nebula with a bright rim along one edge and a dark 'mouth' of dust, which is where the name comes from. It's hard to pull out of all the dust around it.",
       "widths": [
         480,
         640,
@@ -1140,7 +1140,7 @@
       "cat": "sky",
       "title": "Milky Way star clouds",
       "year": 2021,
-      "text": "Stars and dark dust lanes toward the center of our galaxy. Almost every point of light here is a star in the Milky Way.",
+      "text": "Stars and dark dust lanes toward the center of our galaxy. Pretty much every point of light here is a star in the Milky Way.",
       "widths": [
         480,
         640,
