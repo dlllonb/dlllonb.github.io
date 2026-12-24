@@ -23,6 +23,7 @@
   <link rel="stylesheet" href="/assets/css/astro.css">
   <script type="module" src="/assets/js/site.js"></script>
   <script type="module" src="/assets/js/gallery.js"></script>
+  <script type="module" src="/assets/js/ledger.js"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -48,15 +49,19 @@
 
     <div class="content article">
       <p class="lede">A backyard telescope can also measure a surprising amount of what professional astronomers measure (how bright a star is and how that changes, what it's made of, how fast it's moving away from us), just a lot less precisely. Most of these are from 2020 and 2021, when I had a lot of time at home for some reason. Same telescope and camera as the pictures, and my own analysis code.</p>
-      <ul class="toc" aria-label="On this page">
-        <li><a href="#variable-stars">Variable stars</a></li>
-        <li><a href="#spectra">Star spectra</a></li>
-        <li><a href="#quasar">A quasar's redshift</a></li>
-        <li><a href="#supernova">A supernova</a></li>
-        <li><a href="#m87">M87's jet</a></li>
-        <li><a href="#remnants">Supernova remnants</a></li>
-        <li><a href="#asteroids">Asteroids</a></li>
-      </ul>
+      <table class="ledger">
+        <caption class="kicker">The short version</caption>
+        <thead><tr><th scope="col">#</th><th scope="col">Project</th><th scope="col">What I got</th><th scope="col">To compare</th></tr></thead>
+        <tbody>
+          <tr data-for="variable-stars"><td>01</td><th scope="row"><a href="#variable-stars">Variable stars</a></th><td>Brightness through a night, good to about 0.1 mag</td><td>Matches TESS</td></tr>
+          <tr data-for="spectra"><td>02</td><th scope="row"><a href="#spectra">Star spectra</a></th><td>Hydrogen, titanium oxide and iron lines</td><td>Match reference spectra</td></tr>
+          <tr data-for="quasar"><td>03</td><th scope="row"><a href="#quasar">A quasar's redshift</a></th><td>z = 0.156 for 3C 273</td><td>0.158 published</td></tr>
+          <tr data-for="supernova"><td>04</td><th scope="row"><a href="#supernova">A supernova</a></th><td>SN 2020uxz, one dot next to a galaxy</td><td>80 to 110 million ly away</td></tr>
+          <tr data-for="m87"><td>05</td><th scope="row"><a href="#m87">M87's jet</a></th><td>About nine pixels long</td><td>5,000 ly in real life</td></tr>
+          <tr data-for="remnants"><td>06</td><th scope="row"><a href="#remnants">Supernova remnants</a></th><td>Three, at very different ages</td><td>1054 AD to ~20,000 yr</td></tr>
+          <tr data-for="asteroids"><td>07</td><th scope="row"><a href="#asteroids">Asteroids</a></th><td>Four caught moving</td><td>65 to 300 km across</td></tr>
+        </tbody>
+      </table>
 
       <!-- ===== Photometry ===== -->
       <section id="variable-stars">
