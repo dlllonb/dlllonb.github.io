@@ -18,6 +18,10 @@ const CATS = [
 ];
 let lb;
 const lightbox = () => (lb ||= new Lightbox());
+// was the last input a pointer (mouse, touch, pen) or the keyboard? The viewer shows a focus ring only for the keyboard.
+let byPointer = false;
+addEventListener("pointerdown", () => (byPointer = true), true);
+addEventListener("keydown", () => (byPointer = false), true);
 
 const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
 
@@ -106,7 +110,7 @@ async function gallery(root) {
     e.preventDefault();
     const it = byId.get(a.dataset.id);
     const list = shown();
-    lightbox().open(list, list.indexOf(it), { from: a.querySelector("img"), thumb: thumbOf });
+    lightbox().open(list, list.indexOf(it), { from: a.querySelector("img"), thumb: thumbOf, pointer: byPointer });
   });
 
   bar.addEventListener("click", (e) => {
@@ -163,7 +167,7 @@ async function collection(root) {
     const a = e.target.closest(".tile");
     if (!a || e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;
     e.preventDefault();
-    lightbox().open(items, items.indexOf(byId.get(a.dataset.id)), { from: a.querySelector("img"), thumb: thumbOf });
+    lightbox().open(items, items.indexOf(byId.get(a.dataset.id)), { from: a.querySelector("img"), thumb: thumbOf, pointer: byPointer });
   });
   const fromHash = () => openFromHash(items, () => items, thumbOf);
   fromHash();
@@ -201,9 +205,10 @@ async function figures() {
     b.type = "button";
     b.className = "fig-zoom";
     b.setAttribute("aria-label", `View larger: ${item.title || img.alt}`);
-    b.addEventListener("click", () => lightbox().open(items, items.indexOf(item), { hash: false, from: img, thumb: (it) => it.fig.querySelector("img") }));
+    const open = () => lightbox().open(items, items.indexOf(item), { hash: false, from: img, thumb: (it) => it.fig.querySelector("img"), pointer: byPointer });
+    b.addEventListener("click", open);
     img.after(b);
-    img.addEventListener("click", () => b.click());
+    img.addEventListener("click", open);
   }
 }
 

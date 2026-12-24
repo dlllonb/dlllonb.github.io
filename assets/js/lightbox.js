@@ -115,7 +115,10 @@ export class Lightbox {
       else { history.pushState({ lb: 1 }, "", url); this.pushed = true; }
     }
     // opened from a link rather than the keyboard: focus still moves in, without drawing the focus ring
-    this.$(".lb-close").focus({ preventScroll: true, focusVisible: !opts.fromHash });
+    const fo = { preventScroll: true };
+    // opened by a link or a click: focus moves in without a ring; opened with the keyboard: the browser shows it
+    if (opts.fromHash || opts.pointer) fo.focusVisible = false;
+    this.$(".lb-close").focus(fo);
     this.wake();
   }
 
@@ -453,9 +456,10 @@ export class Lightbox {
     this.$(".lb-copy").addEventListener("click", async () => {
       const b = this.$(".lb-copy span");
       if (canShare) {
-        const it = this.items[this.i];
-        try { await navigator.share({ title: `${it.title || "Astrophotography"} · Dillon Bass`, url: location.href }); } catch {}
-        return;
+        const it = this.items[this.i], v = it.versions[this.vi];
+        const title = (it.title || "Astrophotography") + (this.vi && v.label ? `, ${v.label}` : "");
+        try { await navigator.share({ title: `${title} · Dillon Bass`, url: location.href }); return; }
+        catch (e) { if (e?.name === "AbortError") return; }   // cancelled; any other failure falls back to copying
       }
       try { await navigator.clipboard.writeText(location.href); b.textContent = "Link copied"; }
       catch { b.textContent = "Copy the address bar"; }

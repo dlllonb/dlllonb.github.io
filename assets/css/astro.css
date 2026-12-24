@@ -43,9 +43,10 @@
 .callout:hover .go { transform: translateX(3px); }
 @media (max-width: 560px) { .callout img { width: 76px; height: 64px; } .callout .go { display: none; } }
 
-/* the gallery and the collection are filled in by script and always end up taller than the screen:
-   holding that space from the start keeps what's below them (and the footer) from jumping */
-[data-gallery], [data-collection] { min-height: 100vh; }
+/* the gallery and the collection are filled in by script and end up taller than the screen: holding that space
+   until they are filled keeps what's below them (and the footer) from jumping. Released once filled, so a short
+   filtered gallery doesn't leave a gap. */
+[data-gallery]:not(:has(.jgrid)), [data-collection]:not(:has(.gtype)) { min-height: 100vh; }
 
 /* ---------- Filters ---------- */
 .filters { display: flex; flex-wrap: wrap; gap: .45rem; margin: 0 0 1.1rem; }

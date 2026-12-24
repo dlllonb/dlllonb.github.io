@@ -67,10 +67,10 @@ def fit(im):
     canvas = Image.new("RGB", (W, H), bg)
     # feather the sides so there's no visible seam
     ramp = 60
-    mask = Image.linear_gradient("L").rotate(90, expand=True).resize((ramp, H))   # 255 -> 0, left to right
+    rise = Image.linear_gradient("L").rotate(90, expand=True).resize((ramp, H))   # 0 -> 255, left to right
     full = Image.new("L", (w, H), 255)
-    full.paste(mask.transpose(Image.FLIP_LEFT_RIGHT), (0, 0))
-    full.paste(mask, (w - ramp, 0))
+    full.paste(rise, (0, 0))                                     # transparent at the left edge, opaque going in
+    full.paste(rise.transpose(Image.FLIP_LEFT_RIGHT), (w - ramp, 0))
     canvas.paste(small, ((W - w) // 2, 0), full)
     return canvas
 
