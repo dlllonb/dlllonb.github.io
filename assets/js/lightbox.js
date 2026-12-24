@@ -10,6 +10,7 @@
 const REDUCED = matchMedia("(prefers-reduced-motion: reduce)");
 const FINE = matchMedia("(hover: hover) and (pointer: fine)");
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+const PANEL = 380;   // side panel width on wide screens (astro.css .lb.info-open --panel)
 
 export const src = (v, w) => `${v.base}${v.id}-${w}.webp`;
 export const srcset = (v) => v.widths.map((w) => `${src(v, w)} ${w}w`).join(", ");
@@ -49,7 +50,8 @@ export class Lightbox {
       <div class="lb-backdrop"></div>
       <div class="lb-stage" aria-live="off"></div>
       <div class="lb-bar">
-        <span class="lb-count" aria-live="polite"></span>
+        <span class="lb-count" aria-hidden="true"></span>
+        <span class="lb-say visually-hidden" aria-live="polite"></span>
         <span class="lb-tools">
           <button type="button" class="lb-btn lb-info-btn" aria-label="Show or hide the description (I)" aria-pressed="true">${ICON.info}</button>
           <button type="button" class="lb-btn lb-close" aria-label="Close (Esc)">${ICON.close}</button>
@@ -67,7 +69,7 @@ export class Lightbox {
           <div class="lb-text"></div>
           <p class="lb-credit"></p>
           <p class="lb-actions"><button type="button" class="lb-copy">${ICON.link}<span>Copy link</span></button>
-            <span class="lb-hint">Scroll or pinch to zoom</span></p>
+            <span class="lb-hint">Scroll to zoom. Keys: arrows, + and −, I for info</span></p>
         </div>
       </aside>`;
     document.body.append(this.el);
@@ -103,7 +105,8 @@ export class Lightbox {
     this.show(index, { from: wasOpen ? null : opts.from, version: this.vi });
     if (opts.hash !== false) {
       const url = `#${this.currentId()}`;
-      if (opts.fromHash) history.replaceState({ lb: 1 }, "", url);
+      if (opts.fromHash && history.state?.lb) this.pushed = true;
+      else if (opts.fromHash) history.replaceState({ lb: 1 }, "", url);
       else { history.pushState({ lb: 1 }, "", url); this.pushed = true; }
     }
     this.$(".lb-close").focus({ preventScroll: true });
@@ -140,7 +143,13 @@ export class Lightbox {
     this.frame = null;
     this.leaving = [];
     document.documentElement.classList.remove("lb-lock");
-    this.returnFocus?.focus?.({ preventScroll: true });
+    const t = this.opts.thumb?.(this.items[this.i]);
+    const back = t?.closest("a, button") || t?.closest("figure")?.querySelector("button") || this.returnFocus;
+    if (back?.focus) {
+      back.focus({ preventScroll: true });
+      const r = back.getBoundingClientRect();
+      if (r.bottom < 0 || r.top > innerHeight) back.scrollIntoView({ block: "nearest", behavior: REDUCED.matches ? "auto" : "smooth" });
+    }
     this.opts.onClose?.();
   }
 
@@ -176,7 +185,7 @@ export class Lightbox {
     const it = this.items[this.i];
     const prev = this.frame;
     this.vi = k;
-    this.renderVersions(it);
+    [...this.$(".lb-versions").children].forEach((b, j) => b.setAttribute("aria-pressed", String(j === k)));
     this.renderCredit(it);
     this.renderMeta(it);
     const v = it.versions[k];
@@ -195,6 +204,9 @@ export class Lightbox {
     const h = this.$("#lb-title");
     h.textContent = it.title || "";
     h.hidden = !it.title;
+    if (it.title) { this.el.setAttribute("aria-labelledby", "lb-title"); this.el.removeAttribute("aria-label"); }
+    else { this.el.removeAttribute("aria-labelledby"); this.el.setAttribute("aria-label", it.alt || "Image"); }
+    this.$(".lb-say").textContent = this.items.length > 1 ? `${it.title || it.alt || ""}, ${this.i + 1} of ${this.items.length}` : "";
     this.renderMeta(it);
     this.$(".lb-text").innerHTML = it.text || "";
     this.$(".lb-count").textContent = this.items.length > 1 ? `${this.i + 1} / ${this.items.length}` : "";
@@ -206,7 +218,7 @@ export class Lightbox {
 
   renderMeta(it) {
     const meta = this.$(".lb-meta");
-    const m = it.versions[this.vi]?.meta ?? it.meta ?? "";
+    const m = it.versions[this.vi]?.meta || it.meta || "";
     meta.textContent = m;
     meta.hidden = !m;
   }
@@ -233,9 +245,18 @@ export class Lightbox {
   }
 
   /* ---------- frames: one image with its own zoom/pan springs ---------- */
+  /* the area the image is fitted into. Worked out from where the panel is going, not measured, so a re-fit
+     during the panel's slide lands in the right place: wide screens lose the side panel's width; narrow screens
+     keep the image above the bottom sheet. */
   stageBox() {
-    const r = this.stage.getBoundingClientRect();
-    return { w: r.width, h: r.height, x: r.left, y: r.top };
+    let w = innerWidth, h = innerHeight;
+    if (!this.narrow()) { if (this.infoOpen) w -= PANEL; }
+    else {
+      const info = this.$(".lb-info"), body = this.$(".lb-body");
+      const rest = info.offsetHeight - body.offsetHeight;   // title, versions, padding: these don't animate
+      h -= Math.min(rest + (this.infoOpen ? body.scrollHeight : 0), innerHeight * 0.58);
+    }
+    return { w, h, x: 0, y: 0 };
   }
 
   fitSize(v) {
@@ -248,7 +269,7 @@ export class Lightbox {
   }
 
   pickSrc(v, cssW, zoom = 1) {
-    if (v.anim) return `${v.base}${v.id}-anim.webp`;
+    if (v.anim && !REDUCED.matches) return `${v.base}${v.id}-anim.webp`;
     const need = cssW * zoom * Math.min(devicePixelRatio || 1, 2.5);
     return src(v, v.widths.find((w) => w >= need) || v.widths[v.widths.length - 1]);
   }
@@ -267,7 +288,8 @@ export class Lightbox {
     this.frame = f;
 
     // start with the small image (usually cached from the grid), then upgrade once the right size has loaded
-    const thumbSrc = v.anim ? null : src(v, v.widths[0]);
+    // opening from a thumbnail: start with exactly what's on screen (already loaded at whatever size the page chose)
+    const thumbSrc = v.anim && !REDUCED.matches ? null : from?.currentSrc && !v.anim ? from.currentSrc : src(v, v.widths[0]);
     if (thumbSrc) img.src = thumbSrc;
     this.upgrade(f);
 
@@ -317,8 +339,8 @@ export class Lightbox {
     f.el.style.height = `${h}px`;
     f.el.style.left = `${(S.w - w) / 2}px`;
     f.el.style.top = `${(S.h - h) / 2}px`;
-    // allow zooming to about 2x the full-resolution pixels
-    f.zmax = clamp(2 / fit, 1.5, 10);
+    // allow zooming to about 1.5x the full-resolution pixels (further just shows blur)
+    f.zmax = clamp(1.5 / fit, 1.5, 10);
   }
 
   placeAt(f, r) {
@@ -393,10 +415,8 @@ export class Lightbox {
     if (!silent && !this.narrow()) this.infoPref = open;
     this.el.classList.toggle("info-open", open);
     this.$(".lb-info-btn").setAttribute("aria-pressed", String(open));
-    if (!silent && this.frame) {
-      // the stage changes size with the panel: re-fit after the panel transition has started
-      requestAnimationFrame(() => this.relayout());
-    }
+    // the space for the image changes with the panel: re-fit (the frame glides along with the panel)
+    if (!silent && this.frame) this.relayout();
   }
 
   relayout() {
@@ -431,7 +451,16 @@ export class Lightbox {
       if (this.el.hidden || e.altKey || e.ctrlKey || e.metaKey) return;
       const f = this.frame;
       const k = e.key;
+      this.poke();
+      const pan = { ArrowRight: [-1, 0], ArrowLeft: [1, 0], ArrowUp: [0, 1], ArrowDown: [0, -1] }[k];
       if (k === "Escape") { e.preventDefault(); this.close(); }
+      else if (pan && f && f.z.t > 1.02 && !e.target.closest?.(".lb-versions")) {
+        // zoomed in: the arrows move around the image instead of changing it
+        e.preventDefault();
+        const S = this.stageBox();
+        f.x.t += pan[0] * S.w * 0.18; f.y.t += pan[1] * S.h * 0.18;
+        this.clampTarget(f); this.wake();
+      }
       else if (k === "ArrowRight") { e.preventDefault(); this.go(1); }
       else if (k === "ArrowLeft") { e.preventDefault(); this.go(-1); }
       else if ((k === "+" || k === "=") && f) { e.preventDefault(); this.zoomAt(f, f.z.t * 1.6, 0, 0); }
@@ -484,7 +513,7 @@ export class Lightbox {
     st.addEventListener("pointercancel", (e) => this.up(e, true));
     st.addEventListener("dblclick", (e) => {
       const f = this.frame;
-      if (!f || e.pointerType === "touch") return;
+      if (!f || this.lastType !== "mouse") return;
       const S = this.stageBox();
       const px = e.clientX - S.x - S.w / 2, py = e.clientY - S.y - S.h / 2;
       this.zoomAt(f, f.z.t > 1.1 ? 1 : Math.min(f.zmax, 2.5), px, py);
@@ -516,6 +545,7 @@ export class Lightbox {
 
   down(e) {
     const f = this.frame;
+    this.lastType = e.pointerType;
     if (!f || e.button > 0) return;
     try { this.stage.setPointerCapture(e.pointerId); } catch {}
     this.pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });

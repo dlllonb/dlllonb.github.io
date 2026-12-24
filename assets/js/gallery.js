@@ -73,23 +73,24 @@ async function gallery(root) {
   const shown = () => items.filter((it) => !it.rec.link && (cat === "all" || it.rec.cat === cat));
 
   // filter buttons
-  const counts = Object.fromEntries(CATS.map(([k]) => [k, items.filter((it) => !it.rec.link && (k === "all" || it.rec.cat === k)).length]));
+  // counts match the tiles a filter shows (the galaxy-collection link counts as one of the galaxies)
+  const counts = Object.fromEntries(CATS.map(([k]) => [k, items.filter((it) => k === "all" || it.rec.cat === k).length]));
   const bar = document.createElement("div");
   bar.className = "filters";
   bar.setAttribute("role", "group");
   bar.setAttribute("aria-label", "Show");
   bar.innerHTML = CATS.filter(([k]) => counts[k]).map(([k, label]) =>
-    `<button type="button" data-cat="${k}" aria-pressed="${k === cat}">${label}<span class="n">${counts[k]}</span></button>`).join("");
+    `<button type="button" data-cat="${k}" aria-pressed="${k === cat}">${label}<span class="n"><span class="visually-hidden">, </span>${counts[k]}</span></button>`).join("");
 
   const grid = document.createElement("div");
   grid.className = "jgrid";
   grid.innerHTML = items.map((it) => {
     const v = it.versions[0], r = it.rec;
-    const many = it.versions.length > 1 ? `<span class="badge" title="${it.versions.length} versions">${it.versions.length}</span>` : "";
-    const anim = r.anim || it.versions.some((x) => x.anim) ? `<span class="badge play" title="Animated">&#9654;</span>` : "";
+    const many = it.versions.length > 1 ? `<span class="badge" title="${it.versions.length} versions"><span aria-hidden="true">${it.versions.length}</span><span class="visually-hidden">, ${it.versions.length} versions</span></span>` : "";
+    const anim = r.anim || it.versions.some((x) => x.anim) ? `<span class="badge play" title="Animated"><span aria-hidden="true">&#9654;</span><span class="visually-hidden">, animated</span></span>` : "";
     const href = r.link || `#${r.id}`;
     return `<a class="tile${r.link ? " tile-link" : ""}" href="${href}" data-id="${r.id}" data-cat="${r.cat}" style="--ar:${v.aspect}">
-      ${tileImg(v, r.title, "(max-width: 600px) 60vw, 420px")}
+      ${tileImg(v, "", "(max-width: 600px) 47vw, (max-width: 900px) 34vw, 420px")}
       <span class="cap"><span class="t">${esc(r.title)}</span><span class="m">${esc(r.link ? r.text : [r.catalog, r.year].filter(Boolean).join(" · "))}</span></span>
       ${many}${anim}${r.link ? '<span class="go" aria-hidden="true">&rarr;</span>' : ""}
     </a>`;
@@ -120,7 +121,13 @@ async function gallery(root) {
     };
     if (REDUCED.matches) return apply();
     grid.classList.add("fading");
-    setTimeout(() => { apply(); requestAnimationFrame(() => grid.classList.remove("fading")); }, 260);
+    // hold the height while the tiles swap, so the page doesn't jump, then let it settle
+    grid.style.minHeight = `${grid.offsetHeight}px`;
+    setTimeout(() => {
+      apply();
+      requestAnimationFrame(() => grid.classList.remove("fading"));
+      setTimeout(() => (grid.style.minHeight = ""), 500);
+    }, 450);
   });
 
   const fromHash = () => openFromHash(items, shown, thumbOf);
@@ -145,7 +152,7 @@ async function collection(root) {
     return `<section class="gtype" id="${t.key}">
       <div class="gtype-head"><h2>${t.label} <span class="n">${list.length}</span></h2>${blurbs[t.key] ? `<p>${blurbs[t.key]}</p>` : ""}</div>
       <div class="sgrid">${list.map((it) => `<a class="tile" href="#${it.id}" data-id="${it.id}">
-        ${tileImg(it.versions[0], it.title, "(max-width: 600px) 45vw, 200px")}
+        ${tileImg(it.versions[0], "", "(max-width: 600px) 31vw, 200px")}
         <span class="cap"><span class="t">${esc(it.title)}</span>${it.rec.note ? `<span class="m">${esc(it.rec.note)}</span>` : ""}</span></a>`).join("")}</div>
     </section>`;
   }).join("");
@@ -177,8 +184,9 @@ async function figures() {
     const img = fig.querySelector("img") || document.createElement("img");
     if (!img.src) {
       const w = r.widths.find((w) => w >= (+fig.dataset.w || 900)) || r.widths[r.widths.length - 1];
-      img.src = v.anim ? `${data.base}${r.id}-anim.webp` : src(v, w);
-      if (!v.anim) { img.srcset = srcset(v); img.sizes = fig.dataset.sizes || "(max-width: 760px) 100vw, 760px"; }
+      const anim = v.anim && !REDUCED.matches;   // reduced motion: a still frame instead
+      img.src = anim ? `${data.base}${r.id}-anim.webp` : src(v, w);
+      if (!anim) { img.srcset = srcset(v); img.sizes = fig.dataset.sizes || "(max-width: 760px) 100vw, 760px"; }
       img.width = r.widths[r.widths.length - 1];
       img.height = Math.round(img.width / r.aspect);
       img.loading = "lazy";
@@ -202,3 +210,23 @@ async function figures() {
 document.querySelectorAll("[data-gallery]").forEach(gallery);
 document.querySelectorAll("[data-collection]").forEach(collection);
 figures();
+
+/* section nav: on small screens the row scrolls sideways; keep the current page in view and fade the cut-off edge */
+function subnav() {
+  const ul = document.querySelector(".subnav ul");
+  if (!ul) return;
+  const cur = ul.querySelector("[aria-current]");
+  const update = () => {
+    const scrolls = ul.scrollWidth > ul.clientWidth + 2;
+    ul.classList.toggle("scrolls", scrolls);
+    ul.classList.toggle("at-end", scrolls && ul.scrollLeft + ul.clientWidth >= ul.scrollWidth - 2);
+  };
+  if (cur && ul.scrollWidth > ul.clientWidth) {
+    const r = cur.getBoundingClientRect(), u = ul.getBoundingClientRect();
+    ul.scrollLeft += r.left + r.width / 2 - (u.left + u.width / 2);
+  }
+  update();
+  ul.addEventListener("scroll", update, { passive: true });
+  addEventListener("resize", update);
+}
+subnav();

@@ -63,7 +63,7 @@ function steps(el) {
   const texts = [...el.querySelectorAll(".steps-text > *")];
   const set = (k) => {
     btns.forEach((b, i) => b.setAttribute("aria-pressed", String(i === k)));
-    imgs.forEach((im, i) => im.classList.toggle("on", i === k));
+    imgs.forEach((im, i) => { im.classList.toggle("on", i === k); im.setAttribute("aria-hidden", String(i !== k)); });
     texts.forEach((t, i) => (t.hidden = i !== k));
   };
   btns.forEach((b, i) => b.addEventListener("click", () => set(i)));

@@ -18,7 +18,7 @@
   <header class="site-header"></header>
 
   <main id="main">
-    <div class="page-banner" style="--banner: url('/assets/img/astro/veil-1600.webp')">
+    <div class="page-banner" style="--banner: url('/assets/img/astro/veil-east-1600.webp')">
       <div class="inner">
         <h1>Science</h1>
         <p>What a backyard telescope can measure, besides making pretty pictures.</p>
@@ -51,7 +51,7 @@
         <p class="kicker">Photometry</p>
         <h2>Light curves of variable stars</h2>
         <div class="split wide-fig rev">
-          <figure data-fig="phot-field" class="plain" data-alt="Brightness of SW Andromedae and five comparison stars over one night">
+          <figure data-fig="phot-field" class="plain plot" data-alt="Brightness of SW Andromedae and five comparison stars over one night">
             <figcaption>One night on SW Andromedae (blue). It fades steadily while the five comparison stars stay flat, which is how you know the change is the star and not the sky.</figcaption>
           </figure>
           <div>
@@ -61,7 +61,7 @@
         </div>
         <p>For a star that doesn't vary, that should give a flat line. It doesn't, at least not at first. As a star sinks toward the horizon its light passes through more and more air, so it gets fainter, and how much light the camera records depends on conditions that change through the night. To take all of that out, the code compares the variable star to nearby comparison stars whose brightness is already known (from the AAVSO). Anything that affects all of them equally cancels, and what's left is the star itself.</p>
         <div class="figrow">
-          <figure data-fig="phot-bg" class="plain" data-alt="Scatter of background-subtracted sky measurements around zero" data-w="640">
+          <figure data-fig="phot-bg" class="plain plot" data-alt="Scatter of background-subtracted sky measurements around zero" data-w="640">
             <figcaption>A sanity check: measuring empty sky the same way as a star should give zero. It does, on average, and the spread around zero sets a floor on the uncertainty. The gap is the meridian flip, when the mount stops to swap sides so the telescope doesn't run into the tripod.</figcaption>
           </figure>
           <figure data-fig="phot-centroid" class="plain" data-alt="A star's pixels with its calculated center" data-w="640">
@@ -70,10 +70,10 @@
         </div>
         <h3>The results</h3>
         <div class="figrow">
-          <figure data-fig="phot-swand-tess" class="plain" data-alt="SW Andromedae light curve compared with TESS data" data-w="640">
+          <figure data-fig="phot-swand-tess" class="plain plot" data-alt="SW Andromedae light curve compared with TESS data" data-w="640">
             <figcaption><b>SW Andromedae</b>, an RR Lyrae star that pulses every 0.44 days, against data from NASA's TESS satellite (line). One night covers only part of a cycle, but the fading matches.</figcaption>
           </figure>
-          <figure data-fig="phot-szlyn" class="plain" data-alt="SZ Lyncis light curve with three peaks" data-w="640">
+          <figure data-fig="phot-szlyn" class="plain plot" data-alt="SZ Lyncis light curve with three peaks" data-w="640">
             <figcaption><b>SZ Lyncis</b>, a delta Scuti star that pulses about every 2.9 hours, so three full cycles fit into one night.</figcaption>
           </figure>
         </div>
@@ -113,14 +113,14 @@
       <section id="quasar">
         <p class="kicker">Redshift</p>
         <h2>How far away is a quasar?</h2>
-        <p>3C 273 was the first quasar ever identified, and it is still the brightest one in the sky. A quasar is the very bright center of a distant galaxy, powered by gas falling into a supermassive black hole. Even so, at magnitude 12.9 it just looks like a faint star.</p>
+        <p>3C 273 was the first quasar ever identified, and it is still the brightest one in the sky. A quasar is the very bright center of a distant galaxy, powered by gas falling into a supermassive black hole. Even so, at magnitude 12.9 it just looks like a faint star, a few hundred times too faint to see without a telescope.</p>
         <figure class="fig-wide" data-fig="q-spectrum" data-alt="Raw spectra of 3C 273 and nearby stars" data-w="1200" data-sizes="(max-width: 1100px) 100vw, 1060px">
           <figcaption>The raw data: 3C 273 and a few stars, each spread into a line by the grating.</figcaption>
         </figure>
         <div class="split">
           <div>
-            <p>Its spectrum gives it away. Hydrogen-gamma, a line that should be at 434&nbsp;nm, shows up at 501.7&nbsp;nm, stretched toward the red by the expansion of the universe. That's a redshift of 0.156, within about 1% of the published value of 0.158.</p>
-            <p>From the redshift, 3C 273 is moving away from us at about 46,700&nbsp;km/s, or 16% of the speed of light, and Hubble's law puts it around 690 megaparsecs away. The light I recorded left it about 2.3 billion years ago, when the only life on Earth was single-celled.</p>
+            <p>Its spectrum gives it away. Hydrogen-gamma, a line that should be at 434&nbsp;nm, shows up at 501.7&nbsp;nm, stretched toward the red by the expansion of the universe. Every wavelength is 15.6% longer than it should be, which is what a redshift (z) of 0.156 means. That's within about 1% of the published value of 0.158.</p>
+            <p>From the redshift, 3C 273 is moving away from us at about 46,700&nbsp;km/s, or 16% of the speed of light, and Hubble's law puts it around 690 megaparsecs away (a megaparsec is about 3.3 million light-years). The light I recorded has been on its way for about two billion years, since a time when the only life on Earth was single-celled.</p>
           </div>
           <figure data-fig="q-compare" class="plain" data-alt="The spectrum of 3C 273 compared with the star Alphecca" data-w="640">
             <figcaption>3C 273 (blue) against the ordinary star Alphecca (red). The quasar's bumps don't match anything a star does.</figcaption>
@@ -155,7 +155,7 @@
         <div class="split">
           <div>
             <p>M87 is the giant elliptical galaxy at the center of the Virgo Cluster, about 53 million light-years away, and its central black hole was the first one ever imaged (by the Event Horizon Telescope, in 2019). That black hole drives a jet of particles moving at nearly the speed of light, about 5,000 light-years long.</p>
-            <p>From here, the jet is only about 20 arcseconds long, which is around nine pixels in my images. But it's there: a short spike sticking out of the galaxy's bright core, from ninety 30-second exposures.</p>
+            <p>From here, the jet is only about 20 arcseconds long (the full Moon is about 1,800 arcseconds across), which is around nine pixels in my images. But it's there: a short spike sticking out of the galaxy's bright core, from ninety 30-second exposures.</p>
           </div>
           <figure data-fig="m87-jet" data-alt="Annotated image of M87 with its jet marked" data-w="640">
             <figcaption>M87 and its jet, March 2021.</figcaption>
@@ -173,7 +173,7 @@
           </figure>
           <div>
             <p>What's left after a supernova keeps expanding for tens of thousands of years. These three are at different stages. The Crab exploded in 1054&nbsp;AD and is still a compact, bright cloud. The Jellyfish is somewhere between 3,000 and 30,000 years old (the estimates vary a lot). The Cygnus Loop is 10,000 to 20,000 years old, and has spread into thin filaments covering about six full Moons of sky.</p>
-            <p>All three are in the <a href="/astrophotography/#crab">gallery</a> in full.</p>
+            <p>All three are in the gallery in full: the <a href="/astrophotography/#crab">Crab</a>, the <a href="/astrophotography/#jellyfish">Jellyfish</a> and the <a href="/astrophotography/#veil">Veil</a> (part of the Cygnus Loop).</p>
           </div>
         </div>
       </section>

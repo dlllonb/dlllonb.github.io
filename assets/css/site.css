@@ -124,13 +124,13 @@ body.immersive .site-nav a[aria-current="page"] { box-shadow: inset 2px 0 0 var(
 /* ---------- Page banner (inner pages) ---------- */
 .page-banner {
   position: relative;
-  padding: clamp(3rem, 9vw, 6rem) var(--gap) clamp(1.5rem, 4vw, 2.5rem);
+  padding: clamp(3rem, 9vw, 6rem) 0 clamp(1.5rem, 4vw, 2.5rem);
   background:
     linear-gradient(to bottom, rgba(7,9,15,.35), var(--bg)),
     var(--banner, none) center / cover no-repeat;
   border-bottom: 1px solid var(--border);
 }
-.page-banner .inner { max-width: var(--wide); margin: 0 auto; }
+.page-banner .inner { max-width: var(--wide); margin: 0 auto; padding: 0 var(--gap); }
 .page-banner p { color: var(--text-muted); margin: 0; max-width: var(--measure); }
 
 /* ---------- Content ---------- */
