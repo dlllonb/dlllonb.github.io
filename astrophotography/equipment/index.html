@@ -47,7 +47,7 @@
     </nav>
 
     <div class="content article">
-      <p class="lede">Modern astrophotography is as much about motors and computers as it is about optics. No part of my setup can actually be looked through like a normal telescope: everything is motorized and run by software, and on a good night it collects data for hours without me touching it. The first half of this page is about the gear and how a night runs. The second half is about what happens to the data afterwards, which is the part most people have questions about.</p>
+      <p class="lede">People are usually a bit disappointed to hear that nobody actually looks through my telescope. It's a lens, a camera, a lot of motors and cables and a small computer, and on a good night it collects data for hours while I'm asleep. The first half of this page is the gear and how a night runs. The second half is what happens to the data afterwards, which is the part people usually have questions about (and also where I cut the most corners).</p>
       <ul class="toc" aria-label="On this page">
         <li><a href="#rig">The rig</a></li>
         <li><a href="#tracking">Tracking the stars</a></li>
@@ -120,7 +120,7 @@
       <!-- ===== Running a night ===== -->
       <section id="night">
         <h2>Running a night</h2>
-        <p>Almost all of it is automated. N.I.N.A. runs a sequence for the night: slew to the target, plate solve, focus, start guiding, take dozens of exposures through each filter, refocus as the temperature drops, flip the mount when the target crosses the meridian, and park at dawn. PHD2 handles the guiding. These days it all runs on a small computer strapped to the mount that I connect to remotely, and with the autofocuser I don't have to go outside to refocus either, so a typical night is: set up, start the sequence, and go to bed.</p>
+        <p>Almost all of it is automated. N.I.N.A. runs a sequence for the night: slew to the target, plate solve, focus, start guiding, take dozens of exposures through each filter, refocus as the temperature drops, flip the mount when the target crosses the meridian, and park at dawn. PHD2 handles the guiding. These days it all runs on a small computer strapped to the mount that I connect to remotely, and with the autofocuser I don't have to go outside to refocus either, so a typical night is set up, press start, and go to bed. Honestly the hardest part now is the weather.</p>
         <figure class="fig-wide" data-fig="nina" data-alt="Screenshot of N.I.N.A. during an imaging session" data-w="1200" data-sizes="(max-width: 1100px) 100vw, 1060px">
           <figcaption>N.I.N.A. during a night on the Rosette Nebula. The image panel shows the latest frame. The graph next to it tracks how many stars are detected in each frame (dips are usually clouds) and their average size, the HFR, which is a measure of focus. The graph along the bottom is the guiding: here the total error is 0.76 arcseconds, well under the 2.2 arcseconds each pixel covers, so the stars come out round.</figcaption>
         </figure>
@@ -144,8 +144,8 @@
       <section id="eye">
         <p class="kicker">Processing</p>
         <h2>But what does it really look like?</h2>
-        <p>The first thing most people ask about an astrophoto is what it would look like in person, with your own eyes. The honest answer is: almost nothing. Even the brightest nebulae look like faint gray smudges through a telescope. The eye just isn't built for very faint light. It takes in light for a fraction of a second at a time, while a camera can collect it for minutes per frame, and hours in total.</p>
-        <p>So does detail the eye can't see count as real? It's about as real as the stairs in a dark stairwell. You can't see them with the lights off, but you will still fall down them. The faint dust and gas of space is there whether or not our eyes can pick it up.</p>
+        <p>The first thing most people ask about an astrophoto is what it would look like in person, with your own eyes. The honest answer is pretty much nothing. Even the brightest nebulae look like faint gray smudges through a telescope. The eye just isn't built for very faint light. It takes in light for a fraction of a second at a time, while a camera can collect it for minutes per frame, and hours in total.</p>
+        <p>So if the camera picks up detail the eye can't, is that detail somehow not real? No. That would be like walking into a dark stairwell and deciding the stairs don't exist because the lights are off. You will fall down them whether you can see them or not, because they are, in fact, real. The faint dust and gas in space works the same way.</p>
       </section>
 
       <section id="data">
@@ -166,10 +166,10 @@
               <li><button type="button">Finished</button></li>
             </ol>
             <div class="steps-text" aria-live="polite">
-              <p>A single raw exposure, brightened as much as possible. The core of the galaxy is there, and not much else: everything faint is buried in noise.</p>
+              <p>A single raw exposure, brightened as much as possible. The core of the galaxy is there, and not much else, because everything faint is buried in noise.</p>
               <p>Many frames aligned on the stars and averaged together. The noise is random, so it averages out, while the galaxy is the same in every frame and builds up. The outer disk and dust lanes appear.</p>
               <p>Separate stacks through the red, green and blue filters, combined into one color image, the same way any camera makes color.</p>
-              <p>After calibrating the color, stretching the brightness so faint and bright parts both show, reducing noise and a lot of small adjustments: the finished image.</p>
+              <p>Then calibrating the color, stretching the brightness so the faint and bright parts both show, reducing noise, and a lot of small fiddly adjustments. This step takes longer than all the others put together.</p>
             </div>
           </div>
         </div>
@@ -188,7 +188,7 @@
         <h2>Are the colors real?</h2>
         <p>Would you walk into a forest at night and decide all the leaves are black because you can't see that they're green? Color in space works the same way: most of it is too faint for our eyes to see at all, but it's there.</p>
         <p>"True color" astrophotography is made exactly the way a phone camera makes a color picture: separate red, green and blue measurements combined into one image. The only difference is that a monochrome camera takes them one filter at a time. The colors in those images are as real as in any other photo.</p>
-        <p>Then there's "false color," which whoever named clearly never had to explain it to anyone. False-color images use narrowband filters that each see just one wavelength from one element, like the red light of hydrogen, and then assign each one to red, green or blue. The data in each channel is completely real. It just isn't the mix of colors your eye would see if it could. The usual choice is the "Hubble palette" (sulfur, hydrogen, oxygen as red, green, blue), which separates the gases nicely, but there's nothing special about it.</p>
+        <p>Then there's "false color." Whoever came up with that name clearly wasn't thinking ahead to when they'd have to explain that the colors in their false-color image aren't, in fact, false at all. These images use narrowband filters that each see just one wavelength from one element, like the red light of hydrogen, and then assign each one to red, green or blue. The data in each channel is completely real. It just isn't the mix of colors your eye would see if it could. The usual choice is the "Hubble palette" (sulfur, hydrogen, oxygen as red, green, blue), which separates the gases nicely, but there's nothing special about it.</p>
         <figure class="fig-wide" data-fig="palettes" data-alt="Six color versions of the same narrowband image of the North America Nebula" data-w="1200" data-sizes="(max-width: 1100px) 100vw, 1060px">
           <figcaption>The same sulfur, hydrogen and oxygen data of the North America Nebula, with the three gases assigned to red, green and blue in all six possible orders.</figcaption>
         </figure>
