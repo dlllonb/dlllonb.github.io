@@ -25,6 +25,7 @@
   <script type="module" src="/assets/js/gallery.js"></script>
   <script type="module" src="/assets/js/explain.js"></script>
   <script type="module" src="/assets/js/story.js"></script>
+  <script type="module" src="/assets/js/rail.js"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -51,7 +52,7 @@
 
     <div class="content article">
       <p class="lede">Nothing here actually gets looked through like a normal telescope. It's a lens, a camera, a lot of motors and cables and a small computer, and on a good night it collects data for hours while I'm asleep.</p>
-      <ul class="toc" aria-label="On this page">
+      <ul class="toc" aria-label="On this page" data-rail>
         <li><a href="#rig">The rig</a></li>
         <li><a href="#tracking">Tracking the stars</a></li>
         <li><a href="#train">The imaging train</a></li>
@@ -154,7 +155,7 @@
       <section id="data">
         <h2>From data to image</h2>
         <p>Every image starts out monochrome, faint, and noisy. This is what happens between the camera and the final picture, with the real data from my 2026 Andromeda:</p>
-        <div class="story build" data-story>
+        <div class="story build" data-story data-rail-hide>
           <div class="chapter">
             <figure><img src="/assets/img/pages/proc26-raw-960.webp" srcset="/assets/img/pages/proc26-raw-480.webp 480w, /assets/img/pages/proc26-raw-960.webp 960w, /assets/img/pages/proc26-raw-1600.webp 1600w" sizes="(max-width: 900px) 100vw, 60vw" width="960" height="703" alt="Andromeda Galaxy: one raw frame, as it was recorded" loading="lazy" decoding="async"><figcaption>One raw frame, as it was recorded</figcaption></figure>
             <div class="chapter-text"><h3>One frame</h3><p>A single two-minute exposure through the luminance (clear) filter, straight off the camera. It's almost completely black. The camera measures brightness on a linear scale, and apart from the galaxy's core, nearly everything out there is very faint.</p></div>

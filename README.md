@@ -36,7 +36,7 @@ assets/js/strip.js          shared sideways strip (eased buttons, drag with coas
 assets/js/tour.js           astrophotography H-alpha tour (strip + galactic-plane marker)
 assets/js/story.js          pinned scroll stories (about; equipment data-to-image)
 assets/js/motion.js         site-wide motion: page fades, scroll reveal, image fade-in, eased anchors, FLIP
-assets/js/ledger.js         science-page ledger highlight
+assets/js/rail.js           sticky section rail for [data-rail] contents (science ledger, equipment chips)
 assets/js/publications.js   author dots
 assets/js/projects.js       projects workbench
 assets/js/cv.js             CV swimlane timeline

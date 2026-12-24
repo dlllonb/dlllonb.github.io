@@ -495,23 +495,23 @@ figure:hover .fig-zoom, .fig-zoom:focus-visible { opacity: 1; }
 }
 @media (prefers-reduced-motion: reduce) { .story.build .chapter, .story.build .story-frames img, .story.build .story-cap, .story-ticks button { transition: none; } }
 
-/* ---------- science: the section rail (ledger.js), pinned under the header once the ledger is out of sight ---------- */
-.sci-rail {
+/* ---------- the section rail (rail.js), pinned under the header once the ledger is out of sight ---------- */
+.page-rail {
   position: sticky; top: var(--header-h); z-index: 5; height: 0; overflow: visible; margin: 0 calc(-1 * var(--gap));
   pointer-events: none;
 }
-.sci-rail ol {
+.page-rail ol {
   list-style: none; margin: 0; padding: .45rem var(--gap); display: flex; gap: .25rem 1.1rem; overflow-x: auto; scrollbar-width: none;
   background: rgba(7, 9, 15, .92); border-bottom: 1px solid var(--border); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
   opacity: 0; transform: translateY(-8px); transition: opacity .8s var(--ease-long), transform .8s var(--ease-long);
 }
-.sci-rail ol::-webkit-scrollbar { display: none; }
-.sci-rail.shown { pointer-events: auto; }
-.sci-rail.shown ol { opacity: 1; transform: none; }
-.sci-rail a { white-space: nowrap; font-size: .84rem; color: var(--text-muted); text-decoration: none; transition: color .5s var(--ease); }
-.sci-rail a span { font: 500 .72rem/1 var(--font-mono); margin-right: .2rem; }
-.sci-rail a:hover { color: var(--text); }
-.sci-rail a[aria-current] { color: var(--accent); }
-@media (prefers-reduced-motion: reduce) { .sci-rail ol, .sci-rail a { transition: none; } }
+.page-rail ol::-webkit-scrollbar { display: none; }
+.page-rail.shown { pointer-events: auto; }
+.page-rail.shown ol { opacity: 1; transform: none; }
+.page-rail a { white-space: nowrap; font-size: .8rem; color: var(--text-muted); text-decoration: none; transition: color .5s var(--ease); }
+.page-rail a span { font: 500 .72rem/1 var(--font-mono); margin-right: .2rem; }
+.page-rail a:hover { color: var(--text); }
+.page-rail a[aria-current] { color: var(--accent); }
+@media (prefers-reduced-motion: reduce) { .page-rail ol, .page-rail a { transition: none; } }
 
-html:has(.sci-rail) { scroll-padding-top: calc(var(--header-h) + 4.4rem); }   /* room for the section rail */
+html:has(.page-rail) { scroll-padding-top: calc(var(--header-h) + 4.4rem); }   /* room for the section rail */
