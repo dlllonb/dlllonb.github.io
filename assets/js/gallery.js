@@ -35,7 +35,7 @@ function toItem(rec, base) {
 
 function tileImg(v, alt, sizes) {
   const w0 = v.widths[0];
-  return `<img src="${src(v, w0)}" srcset="${srcset({ ...v, widths: v.widths.slice(0, 2) })}" sizes="${sizes}"
+  return `<img src="${src(v, w0)}" srcset="${srcset({ ...v, widths: v.widths.filter((w) => w <= 1000) })}" sizes="${sizes}"
     width="${w0}" height="${Math.round(w0 / v.aspect)}" alt="${esc(alt)}" loading="lazy" decoding="async">`;
 }
 

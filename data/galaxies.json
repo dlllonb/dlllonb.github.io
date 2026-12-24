@@ -248,7 +248,7 @@
     },
     {
       "id": "g-ngc4564",
-      "type": "lenticular",
+      "type": "elliptical",
       "title": "NGC 4564",
       "widths": [
         394
@@ -257,8 +257,9 @@
     },
     {
       "id": "g-ngc5229",
-      "type": "lenticular",
+      "type": "spiral",
       "title": "NGC 5229",
+      "note": "Seen exactly edge-on",
       "widths": [
         400,
         531
@@ -285,7 +286,7 @@
     },
     {
       "id": "g-ic3311",
-      "type": "lenticular",
+      "type": "spiral",
       "title": "IC 3311",
       "widths": [
         408
@@ -345,7 +346,7 @@
     },
     {
       "id": "g-ngc4371",
-      "type": "elliptical",
+      "type": "lenticular",
       "title": "NGC 4371",
       "widths": [
         260
@@ -373,7 +374,7 @@
     },
     {
       "id": "g-ngc4506",
-      "type": "elliptical",
+      "type": "spiral",
       "title": "NGC 4506",
       "widths": [
         400,
@@ -383,7 +384,7 @@
     },
     {
       "id": "g-ngc4531",
-      "type": "elliptical",
+      "type": "lenticular",
       "title": "NGC 4531",
       "widths": [
         400,
@@ -393,7 +394,7 @@
     },
     {
       "id": "g-ngc5473",
-      "type": "elliptical",
+      "type": "lenticular",
       "title": "NGC 5473",
       "widths": [
         367
@@ -402,7 +403,7 @@
     },
     {
       "id": "g-ic749",
-      "type": "elliptical",
+      "type": "spiral",
       "title": "IC 749",
       "widths": [
         275
@@ -430,8 +431,9 @@
     },
     {
       "id": "g-ic4263",
-      "type": "elliptical",
+      "type": "spiral",
       "title": "IC 4263",
+      "note": "Seen edge-on",
       "widths": [
         234
       ],
@@ -498,7 +500,7 @@
       "id": "g-m105-ngc3384-89",
       "type": "group",
       "title": "M105, NGC 3384 and NGC 3389",
-      "note": "Part of the Leo I group",
+      "note": "M105 and NGC 3384 are in the Leo I group; NGC 3389 is about twice as far away",
       "widths": [
         400,
         1000

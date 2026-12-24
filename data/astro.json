@@ -13,6 +13,7 @@
       "text": "A huge cloud of glowing hydrogen that really does look like a heart, if you squint a little. The young cluster in the middle, Melotte 15, is what powers it: its hottest stars carve out the hollow center and make the gas around it glow. The 2025 version is in the Hubble palette, with sulfur, hydrogen and oxygen mapped to red, green and blue. In the 2021 one the hydrogen stays red, the color it actually glows.",
       "widths": [
         480,
+        640,
         960,
         1600,
         2400
@@ -25,6 +26,7 @@
           "year": 2021,
           "widths": [
             480,
+            640,
             960,
             1600,
             2400
@@ -45,6 +47,7 @@
       "text": "Our nearest big neighbor, a spiral galaxy a bit larger than the Milky Way. It is about six full Moons across in the sky, so it fits a small telescope perfectly. This 2026 version also has an <a href=\"/astrophotography/andromeda/\">interactive page</a> where you can click on its star clusters, the background galaxies behind it, and the foreground stars I removed.",
       "widths": [
         480,
+        640,
         960,
         1600,
         2400
@@ -57,6 +60,7 @@
           "year": 2021,
           "widths": [
             480,
+            640,
             960,
             1600,
             2400
@@ -77,6 +81,7 @@
       "text": "The Horsehead is a cloud of dark dust standing in front of a sheet of glowing hydrogen. The bright star is Alnitak, the easternmost star in Orion's belt, and the Flame Nebula next to it is lit up by the stars hiding behind its dust lanes.",
       "widths": [
         480,
+        640,
         960,
         1600,
         2400
@@ -88,6 +93,7 @@
           "label": "Hydrogen-alpha",
           "widths": [
             480,
+            640,
             960,
             1600,
             2400
@@ -108,6 +114,7 @@
       "text": "The closest large star-forming region to us, and visible without a telescope as the fuzzy middle star of Orion's sword. The core is hundreds of times brighter than the faint dust around it, which makes this one much harder to process than it looks. The hydrogen-alpha version is a wider view that also takes in the Running Man Nebula.",
       "widths": [
         480,
+        640,
         960,
         1600,
         2400
@@ -119,6 +126,7 @@
           "label": "Hydrogen-alpha, wider",
           "widths": [
             480,
+            640,
             960,
             1600,
             2400
@@ -139,6 +147,7 @@
       "text": "A spiral galaxy seen face-on, caught in the middle of an encounter with its smaller companion, NGC 5195. The bridge of stars between them is the companion pulling on one of the Whirlpool's arms.",
       "widths": [
         480,
+        640,
         960,
         1600,
         2400
@@ -150,6 +159,7 @@
           "label": "Luminance",
           "widths": [
             480,
+            640,
             960,
             1600,
             2400
@@ -170,6 +180,7 @@
       "text": "A ring of hydrogen around the young star cluster NGC 2244, whose radiation and winds have blown the middle clear. Taking the stars out makes the dark globules of dust in the ring a lot easier to see.",
       "widths": [
         480,
+        640,
         960,
         1600,
         2400
@@ -181,6 +192,7 @@
           "label": "Starless",
           "widths": [
             480,
+            640,
             960,
             1600,
             2400
@@ -200,6 +212,7 @@
       "text": "The Heart Nebula's neighbor in Cassiopeia (the names were picked as a pair). In the Hubble palette, hydrogen is mapped to green, which is why it looks so different from the usual red.",
       "widths": [
         480,
+        640,
         960,
         1600,
         2400
@@ -218,6 +231,7 @@
       "text": "One of the brightest nebulae of the summer, in the direction of the center of the Milky Way. From Virginia it never gets more than about 28° above the horizon, so imaging it is always a race against the trees and the haze.",
       "widths": [
         480,
+        640,
         960,
         1600,
         2400
@@ -229,6 +243,7 @@
           "label": "Starless",
           "widths": [
             480,
+            640,
             960,
             1600,
             2400
@@ -249,6 +264,7 @@
       "text": "Named for their shapes: in a wide view the North America Nebula really does look like the continent. This frame is centered on the dark cloud between the two, with the bright 'Cygnus Wall' along the top and the Pelican's head at the bottom. Both are part of the same cloud, split up by that band of dust in front.",
       "widths": [
         480,
+        640,
         960,
         1600,
         2400
@@ -260,6 +276,7 @@
           "label": "Hydrogen and oxygen",
           "widths": [
             480,
+            640,
             960,
             1600,
             2400
@@ -276,6 +293,7 @@
       "text": "A 20-panel mosaic of the full Moon, taken through a 6-inch Schmidt-Cassegrain telescope. The Moon is too big for that telescope's field of view, so the panels were shot one at a time and stitched together afterwards.",
       "widths": [
         480,
+        640,
         960,
         1600,
         2400
@@ -293,6 +311,7 @@
       "text": "The Trifid is split into three lobes by dark lanes of dust, and it has all three kinds of nebula in one place: red emission from hydrogen, blue light reflected off dust, and dark dust blocking the light behind it. The open cluster M21 sits off to the side.",
       "widths": [
         480,
+        640,
         960,
         1600,
         2400
@@ -310,6 +329,7 @@
       "text": "The Seven Sisters, probably the best-known star cluster in the sky. The haze around the stars is a cloud of dust that the cluster happens to be passing through, reflecting their light. This is 30 minutes of luminance only, so the haze isn't its usual blue, but it is all there.",
       "widths": [
         480,
+        640,
         960,
         1600,
         2400
@@ -327,6 +347,7 @@
       "text": "The 'tadpoles' are the two dark knots with tails near the center, each about 10 light-years long. Their tails point away from the young cluster NGC 1893, whose radiation and winds are pushing them back.",
       "widths": [
         480,
+        640,
         960,
         1600
       ],
@@ -343,6 +364,7 @@
       "text": "The third-largest galaxy in our Local Group, after Andromeda and the Milky Way. The pink knots in its arms are star-forming regions like the Orion Nebula, only many times larger.",
       "widths": [
         480,
+        640,
         960,
         1600,
         2344
@@ -373,6 +395,7 @@
       "text": "Home of the Pillars of Creation, the columns of gas and dust that Hubble made famous in 1995. They are the small dark fingers near the center. The other views zoom in on them and put them next to Hubble's version (theirs is a bit sharper).",
       "widths": [
         480,
+        640,
         960,
         1600,
         2400
@@ -384,6 +407,7 @@
           "label": "Pillars",
           "widths": [
             480,
+            640,
             960,
             1787
           ],
@@ -395,6 +419,7 @@
           "credit": "Hubble image: NASA, ESA and the Hubble Heritage Team",
           "widths": [
             480,
+            640,
             1125
           ],
           "aspect": 1.8719
@@ -413,6 +438,7 @@
       "text": "A mosaic across the clouds of hydrogen around Sadr, the star in the middle of the Northern Cross. The small bubble at the edge is the Crescent Nebula. The whole area is part of the Milky Way's disk, which is why it is so packed with stars and gas.",
       "widths": [
         480,
+        640,
         960,
         1600,
         2400
@@ -424,6 +450,7 @@
           "label": "Hydrogen-alpha",
           "widths": [
             480,
+            640,
             960,
             1600,
             2400
@@ -443,6 +470,7 @@
       "text": "A curved line of galaxies through the heart of the Virgo Cluster. The two big round ones are the elliptical galaxies M84 and M86, and there are dozens of smaller ones if you look closely. Some of them have their own close-ups in the <a href=\"/astrophotography/galaxies/\">galaxy collection</a>.",
       "widths": [
         480,
+        640,
         960,
         1600,
         2400
@@ -459,6 +487,7 @@
       "text": "A wider view of the same part of the sky as the Lagoon and Trifid images: the Lagoon is the big pink cloud, the Trifid is the smaller one, and everything around them is the dense star fields toward the center of our galaxy.",
       "widths": [
         480,
+        640,
         960,
         1600,
         2400
@@ -488,6 +517,7 @@
       "text": "The Cone is the small dark spike of dust on the left, pointing into the glowing gas. The bright stars around it form the Christmas Tree Cluster, which is easier to see if you turn your head (the tree is sideways in this framing).",
       "widths": [
         480,
+        640,
         960,
         1600,
         2400
@@ -506,6 +536,7 @@
       "text": "A ball of about half a million stars, some of the oldest in the galaxy. Globular clusters orbit in the halo around the Milky Way rather than in its disk.",
       "widths": [
         480,
+        640,
         960,
         1600,
         2400
@@ -518,6 +549,7 @@
           "year": 2021,
           "widths": [
             480,
+            640,
             960,
             1600,
             2400
@@ -538,6 +570,7 @@
       "text": "The expanding shell of a star that exploded something like 10,000 to 20,000 years ago. It now covers about six full Moons of sky. The mosaic shows the whole loop in hydrogen-alpha, and the color views zoom in on its eastern and western edges.",
       "widths": [
         480,
+        640,
         960,
         1600,
         2400
@@ -549,6 +582,7 @@
           "label": "Eastern Veil",
           "widths": [
             480,
+            640,
             960,
             1600,
             2400
@@ -560,6 +594,7 @@
           "label": "Western Veil",
           "widths": [
             480,
+            640,
             960,
             1600,
             2400
@@ -579,6 +614,7 @@
       "text": "Also known as the Swan Nebula, which matches the shape better than the Omega does. It is one of the brightest and most massive star-forming regions in our galaxy.",
       "widths": [
         480,
+        640,
         960,
         1600,
         2400
@@ -596,6 +632,7 @@
       "text": "Three spiral galaxies in the same small group, close enough to pull on each other. The edge-on one, NGC 3628, has a long faint tail of stars that was stretched out by the interaction.",
       "widths": [
         480,
+        640,
         960,
         1600,
         2400
@@ -613,6 +650,7 @@
       "text": "What is left of a star whose explosion was recorded in 1054 AD, when it was bright enough to see in daylight for weeks. At its center is a pulsar, the collapsed core of the star, still spinning about 30 times a second.",
       "widths": [
         480,
+        640,
         960,
         1600,
         2400
@@ -628,6 +666,7 @@
       "text": "The brightest comet in years, low over the trees in July 2020. It was easy to see without a telescope, tail and all.",
       "widths": [
         480,
+        640,
         960,
         1218
       ],
@@ -643,6 +682,7 @@
       "text": "Two nebulae that only look like neighbors. The Flaming Star (top right) is about 1,500 light-years away, and the Tadpoles (bottom left) are roughly eight times farther away.",
       "widths": [
         480,
+        640,
         960,
         1600,
         2400
@@ -660,6 +700,7 @@
       "text": "A shell blown by a Wolf-Rayet star, a massive, very hot star near the end of its life. Its strong wind is slamming into the gas it shed earlier, and the crescent is where they collide. In hydrogen-alpha.",
       "widths": [
         480,
+        640,
         960,
         1600,
         2400
@@ -688,6 +729,7 @@
           "year": 2021,
           "widths": [
             480,
+            640,
             960,
             1600,
             2142
@@ -713,6 +755,7 @@
           "label": "Wider",
           "widths": [
             480,
+            640,
             803
           ],
           "aspect": 1.0881
@@ -739,6 +782,7 @@
           "label": "Bird",
           "widths": [
             480,
+            640,
             1117
           ],
           "aspect": 1.2356
@@ -754,6 +798,7 @@
       "text": "The summer Milky Way setting over a lake, with a camera on a tripod. The timelapse shows the sky turning above it through the night.",
       "widths": [
         480,
+        640,
         960,
         1600,
         2400
@@ -783,6 +828,7 @@
       "text": "Seen almost exactly edge-on, with a dark dust lane cutting across a very bright central bulge. In luminance only.",
       "widths": [
         480,
+        640,
         960,
         1698
       ],
@@ -799,6 +845,7 @@
       "text": "A big face-on spiral, nearly twice the size of the Milky Way. Its light is spread out over a large area, so it takes a lot of exposure time to bring out the faint outer arms.",
       "widths": [
         480,
+        640,
         960,
         1600,
         2400
@@ -814,6 +861,7 @@
       "text": "A 100 km crater with an unusually smooth, dark floor, flooded by lava long after the impact. It sits on the edge of the Sea of Rains (Mare Imbrium), next to the Alps.",
       "widths": [
         480,
+        640,
         858
       ],
       "aspect": 1.4518,
@@ -837,6 +885,7 @@
       "text": "The full Moon with the color saturation turned way up. The colors are real, just exaggerated: the blue areas are rich in titanium, and the orange-brown areas have less of it.",
       "widths": [
         480,
+        640,
         960,
         1600,
         1920
@@ -853,6 +902,7 @@
       "text": "From my hydrogen-alpha tour of the Milky Way. IC 1396 is a huge, faint ring of hydrogen, and the trunk is the dark, curling column of dust pushing into it.",
       "widths": [
         480,
+        640,
         1019
       ],
       "aspect": 1.3733
@@ -867,6 +917,7 @@
       "text": "Two star clusters that just happen to line up. M35 is young and fairly close, at about 2,800 light-years. NGC 2158, the small, dense, yellowish clump, is about four times farther away and much older.",
       "widths": [
         480,
+        640,
         960,
         1600,
         2400
@@ -883,6 +934,7 @@
       "text": "The 'green comet' of early 2023. The green comes from carbon molecules in the comet's coma glowing in sunlight. In the animation you can watch it move against the background stars.",
       "widths": [
         480,
+        640,
         960,
         1288
       ],
@@ -911,6 +963,7 @@
       "text": "Another supernova remnant, much older than the Crab: estimates of its age run from about 3,000 to 30,000 years. In hydrogen-alpha.",
       "widths": [
         480,
+        640,
         960,
         1600,
         2400
@@ -936,6 +989,7 @@
       "text": "A lunar mountain range on the edge of the Sea of Rains, with peaks up to about 5 km high. The mountains are the raised rim of the basin, thrown up by the impact that made it.",
       "widths": [
         480,
+        640,
         960,
         1227
       ],
@@ -951,6 +1005,7 @@
       "text": "Another stop on the hydrogen-alpha tour. It is named for its shape, and it stretches about five full Moons across the sky, but it is very faint.",
       "widths": [
         480,
+        640,
         1002
       ],
       "aspect": 1.3541
@@ -978,6 +1033,7 @@
       "text": "A small emission nebula up near Orion's raised club. With some imagination, the dark lanes make a monkey's face in profile.",
       "widths": [
         480,
+        640,
         960,
         1600,
         2400
@@ -992,6 +1048,7 @@
       "text": "The terminator is the line between lunar day and night. The Sun is low there, so even small craters cast long shadows, which is why this is the best place to look with a telescope.",
       "widths": [
         480,
+        640,
         960,
         1600,
         2052
@@ -1009,6 +1066,7 @@
       "text": "A young star cluster wrapped in the gas it formed from. The outline is supposed to look like a wizard in a pointed hat. In hydrogen-alpha.",
       "widths": [
         480,
+        640,
         960,
         1600,
         2400
@@ -1023,6 +1081,7 @@
       "text": "The core of the Milky Way above a line of hills, from a dark site away from city lights.",
       "widths": [
         480,
+        640,
         960,
         1600,
         2400
@@ -1037,6 +1096,7 @@
       "text": "The Moon taking a bite out of the Sun during the eclipse of April 8, 2024, with a small sunspot still visible on the uncovered part.",
       "widths": [
         480,
+        640,
         960,
         1600
       ],
@@ -1053,6 +1113,7 @@
       "text": "A faint nebula with a bright rim along one edge and a dark 'mouth' of dust, which is where the name comes from. It is hard to pull out of the dust around it.",
       "widths": [
         480,
+        640,
         960,
         1600,
         2400
@@ -1067,6 +1128,7 @@
       "text": "The Milky Way coming up over the trees on a summer night.",
       "widths": [
         480,
+        640,
         960,
         1600,
         2400
@@ -1081,6 +1143,7 @@
       "text": "Stars and dark dust lanes toward the center of our galaxy. Almost every point of light here is a star in the Milky Way.",
       "widths": [
         480,
+        640,
         960,
         1600,
         2400
@@ -1095,6 +1158,7 @@
       "text": "More than 60 small galaxies, cropped out of my wider images and sorted by type.",
       "widths": [
         480,
+        640,
         960,
         1624
       ],

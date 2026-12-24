@@ -1,0 +1,123 @@
+{
+  "_comment": "Page banners: the middle strip of each photo (what a wide screen shows), at a quality the banner's dark overlay hides. Used as --banner on inner pages.",
+  "source_root": "../../Astrophotography/Finals",
+  "out_dir": "assets/img/banners",
+  "data_file": "data/banners.json",
+  "widths": [
+    1600
+  ],
+  "quality": 68,
+  "images": [
+    {
+      "id": "m33",
+      "src": "Galaxies/M33.jpg",
+      "crop": [
+        0,
+        0.25,
+        1,
+        0.75
+      ]
+    },
+    {
+      "id": "andromeda",
+      "src": "Galaxies/Andromeda/2026/Andromeda26.png",
+      "crop": [
+        0,
+        0.25,
+        1,
+        0.75
+      ]
+    },
+    {
+      "id": "north-america",
+      "src": "Nebulae/North American 2.jpg",
+      "crop": [
+        0,
+        0.25,
+        1,
+        0.75
+      ]
+    },
+    {
+      "id": "markarian",
+      "src": "Galaxies/Markarian's Chain.jpg",
+      "crop": [
+        0,
+        0.25,
+        1,
+        0.75
+      ]
+    },
+    {
+      "id": "orion",
+      "src": "Nebulae/Orion M42.jpg",
+      "crop": [
+        0,
+        0.25,
+        1,
+        0.75
+      ]
+    },
+    {
+      "id": "veil-east",
+      "src": "Nebulae/Eastern Veil.jpg",
+      "crop": [
+        0,
+        0.25,
+        1,
+        0.75
+      ]
+    },
+    {
+      "id": "rosette",
+      "src": "Nebulae/Rosette.jpg",
+      "crop": [
+        0,
+        0.25,
+        1,
+        0.75
+      ]
+    },
+    {
+      "id": "soul",
+      "src": "Nebulae/Soul.jpg",
+      "crop": [
+        0,
+        0.25,
+        1,
+        0.75
+      ]
+    },
+    {
+      "id": "trifid",
+      "src": "Nebulae/Trifid and M21.jpg",
+      "crop": [
+        0,
+        0.25,
+        1,
+        0.75
+      ],
+      "quality": 55
+    },
+    {
+      "id": "western-veil",
+      "src": "Nebulae/Western Veil.jpg",
+      "crop": [
+        0,
+        0.25,
+        1,
+        0.75
+      ]
+    },
+    {
+      "id": "sadr-crescent",
+      "src": "Nebulae/Sadr-Crescent Mosaic C.jpg",
+      "crop": [
+        0,
+        0.25,
+        1,
+        0.75
+      ]
+    }
+  ]
+}

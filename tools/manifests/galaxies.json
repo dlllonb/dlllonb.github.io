@@ -187,14 +187,15 @@
     {
       "id": "g-ngc4564",
       "src": "lenticular/ngc4564.jpg",
-      "type": "lenticular",
+      "type": "elliptical",
       "title": "NGC 4564"
     },
     {
       "id": "g-ngc5229",
       "src": "lenticular/ngc5229.jpg",
-      "type": "lenticular",
-      "title": "NGC 5229"
+      "type": "spiral",
+      "title": "NGC 5229",
+      "note": "Seen exactly edge-on"
     },
     {
       "id": "g-ngc5422",
@@ -211,7 +212,7 @@
     {
       "id": "g-ic3311",
       "src": "lenticular/ic3311.jpg",
-      "type": "lenticular",
+      "type": "spiral",
       "title": "IC 3311"
     },
     {
@@ -250,7 +251,7 @@
     {
       "id": "g-ngc4371",
       "src": "eliptical/ngc4371.jpg",
-      "type": "elliptical",
+      "type": "lenticular",
       "title": "NGC 4371"
     },
     {
@@ -268,25 +269,25 @@
     {
       "id": "g-ngc4506",
       "src": "eliptical/ngc4506.jpg",
-      "type": "elliptical",
+      "type": "spiral",
       "title": "NGC 4506"
     },
     {
       "id": "g-ngc4531",
       "src": "eliptical/ngc4531.jpg",
-      "type": "elliptical",
+      "type": "lenticular",
       "title": "NGC 4531"
     },
     {
       "id": "g-ngc5473",
       "src": "eliptical/ngc5473.jpg",
-      "type": "elliptical",
+      "type": "lenticular",
       "title": "NGC 5473"
     },
     {
       "id": "g-ic749",
       "src": "eliptical/ic749.jpg",
-      "type": "elliptical",
+      "type": "spiral",
       "title": "IC 749"
     },
     {
@@ -304,8 +305,9 @@
     {
       "id": "g-ic4263",
       "src": "eliptical/ic4263.jpg",
-      "type": "elliptical",
-      "title": "IC 4263"
+      "type": "spiral",
+      "title": "IC 4263",
+      "note": "Seen edge-on"
     },
     {
       "id": "g-m82",
@@ -349,7 +351,7 @@
       "src": "group interaction/m105 ngc3384-89.jpg",
       "type": "group",
       "title": "M105, NGC 3384 and NGC 3389",
-      "note": "Part of the Leo I group"
+      "note": "M105 and NGC 3384 are in the Leo I group; NGC 3389 is about twice as far away"
     },
     {
       "id": "g-ngc4231-2",

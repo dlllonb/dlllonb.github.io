@@ -4,6 +4,7 @@
   "data_file": "data/astro.json",
   "widths": [
     480,
+    640,
     960,
     1600,
     2400
