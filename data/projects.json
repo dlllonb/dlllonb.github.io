@@ -23,7 +23,7 @@
     {
       "id": "heliostat", "title": "A new lens for the heliostat", "year": "2023–25", "tags": ["hardware", "sky"], "size": "tall",
       "img": "heliostat-sketch", "img2": "heliostat-lensholder",
-      "blurb": "UChicago's Sun telescope needed a new lens. So I found one.",
+      "blurb": "UChicago's Sun telescope needed a new lens, so I figured out which one and put it in.",
       "text": "<p>The Kersten physics building at UChicago has a heliostat: a mirror on the roof that tracks the Sun and sends its light about 10 meters down to a table, where you can look at a big projected image of the Sun. It needed a new primary lens, so I worked out what focal length it needed with a simple optics simulation (and the sketch here), designed and 3D-printed a holder, and installed it. Then I ran public demos with it.</p>"
     },
     {
@@ -36,7 +36,7 @@
       "id": "contours", "title": "Controlled Contours", "year": "2025", "tags": ["hardware"], "size": "wide",
       "img": "canvas",
       "blurb": "A fabric surface you reshape by waving your hand over it.",
-      "text": "<p>For an actuated interfaces class: a stretchy fabric over a set of servo-driven supports, each with its own distance sensor. Moving your hand over a sensor raises or lowers that support, so you can sculpt the shape of the surface without ever touching it.</p><p>I originally wanted the supports to move straight up and down, and ended up using the servos' rotation instead. Same idea, slightly different interaction.</p>"
+      "text": "<p>For an actuated interfaces class: a stretchy fabric over a set of servo-driven supports, each with its own distance sensor. Moving your hand over a sensor raises or lowers that support, so you can sculpt the shape of the surface without ever touching it.</p><p>I originally wanted the supports to move straight up and down, and ended up using the servos' rotation instead. It's the same idea, just a slightly different interaction.</p>"
     },
     {
       "id": "orrery", "title": "An exoplanet orrery", "year": "2025", "tags": ["hardware", "code"],
@@ -79,7 +79,7 @@
       "id": "photometry", "title": "Light curves from the backyard", "tags": ["code", "sky"],
       "glyph": "star",
       "blurb": "My own photometry code, for variable stars.",
-      "text": "<p>Back in high school I wrote Python code to measure how the brightness of variable stars changes over a night, from my own images. The curves matched published TESS data fairly well, at about a tenth of a magnitude. Not good enough for exoplanets, but not bad for a backyard.</p>",
+      "text": "<p>Back in high school I wrote Python code to measure how the brightness of variable stars changes over a night, from my own images. The curves matched published TESS data fairly well, at about a tenth of a magnitude. That's not good enough for exoplanets yet, but I was pretty happy with it for a backyard.</p>",
       "links": [["Science with the same telescope", "/astrophotography/science/"]]
     },
     {
@@ -104,7 +104,7 @@
     {
       "id": "color-wheel", "title": "A color wheel, over the Moon", "tags": ["fun", "sky"],
       "img": "colorwheel-moon",
-      "blurb": "For an art class.",
+      "blurb": "Photos sorted by color, over the Moon.",
       "text": "<p>For an art class: a color wheel built out of photos sorted by color, laid over one of my Moon pictures.</p>"
     },
     {

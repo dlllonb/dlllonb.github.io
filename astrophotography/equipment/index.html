@@ -47,7 +47,7 @@
     </nav>
 
     <div class="content article">
-      <p class="lede">People are usually a bit disappointed to hear that nobody actually looks through my telescope. It's a lens, a camera, a lot of motors and cables and a small computer, and on a good night it collects data for hours while I'm asleep. The first half of this page is the gear and how a night runs. The second half is what happens to the data afterwards, which is the part people usually have questions about (and also where I cut the most corners).</p>
+      <p class="lede">People are usually a bit disappointed to hear that nobody actually looks through my telescope. It's a lens, a camera, a lot of motors and cables and a small computer, and on a good night it collects data for hours while I'm asleep. The first half of this page is the gear and how a night runs. The second half is what happens to the data afterwards, which is the part people usually have questions about.</p>
       <ul class="toc" aria-label="On this page">
         <li><a href="#rig">The rig</a></li>
         <li><a href="#tracking">Tracking the stars</a></li>
@@ -105,7 +105,7 @@
       <!-- ===== Imaging train ===== -->
       <section id="train">
         <h2>The imaging train</h2>
-        <p>The basic idea is the same as any other camera: light goes in, hits a sensor, and an image comes out. Everything between the front lens and the sensor acts as one big camera lens, and my refractor actually isn't much more "zoomed in" than a big telephoto lens. The difference is what's behind it.</p>
+        <p>It's basically the same as any other camera, where light goes in, hits a sensor, and turns into an image. Everything between the front lens and the sensor acts as one big camera lens, and my refractor actually isn't much more "zoomed in" than a big telephoto lens. The difference is what's behind it.</p>
         <div class="split">
           <div>
             <p><b>Why monochrome?</b> A normal color camera has a grid of tiny red, green and blue filters over its pixels, so each pixel only ever sees one color. A monochrome camera uses every pixel for every filter instead, which makes it more sensitive, and it means I can use <em>narrowband</em> filters that only let through the light from glowing hydrogen, oxygen or sulfur. Those cut out almost all light pollution (and moonlight), which is the only reason I can image nebulae from a suburban backyard at all.</p>
@@ -145,7 +145,7 @@
         <p class="kicker">Processing</p>
         <h2>But what does it really look like?</h2>
         <p>The first thing most people ask about an astrophoto is what it would look like in person, with your own eyes. The honest answer is pretty much nothing. Even the brightest nebulae look like faint gray smudges through a telescope. The eye just isn't built for very faint light. It takes in light for a fraction of a second at a time, while a camera can collect it for minutes per frame, and hours in total.</p>
-        <p>So if the camera picks up detail the eye can't, is that detail somehow not real? No. That would be like walking into a dark stairwell and deciding the stairs don't exist because the lights are off. You will fall down them whether you can see them or not, because they are, in fact, real. The faint dust and gas in space works the same way.</p>
+        <p>So if the camera picks up detail the eye can't, is that detail somehow not real? No. That would be like walking into a dark stairwell and deciding the stairs don't exist because the lights are off. You will fall down them whether you can see them or not, because they are, in fact, real.</p>
       </section>
 
       <section id="data">
@@ -178,15 +178,15 @@
             <figcaption>Four versions of the same Andromeda data. Which one is "right"?</figcaption>
           </figure>
           <div>
-            <p>A common worry is that astrophotos are "Photoshopped." Good processing never adds anything that isn't in the data, or takes out anything that is. But there's still a lot of judgment involved: how far to stretch, how much to sharpen, and what "natural" color even means for something no one has ever seen in color. Even with a broadband target like Andromeda, it's hard to know which version is the most true to life.</p>
-            <p>My newest images, like the <a href="/astrophotography/andromeda/">2026 Andromeda</a>, are processed largely with scripts, which makes every step written down and repeatable.</p>
+            <p>A common worry is that astrophotos are "Photoshopped." The rule I try to follow is that processing shouldn't add anything that isn't in the data (taking the stars out is the big exception, more on that below). But there's still a lot of judgment involved: how far to stretch, how much to sharpen, and what "natural" color even means for something no one has ever seen in color. Even with a broadband target like Andromeda, it's hard to know which version is the most true to life.</p>
+            <p>My newest images, like the <a href="/astrophotography/andromeda/">2026 Andromeda</a>, are processed largely with scripts, which means every step is written down and repeatable.</p>
           </div>
         </div>
       </section>
 
       <section id="color">
         <h2>Are the colors real?</h2>
-        <p>Would you walk into a forest at night and decide all the leaves are black because you can't see that they're green? Color in space works the same way: most of it is too faint for our eyes to see at all, but it's there.</p>
+        <p>Would you walk into a forest at night and decide all the leaves are black because you can't see that they're green? Hopefully not. Color in space is the same deal. Most of it is too faint for our eyes to pick up at all, but it's there.</p>
         <p>"True color" astrophotography is made exactly the way a phone camera makes a color picture: separate red, green and blue measurements combined into one image. The only difference is that a monochrome camera takes them one filter at a time. The colors in those images are as real as in any other photo.</p>
         <p>Then there's "false color." Whoever came up with that name clearly wasn't thinking ahead to when they'd have to explain that the colors in their false-color image aren't, in fact, false at all. These images use narrowband filters that each see just one wavelength from one element, like the red light of hydrogen, and then assign each one to red, green or blue. The data in each channel is completely real. It just isn't the mix of colors your eye would see if it could. The usual choice is the "Hubble palette" (sulfur, hydrogen, oxygen as red, green, blue), which separates the gases nicely, but there's nothing special about it.</p>
         <figure class="fig-wide" data-fig="palettes" data-alt="Six color versions of the same narrowband image of the North America Nebula" data-w="1200" data-sizes="(max-width: 1100px) 100vw, 1060px">
@@ -198,7 +198,7 @@
         <h2>Starless images</h2>
         <div class="split">
           <div>
-            <p>Taking things out of an image is generally frowned upon in astrophotography, but one interesting exception is removing the stars. Software (these days, a neural network trained for exactly this) can separate the stars from everything else, which shows off the gas and dust structure that the stars normally distract from.</p>
+            <p>Taking things out of an image is generally frowned upon in astrophotography, but removing the stars is a pretty common exception. Software (these days, a neural network trained for exactly this) can separate the stars from everything else, which shows off the gas and dust structure that the stars normally distract from.</p>
             <p>It works best on nebulae shot in narrowband. Drag the slider to compare.</p>
           </div>
           <div class="compare" style="--ar:1.1973">
@@ -213,7 +213,7 @@
 
       <section id="progress">
         <h2>Getting better</h2>
-        <p>The Orion Nebula is the first deep-sky target almost everyone tries, and it's one I keep going back to. Here are five of my attempts, oldest first. Some of the difference is better equipment, but a lot of it is just learning how to process.</p>
+        <p>The Orion Nebula is the first deep-sky target almost everyone tries, and it's one I keep going back to. Here are five of my attempts, oldest first. Better equipment helped, but honestly most of the difference is me slowly figuring out how to process.</p>
         <figure class="timeline" data-fig="m42-progress" data-title="Five attempts at the Orion Nebula, oldest first" data-alt="Five images of the Orion Nebula, from earliest to latest" data-w="1800" data-sizes="(max-width: 1100px) 100vw, 1060px">
           <ol aria-hidden="true"><li>First try</li><li></li><li></li><li></li><li>Latest</li></ol>
         </figure>
