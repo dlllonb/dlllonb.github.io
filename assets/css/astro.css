@@ -478,3 +478,24 @@ figure:hover .fig-zoom, .fig-zoom:focus-visible { opacity: 1; }
   .story.build.staged .chapter:last-child { min-height: 50vh; }
 }
 @media (prefers-reduced-motion: reduce) { .story.build .chapter, .story.build .story-frames img, .story.build .story-cap, .story-ticks button { transition: none; } }
+
+/* ---------- science: the section rail (ledger.js), pinned under the header once the ledger is out of sight ---------- */
+.sci-rail {
+  position: sticky; top: var(--header-h); z-index: 5; height: 0; overflow: visible; margin: 0 calc(-1 * var(--gap));
+  pointer-events: none;
+}
+.sci-rail ol {
+  list-style: none; margin: 0; padding: .45rem var(--gap); display: flex; gap: .25rem 1.1rem; overflow-x: auto; scrollbar-width: none;
+  background: rgba(7, 9, 15, .92); border-bottom: 1px solid var(--border); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+  opacity: 0; transform: translateY(-8px); transition: opacity .8s var(--ease-long), transform .8s var(--ease-long);
+}
+.sci-rail ol::-webkit-scrollbar { display: none; }
+.sci-rail.shown { pointer-events: auto; }
+.sci-rail.shown ol { opacity: 1; transform: none; }
+.sci-rail a { white-space: nowrap; font-size: .84rem; color: var(--text-muted); text-decoration: none; transition: color .5s var(--ease); }
+.sci-rail a span { font: 500 .72rem/1 var(--font-mono); margin-right: .2rem; }
+.sci-rail a:hover { color: var(--text); }
+.sci-rail a[aria-current] { color: var(--accent); }
+@media (prefers-reduced-motion: reduce) { .sci-rail ol, .sci-rail a { transition: none; } }
+
+html:has(.sci-rail) { scroll-padding-top: calc(var(--header-h) + 4.4rem); }   /* room for the section rail */
