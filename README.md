@@ -8,7 +8,12 @@ Plain HTML, CSS, and JavaScript with no framework or build step.
 
 ```
 index.html                  home (rotating astrophoto background)
-<page>/index.html           about, research, publications, projects, cv, contact
+about/                      story, bookshelf (data/books.json)
+research/                   current work + two interactive demos
+publications/               papers, software, talks
+projects/                   workbench grid + detail panel (data/projects.json)
+cv/                         timeline + full CV; prints to assets/files/cv.pdf
+contact/                    contact list + "tonight over Charlottesville"
 astrophotography/           gallery (filters + full-screen viewer)
   andromeda/                interactive Andromeda image
   galaxies/                 galaxy collection, sorted by type
@@ -25,6 +30,12 @@ assets/js/gallery.js        gallery, galaxy collection, zoomable figures
 assets/js/lightbox.js       full-screen image viewer
 assets/js/explain.js        before/after slider and step-through figures
 assets/js/a26.js            Andromeda viewer
+assets/js/bookshelf.js      about-page bookshelf
+assets/js/research.js       research demos (polarization leakage, grating)
+assets/js/publications.js   author dots + first-author filter
+assets/js/projects.js       projects workbench
+assets/js/cv.js             CV swimlane timeline
+assets/js/tonight.js        Sun/Moon/darkness for Charlottesville (no network)
 assets/img/                 optimized images only (generated)
 data/                       JSON content read by the pages
 tools/                      image scripts + manifests
@@ -52,6 +63,7 @@ Each set of images has a manifest in `tools/manifests/` that lists sources, crop
 | `galaxies.json` | galaxy collection | `assets/img/galaxies/`, `data/galaxies.json` |
 | `figures.json` | figures on the science and equipment pages | `assets/img/astro/fig/`, `data/figures.json` |
 | `banners.json` | page banners (middle strip of a photo) | `assets/img/banners/` |
+| `pages.json` | photos and figures on about, research and projects | `assets/img/pages/`, `data/pages.json` |
 
 After editing a manifest:
 
@@ -75,6 +87,12 @@ Add an entry to `tools/manifests/astro.json` with `id`, `src`, `cat`
 `con`, `dist`, `text` (may contain links) and `variants` for other versions. Then run
 `python tools/optimize_images.py astro`. A gallery image can be linked directly as
 `/astrophotography/#<id>`.
+
+## CV PDF
+
+`assets/files/cv.pdf` is printed from `/cv/` itself (print stylesheet in `assets/css/cv.css`).
+With a local server on port 8765, run `python tools/make_cv_pdf.py` (needs Playwright).
+Edit `cv/index.html`, not the PDF.
 
 ## New pages
 

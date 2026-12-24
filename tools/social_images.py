@@ -38,6 +38,8 @@ IMAGES = [
     {"id": "science", "src": "Nebulae/Eastern Veil.jpg", "center": [0.5, 0.5], "zoom": 1.0},
     {"id": "equipment", "src": "Nebulae/Rosette.jpg", "center": [0.5, 0.5], "zoom": 1.0},
     {"id": "research", "src": "@repo/_originals/pages/grating-sky.png", "center": [0.5, 0.5], "zoom": 1.0},
+    {"id": "projects", "src": "@repo/_originals/pages/pcb-board.jpg", "center": [0.5, 0.5], "zoom": 1.0},
+    {"id": "about", "src": "@repo/_originals/pages/aurora-chicago.jpg", "center": [0.5, 0.5], "zoom": 1.0},
 ]
 
 
