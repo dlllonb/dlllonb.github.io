@@ -108,11 +108,14 @@ export function flip(items, mutate, { dur = 700 } = {}) {
     el.animate([{ transformOrigin: "0 0", transform: `translate(${dx}px, ${dy}px) scale(${sx}, ${sy})` }, { transformOrigin: "0 0", transform: "none" }], { duration: dur, easing: EASE });
   }
   // tiles that just left get a short fade on a ghost copy, so they don't simply blink out
+  // (the ghost goes in the same parent, so the page's styles for it still apply)
   for (const el of leaving) if (el.hidden) {
-    const r = before.get(el), g = el.cloneNode(true);
-    Object.assign(g.style, { position: "absolute", left: `${r.left + scrollX}px`, top: `${r.top + scrollY}px`, width: `${r.width}px`, height: `${r.height}px`, margin: 0, pointerEvents: "none", zIndex: 1 });
-    g.hidden = false; g.removeAttribute("id"); g.setAttribute("aria-hidden", "true");
-    document.body.append(g);
+    const box = el.parentElement, r = before.get(el), g = el.cloneNode(true);
+    if (getComputedStyle(box).position === "static") box.style.position = "relative";
+    const p = box.getBoundingClientRect();
+    Object.assign(g.style, { position: "absolute", left: `${r.left - p.left - box.clientLeft}px`, top: `${r.top - p.top - box.clientTop}px`, width: `${r.width}px`, height: `${r.height}px`, margin: 0, pointerEvents: "none", zIndex: 1 });
+    g.hidden = false; g.removeAttribute("id"); g.removeAttribute("data-id"); g.setAttribute("aria-hidden", "true"); g.inert = true;
+    box.append(g);
     g.animate([{ opacity: 1, transform: "none" }, { opacity: 0, transform: "scale(.94)" }], { duration: 380, easing: "ease-in", fill: "forwards" }).onfinish = () => g.remove();
   }
 }

@@ -1,6 +1,7 @@
 /* projects.js: the Projects board. Tiles in mixed sizes with filters; a tile opens a detail panel (a <dialog>).
    <div data-projects="/data/projects.json" data-images="/data/pages.json"></div>
    Deep links: /projects/#heliostat opens that project. */
+import { flip } from "./motion.js";
 
 const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
 const TAGS = [["all", "Everything"], ["hardware", "Hardware"], ["code", "Code"], ["sky", "Sky"], ["web", "Web"], ["fun", "Just for fun"]];
@@ -95,11 +96,12 @@ async function init(root) {
   bar.addEventListener("click", (e) => {
     const b = e.target.closest("button"); if (!b) return;
     bar.querySelectorAll("button").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
-    const tag = b.dataset.tag;
-    root.querySelectorAll(".tile").forEach((t) => {
+    const tag = b.dataset.tag, tiles = root.querySelectorAll(".tile[data-id]");
+    // tiles glide to their new places instead of jumping (motion.js)
+    flip(tiles, () => tiles.forEach((t) => {
       const p = items.find((x) => x.id === t.dataset.id);
       t.hidden = tag !== "all" && !p.tags.includes(tag);
-    });
+    }));
   });
 
   fromHash();
