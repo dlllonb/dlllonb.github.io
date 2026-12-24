@@ -28,11 +28,16 @@ assets/js/site.js           shared header/nav/footer (edit NAV and LINKS here)
 assets/js/slideshow.js      homepage background crossfade
 assets/js/gallery.js        gallery, galaxy collection, zoomable figures
 assets/js/lightbox.js       full-screen image viewer
-assets/js/explain.js        before/after slider and step-through figures
+assets/js/explain.js        before/after slider
 assets/js/a26.js            Andromeda viewer
 assets/js/bookshelf.js      about-page bookshelf
-assets/js/research.js       research demos (polarization leakage, grating)
-assets/js/publications.js   author dots + first-author filter
+assets/js/research.js       research demos (polarization leakage, grating), scroll steps
+assets/js/strip.js          shared sideways strip (eased buttons, drag with coasting)
+assets/js/tour.js           astrophotography H-alpha tour (strip + galactic-plane marker)
+assets/js/story.js          pinned scroll stories (about; equipment data-to-image)
+assets/js/motion.js         site-wide motion: page fades, scroll reveal, image fade-in, eased anchors, FLIP
+assets/js/ledger.js         science-page ledger highlight
+assets/js/publications.js   author dots
 assets/js/projects.js       projects workbench
 assets/js/cv.js             CV swimlane timeline
 assets/js/tonight.js        Sun/Moon/darkness for Charlottesville (no network)
@@ -63,7 +68,7 @@ Each set of images has a manifest in `tools/manifests/` that lists sources, crop
 | `galaxies.json` | galaxy collection | `assets/img/galaxies/`, `data/galaxies.json` |
 | `figures.json` | figures on the science and equipment pages | `assets/img/astro/fig/`, `data/figures.json` |
 | `banners.json` | page banners (middle strip of a photo) | `assets/img/banners/` |
-| `pages.json` | photos and figures on about, research and projects | `assets/img/pages/`, `data/pages.json` |
+| `pages.json` | photos and figures on about, research, projects, the H-alpha tour and the data-to-image stages | `assets/img/pages/`, `data/pages.json` |
 
 After editing a manifest:
 
