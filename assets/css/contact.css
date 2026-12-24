@@ -1,0 +1,19 @@
+/* contact.css: the contact list and the "tonight over Charlottesville" card */
+
+.contact { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); gap: 2rem 3.5rem; align-items: start; padding-bottom: 4rem; }
+.contact-list { margin: 0; display: grid; gap: 1.5rem; }
+.contact-list dt { font: 500 .78rem/1.3 var(--font-mono); letter-spacing: .06em; text-transform: uppercase; color: var(--accent-warm); margin-bottom: .3rem; }
+.contact-list dd { margin: 0; font-size: 1.05rem; line-height: 1.7; }
+.tonight {
+  display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 1.5rem; align-items: start;
+  background: radial-gradient(120% 140% at 0% 0%, #111a2e 0%, var(--surface) 60%); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.5rem 1.6rem;
+}
+.tonight .moon svg { width: 96px; height: 96px; filter: drop-shadow(0 0 18px rgba(233, 228, 212, .18)); }
+.tonight .sky-text p { margin: 0 0 .7rem; max-width: 52ch; }
+.tonight .verdict { font: italic 400 1.1rem/1.5 var(--font-serif); color: #e8dcc0; }
+.tonight .asof { font-size: .8rem; margin: .5rem 0 0; }
+@media (max-width: 800px) {
+  .contact { grid-template-columns: 1fr; }
+  .tonight { grid-template-columns: 1fr; }
+  .tonight .moon svg { width: 72px; height: 72px; }
+}
